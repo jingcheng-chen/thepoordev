@@ -1,0 +1,29 @@
+name: Object Storage
+provider: Hetzner
+url: https://www.hetzner.com/storage/object-storage/
+summary: One flat price in the EU that covers the first terabyte stored and downloaded.
+price:
+  amount: 6.49
+  currency: EUR
+  period: month
+  tax_included: false
+catches:
+- You pay the full base price even for a few GB, for as long as you have a bucket.
+- Files smaller than 64 KB are billed as 64 KB.
+- Extra storage is billed by the hour, at €0.0087 per TB-hour.
+sources:
+- https://www.hetzner.com/storage/object-storage/
+- https://docs.hetzner.com/storage/object-storage/overview/
+verified: 2026-12-26
+locations:
+- country: DE
+  city: Falkenstein
+- country: DE
+  city: Nuremberg
+- country: FI
+  city: Helsinki
+specs:
+  included_gb: 1000
+  included_download_gb: 1000
+  stored_per_gb: 0.0065
+  s3_compatible: true

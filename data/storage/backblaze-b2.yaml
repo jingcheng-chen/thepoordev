@@ -1,0 +1,19 @@
+name: B2 Pay-as-you-go
+provider: Backblaze
+url: https://www.backblaze.com/cloud-storage/pricing
+summary: Cheap storage for backups and media, with free downloads up to three times what you store.
+price:
+  currency: USD
+  period: usage
+catches:
+- Free downloads stop at 3 times your average stored data; after that it is $0.01 per GB.
+sources:
+- https://www.backblaze.com/cloud-storage/pricing
+- https://www.backblaze.com/cloud-storage/comparison/backblaze-vs-s3
+verified: 2026-12-26
+specs:
+  included_gb: 10
+  included_download_gb: 300
+  stored_per_gb: 0.00695
+  download_per_gb: 0.01
+  s3_compatible: true

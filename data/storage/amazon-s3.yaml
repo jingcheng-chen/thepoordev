@@ -1,0 +1,24 @@
+name: S3 Standard
+provider: AWS
+url: https://aws.amazon.com/s3/pricing/
+summary: The original S3, priced for US East (N. Virginia); best when the rest of your app is on AWS.
+price:
+  currency: USD
+  period: usage
+catches:
+- Downloads beyond 100 GB a month cost $0.09 per GB, about four times what storing it for a month costs.
+- The free 100 GB of downloads is shared by all your AWS services and regions.
+- Requests cost $0.005 per 1,000 writes and $0.0004 per 1,000 reads.
+- There is no lasting free storage; new customers get credits that expire within 12 months.
+- Prices differ by region.
+sources:
+- https://aws.amazon.com/s3/pricing/
+verified: 2026-12-26
+locations:
+- country: US
+  city: N. Virginia
+specs:
+  included_download_gb: 100
+  stored_per_gb: 0.023
+  download_per_gb: 0.09
+  s3_compatible: true

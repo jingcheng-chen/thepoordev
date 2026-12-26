@@ -1,0 +1,21 @@
+name: Pay-as-you-go
+provider: Wasabi
+url: https://wasabi.com/pricing
+summary: Flat price per TB with no request or download fees, for close to 1 TB or more.
+price:
+  currency: USD
+  period: usage
+catches:
+- You always pay for at least 1 TB, so 10 GB costs the same as 1,000 GB.
+- Files deleted within 90 days are still billed for 90 days.
+sources:
+- https://wasabi.com/pricing
+- https://wasabi.com/cloud-object-storage
+verified: 2026-12-26
+specs:
+  included_gb: 1000
+  included_download_gb: unlimited
+  stored_per_gb: 0.00799
+  download_per_gb: 0
+  monthly_minimum: 7.99
+  s3_compatible: true
