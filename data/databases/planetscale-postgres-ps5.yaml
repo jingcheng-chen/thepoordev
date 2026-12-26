@@ -6,11 +6,13 @@ price:
   amount: 5
   currency: USD
   period: month
+card_required: true
 catches:
 - $5 is a starting price; it varies by region.
 - A single node has no replicas.
 sources:
 - https://planetscale.com/docs/postgres/pricing
+- https://planetscale.com/docs/billing
 verified: 2026-12-26
 specs:
   engine: postgres

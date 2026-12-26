@@ -6,13 +6,16 @@ price:
   amount: 5
   currency: USD
   period: month
+card_required: true
 catches:
 - Web dynos sleep after 30 minutes without traffic.
 - 1,000 hours cannot keep two dynos running all month; when they run out, all Eco dynos sleep until the next month.
-- Not available to apps in a Heroku Team.
+- Eco is for personal accounts only.
 sources:
 - https://devcenter.heroku.com/articles/eco-dyno-hours
 - https://devcenter.heroku.com/articles/dyno-sizes
+- https://www.heroku.com/pricing/
+- https://devcenter.heroku.com/articles/account-verification
 verified: 2026-12-25
 specs:
   runs:

@@ -9,13 +9,21 @@ price:
 free_tier:
   type: forever
   limits: Counts against the workspace's monthly bandwidth and build minutes
+upgrade:
+  name: Pay as you go (extra bandwidth)
+  currency: USD
+  period: usage
 card_required: false
 catches:
 - With a payment method on file, bandwidth and build overage is billed automatically; without one, sites are suspended.
 - Bandwidth and build minutes are shared with every other service in the workspace.
 sources:
 - https://render.com/docs/free
+- https://render.com/pricing
+- https://render.com/terms
 verified: 2026-12-26
 specs:
   runs:
   - static
+  commercial_use: true
+  bandwidth_gb: 5

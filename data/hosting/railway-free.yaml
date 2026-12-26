@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: $5 of usage per month; 1 vCPU, 0.5 GB RAM and a 0.5 GB volume per service
+upgrade:
+  name: Hobby
+  amount: 5
+  currency: USD
+  period: month
 card_required: false
 catches:
 - Services sleep when idle and wake on the next request.
@@ -17,6 +22,7 @@ catches:
 sources:
 - https://docs.railway.com/pricing/plans
 - https://railway.com/changelog/2026-12-04-free-plan-5-dollars
+- https://railway.com/legal/terms
 verified: 2026-12-25
 specs:
   runs:
@@ -27,3 +33,4 @@ specs:
   ram_mb: 512
   sleeps_when_idle: true
   custom_domain: false
+  commercial_use: true

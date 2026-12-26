@@ -9,11 +9,18 @@ price:
 free_tier:
   type: forever
   limits: 'First $15 of usage per month: 50 million request units and 10 GiB storage'
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - The free allowance is a monthly credit on the invoice; usage past it is billed.
 - Customers on annual contracts do not get it.
+- Without billing details you can create only one Basic cluster.
 sources:
 - https://docs.cockroachlabs.com/docs/cockroachcloud/costs.md
+- https://docs.cockroachlabs.com/docs/cockroachcloud/create-a-basic-cluster.md
 verified: 2026-12-26
 specs:
   engine: postgres

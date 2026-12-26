@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 1 GB, 100,000 reads and 1,000 writes per day
+upgrade:
+  name: Workers Paid
+  amount: 5
+  currency: USD
+  period: month
 catches:
 - Only 1,000 writes per day, and one write per second to the same key.
 - Operations fail once a daily limit is reached.

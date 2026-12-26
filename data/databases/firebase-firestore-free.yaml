@@ -9,11 +9,17 @@ price:
 free_tier:
   type: forever
   limits: 1 GiB, 50,000 reads, 20,000 writes and 20,000 deletes per day, 10 GiB egress per month
+upgrade:
+  name: Blaze (pay as you go)
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - Only one database per project gets the free quota.
 - Backups, point-in-time recovery and TTL deletes have no free usage and need billing.
 sources:
 - https://firebase.google.com/docs/firestore/pricing
+- https://firebase.google.com/pricing
 verified: 2026-12-25
 specs:
   engine: other

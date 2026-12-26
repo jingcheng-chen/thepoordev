@@ -9,12 +9,15 @@ price:
 free_tier:
   type: forever
   limits: 10 apps, 100 GB bandwidth per month, 250 MB per environment, 2 custom domains per app
+card_required: true
 catches:
 - Bandwidth is per subscription, not per app, and cannot be extended on Free.
 - Microsoft labels this plan as for personal projects and gives it no SLA.
+- The Azure account is disabled after 30 days unless you move it to pay-as-you-go; this plan stays free.
 sources:
 - https://learn.microsoft.com/en-us/azure/static-web-apps/plans
 - https://learn.microsoft.com/en-us/azure/static-web-apps/quotas
+- https://azure.microsoft.com/free/free-account-faq
 verified: 2026-11-30
 specs:
   runs:

@@ -9,12 +9,18 @@ price:
 free_tier:
   type: forever
   limits: 100,000 requests per day, 10 ms CPU per request, 100 workers
+upgrade:
+  name: Workers Paid
+  amount: 5
+  currency: USD
+  period: month
 catches:
 - 10 ms of CPU time per request is tight for CPU-heavy work.
 - 'The quota is daily: after 100,000 requests, calls fail until midnight UTC.'
 sources:
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/workers/platform/limits/
+- https://www.cloudflare.com/terms/
 verified: 2026-12-25
 specs:
   runs:
@@ -22,3 +28,4 @@ specs:
   bandwidth_gb: unlimited
   ram_mb: 128
   custom_domain: true
+  commercial_use: true

@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 5 GB, 100 databases, 500 million rows read and 10 million written per month
+upgrade:
+  name: Developer
+  amount: 5.99
+  currency: USD
+  period: month
 card_required: false
 catches:
 - 'No overages: past a limit you have to upgrade.'

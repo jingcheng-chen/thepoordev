@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 1 GB storage, 1 GB RAM, 1 CPU, 20 connections, 1 service per organization
+upgrade:
+  name: Developer
+  amount: 5
+  currency: USD
+  period: month
 card_required: false
 catches:
 - Services without activity may be powered off after a notice; you can turn them back on.
@@ -16,6 +21,7 @@ catches:
 - Limited to 20 connections.
 sources:
 - https://aiven.io/docs/products/postgresql/concepts/pg-free-tier
+- https://aiven.io/pricing.md
 verified: 2026-12-26
 specs:
   engine: postgres

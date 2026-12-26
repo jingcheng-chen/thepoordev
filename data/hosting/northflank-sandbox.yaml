@@ -9,11 +9,18 @@ price:
 free_tier:
   type: forever
   limits: 2 services, 2 jobs and 1 database, up to $20 of resources per month
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
 card_required: true
 catches:
 - A valid payment method is required even for the free plan.
+- Northflank says not to use it for production, and its terms bar commercial use without approval.
 sources:
 - https://northflank.com/pricing
+- https://northflank.com/docs/v1/application/billing/project-types
+- https://northflank.com/legal/terms
 verified: 2026-12-25
 specs:
   runs:
@@ -21,3 +28,4 @@ specs:
   - python
   - docker
   sleeps_when_idle: false
+  commercial_use: false

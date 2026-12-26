@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: Unlimited projects, 450 MB and 10,100 files per project
+upgrade:
+  name: Pro
+  amount: 30
+  currency: USD
+  period: month
 catches:
 - Password protection and redirects need the $30 per month Pro plan.
 - New accounts publish at half the rate until the email is verified.
