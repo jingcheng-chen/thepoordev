@@ -1,0 +1,23 @@
+name: D1 Free
+provider: Cloudflare
+url: https://developers.cloudflare.com/d1/
+summary: SQLite database for apps running on Cloudflare Workers.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 5 GB in total, 5 million rows read and 100,000 rows written per day
+catches:
+- Each database is capped at 500 MB.
+- Allowances are daily, so one busy day can exhaust them.
+sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/d1/platform/limits/
+verified: 2026-12-25
+specs:
+  engine: sqlite
+  storage_gb: 5
+  max_databases: 10
+  backups: true

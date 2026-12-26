@@ -1,0 +1,20 @@
+name: Cloud Basic
+provider: CockroachDB
+url: https://docs.cockroachlabs.com/docs/cockroachcloud/costs
+summary: Distributed SQL database that speaks the Postgres protocol.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 'First $15 of usage per month: 50 million request units and 10 GiB storage'
+catches:
+- The free allowance is a monthly credit on the invoice; usage past it is billed.
+- Customers on annual contracts do not get it.
+sources:
+- https://docs.cockroachlabs.com/docs/cockroachcloud/costs.md
+verified: 2026-12-26
+specs:
+  engine: postgres
+  storage_gb: 10

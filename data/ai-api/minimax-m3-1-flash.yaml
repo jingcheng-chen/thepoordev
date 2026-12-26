@@ -1,0 +1,16 @@
+name: MiniMax-M3.1-Flash
+provider: MiniMax
+url: https://platform.minimax.io/docs/pricing/overview
+summary: Low-cost MiniMax model, billed per token.
+price:
+  currency: USD
+  period: usage
+catches:
+- The priority tier costs 1.5 times the standard rate.
+sources:
+- https://platform.minimax.io/docs/pricing/overview
+verified: 2026-12-26
+specs:
+  input_per_mtok: 0.15
+  output_per_mtok: 0.6
+  cached_input_per_mtok: 0.015

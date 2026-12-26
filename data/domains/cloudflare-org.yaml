@@ -1,0 +1,18 @@
+name: .org domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .org registration at Cloudflare.
+price:
+  amount: 8.5
+  currency: USD
+  period: year
+  renewal: 11.2
+catches:
+- 'Read as a first-year sale: the price list shows $8.50 beside the regular $11.20 without explaining it. It renews at $11.20.'
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .org
+  transfer: 11.2
+  whois_privacy: free

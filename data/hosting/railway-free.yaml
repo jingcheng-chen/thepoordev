@@ -1,0 +1,29 @@
+name: Free
+provider: Railway
+url: https://docs.railway.com/pricing/plans
+summary: Runs small apps on $5 of usage per month without a card.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: $5 of usage per month; 1 vCPU, 0.5 GB RAM and a 0.5 GB volume per service
+card_required: false
+catches:
+- Services sleep when idle and wake on the next request.
+- Always-on services and custom domains need a paid plan.
+- The $5 resets every month and does not roll over.
+sources:
+- https://docs.railway.com/pricing/plans
+- https://railway.com/changelog/2026-12-04-free-plan-5-dollars
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  storage_gb: 0.5
+  ram_mb: 512
+  sleeps_when_idle: true
+  custom_domain: false

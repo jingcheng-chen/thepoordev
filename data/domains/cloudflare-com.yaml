@@ -1,0 +1,17 @@
+name: .com domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .com registration at Cloudflare.
+price:
+  amount: 11.17
+  currency: USD
+  period: year
+  renewal: 11.17
+catches: []
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .com
+  transfer: 11.17
+  whois_privacy: free

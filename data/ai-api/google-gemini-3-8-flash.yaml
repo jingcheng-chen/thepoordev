@@ -1,0 +1,19 @@
+name: Gemini 3.8 Flash
+provider: Google
+url: https://aistudio.google.com/docs/pricing
+summary: Mid-range Gemini model with a free tier; listed here at the price that applies from January 2027.
+price:
+  currency: USD
+  period: usage
+free_tier:
+  type: forever
+  limits: Free of charge on the free tier, with rate limits
+catches:
+- Half price ($0.75 input, $3.75 output) until 2026-12-31. The price shown starts on 2027-01-01.
+- Content sent on the free tier is used to improve Google products; paid-tier content is not.
+sources:
+- https://aistudio.google.com/docs/pricing
+verified: 2026-12-26
+specs:
+  input_per_mtok: 1.5
+  output_per_mtok: 7.5

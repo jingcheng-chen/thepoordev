@@ -1,0 +1,17 @@
+name: .dev domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .dev registration at OVHcloud.
+price:
+  amount: 9.84
+  currency: USD
+  period: year
+  renewal: 17.19
+catches:
+- First-year promotion with no stated end date; it renews at $17.19.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .dev
+  transfer: 17.19

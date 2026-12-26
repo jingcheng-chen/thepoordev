@@ -1,0 +1,20 @@
+name: Lambda free tier
+provider: AWS
+url: https://aws.amazon.com/lambda/pricing/
+summary: Serverless functions with a monthly allowance that does not expire.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 million requests and 400,000 GB-seconds per month
+catches:
+- Usage past the allowance is billed at $0.20 per million requests plus compute time.
+sources:
+- https://aws.amazon.com/lambda/pricing/
+- https://aws.amazon.com/free/serverless
+verified: 2026-12-25
+specs:
+  runs:
+  - functions

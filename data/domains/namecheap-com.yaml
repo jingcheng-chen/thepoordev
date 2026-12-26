@@ -1,0 +1,20 @@
+name: .com domain
+provider: Namecheap
+url: https://www.namecheap.com/domains/
+summary: .com registration at Namecheap.
+price:
+  amount: 12.08
+  currency: USD
+  period: year
+  renewal: 19.98
+catches:
+- First-year sale price; it renews at $19.98.
+- A $0.20 ICANN fee per year is added at checkout.
+- New customers can pay $6.48 for the first year with a code, for one domain only.
+sources:
+- https://www.namecheap.com/domains/
+verified: 2026-12-25
+specs:
+  tld: .com
+  transfer: 12.28
+  whois_privacy: free

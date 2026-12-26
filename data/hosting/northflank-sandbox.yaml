@@ -1,0 +1,23 @@
+name: Sandbox
+provider: Northflank
+url: https://northflank.com/pricing
+summary: Always-on containers, jobs and a database for small projects.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2 services, 2 jobs and 1 database, up to $20 of resources per month
+card_required: true
+catches:
+- A valid payment method is required even for the free plan.
+sources:
+- https://northflank.com/pricing
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  sleeps_when_idle: false

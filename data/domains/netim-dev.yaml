@@ -1,0 +1,19 @@
+name: .dev domain
+provider: Netim
+url: https://www.netim.com/en/domain-name/dev-domain
+summary: .dev registration at Netim.
+price:
+  amount: 11.5
+  currency: USD
+  period: year
+  renewal: 24
+  tax_included: false
+catches:
+- First-year promotion until 2026-12-31; it renews at $24.00.
+- Whois privacy for .dev is only partial.
+sources:
+- https://www.netim.com/en/domain-name/dev-domain
+verified: 2026-12-26
+specs:
+  tld: .dev
+  transfer: 15

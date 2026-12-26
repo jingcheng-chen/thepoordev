@@ -1,0 +1,23 @@
+name: Free
+provider: Neon
+url: https://neon.com/pricing
+summary: Serverless Postgres with branching, for projects that can tolerate cold starts.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 GB and 100 CU-hours per project per month, 20 GB in total, 100 projects
+catches:
+- Scales to zero after 5 minutes idle, and you cannot turn that off.
+- When compute hours run out, the database is suspended and connections drop; data is kept.
+- Restore history is only 6 hours.
+sources:
+- https://neon.com/faqs/free-plan-limits-and-quotas
+verified: 2026-12-26
+specs:
+  engine: postgres
+  storage_gb: 1
+  max_databases: 100
+  sleeps_when_idle: true

@@ -1,0 +1,17 @@
+name: .ai domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .ai registration at Cloudflare.
+price:
+  amount: 80.0
+  currency: USD
+  period: year
+  renewal: 80.0
+catches: []
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .ai
+  transfer: 80.0
+  whois_privacy: free

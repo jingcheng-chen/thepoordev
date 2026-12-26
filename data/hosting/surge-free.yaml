@@ -1,0 +1,22 @@
+name: Free
+provider: Surge
+url: https://surge.sh/
+summary: Publishes a static folder from the command line, with custom domains.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Unlimited projects, 450 MB and 10,100 files per project
+catches:
+- Password protection and redirects need the $30 per month Pro plan.
+- New accounts publish at half the rate until the email is verified.
+sources:
+- https://surge.sh/pricing
+- https://surge.sh/docs/platform/plans
+verified: 2026-12-26
+specs:
+  runs:
+  - static
+  custom_domain: true

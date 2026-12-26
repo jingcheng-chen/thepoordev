@@ -1,0 +1,19 @@
+name: GPT-6 Luna
+provider: OpenAI
+url: https://developers.openai.com/api/docs/pricing
+summary: OpenAI's low-cost GPT-6 model, billed per token.
+price:
+  currency: USD
+  period: usage
+catches:
+- 'Requests over 272,000 input tokens cost more for the whole request: $0.20 input, $0.75 output.'
+sources:
+- https://developers.openai.com/api/docs/pricing
+- https://developers.openai.com/api/docs/guides/your-data.md
+verified: 2026-12-17
+specs:
+  model_id: gpt-6-luna
+  trains_on_data: false
+  input_per_mtok: 0.1
+  output_per_mtok: 0.5
+  cached_input_per_mtok: 0.01

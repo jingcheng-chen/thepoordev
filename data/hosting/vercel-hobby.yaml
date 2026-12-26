@@ -1,0 +1,28 @@
+name: Hobby
+provider: Vercel
+url: https://vercel.com/docs/plans/hobby
+summary: Frontend and Node.js function hosting for personal projects.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 100 GB transfer, 1 million function calls and 4 CPU-hours per month, 200 projects
+catches:
+- Personal or non-commercial use only.
+- Over a limit, you usually wait 30 days for that feature, and a paused account does not resume on its own.
+- Vercel can shut down Hobby projects without notice.
+- The next step up, Pro, costs $20 per developer per month.
+sources:
+- https://vercel.com/docs/plans/hobby
+- https://vercel.com/terms
+verified: 2026-12-25
+specs:
+  runs:
+  - static
+  - node
+  - functions
+  bandwidth_gb: 100
+  commercial_use: false
+  custom_domain: true

@@ -1,0 +1,19 @@
+name: .app domain
+provider: Namecheap
+url: https://www.namecheap.com/domains/
+summary: .app registration at Namecheap.
+price:
+  amount: 10.98
+  currency: USD
+  period: year
+  renewal: 22.98
+catches:
+- First-year sale price; it renews at $22.98.
+- A $0.20 ICANN fee per year is added at checkout.
+sources:
+- https://www.namecheap.com/domains/
+verified: 2026-12-25
+specs:
+  tld: .app
+  transfer: 17.98
+  whois_privacy: free

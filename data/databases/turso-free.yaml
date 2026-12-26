@@ -1,0 +1,23 @@
+name: Free
+provider: Turso
+url: https://turso.tech/pricing
+summary: Hosted SQLite-compatible databases, useful for one database per user or tenant.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 5 GB, 100 databases, 500 million rows read and 10 million written per month
+card_required: false
+catches:
+- 'No overages: past a limit you have to upgrade.'
+- Point-in-time restore covers 1 day, and deleted databases cannot be restored.
+sources:
+- https://turso.tech/pricing.md
+verified: 2026-12-25
+specs:
+  engine: sqlite
+  storage_gb: 5
+  max_databases: 100
+  backups: true

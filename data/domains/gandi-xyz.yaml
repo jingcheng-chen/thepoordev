@@ -1,0 +1,18 @@
+name: .xyz domain
+provider: Gandi
+url: https://www.gandi.net/en-US/domain
+summary: .xyz registration at Gandi.
+price:
+  amount: 1.99
+  currency: USD
+  period: year
+  renewal: 39.98
+  tax_included: false
+catches:
+- It renews at $39.98, far above the first-year price.
+sources:
+- https://www.gandi.net/en-US/domain
+verified: 2026-12-25
+specs:
+  tld: .xyz
+  transfer: 15.05

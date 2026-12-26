@@ -1,0 +1,17 @@
+name: Claude Haiku 5.5
+provider: Anthropic
+url: https://platform.claude.com/docs/en/about-claude/pricing
+summary: Anthropic's low-cost Claude model, billed per token from prepaid credit.
+price:
+  currency: USD
+  period: usage
+catches:
+- 'Prompts over 100,000 tokens cost five times more for the whole request: $0.50 input, $2.50 output.'
+- No free tier or trial credit; the minimum credit purchase is $5.
+sources:
+- https://platform.claude.com/docs/en/about-claude/pricing.md
+verified: 2026-12-26
+specs:
+  input_per_mtok: 0.1
+  output_per_mtok: 0.5
+  cached_input_per_mtok: 0.01

@@ -1,0 +1,23 @@
+name: Pages Free
+provider: Cloudflare
+url: https://pages.cloudflare.com/
+summary: Static sites with unlimited static requests, deployed from Git.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 500 builds per month, 100 projects, 100 custom domains per project
+catches:
+- Pages Functions share 100,000 requests per day with Workers; only static requests are unlimited.
+- Single files are capped at 25 MiB, and a site at 20,000 files.
+sources:
+- https://developers.cloudflare.com/pages/functions/pricing/
+- https://developers.cloudflare.com/pages/platform/limits/
+verified: 2026-12-25
+specs:
+  runs:
+  - static
+  - functions
+  custom_domain: true

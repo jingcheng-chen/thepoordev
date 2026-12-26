@@ -1,0 +1,18 @@
+name: DeepSeek V4 Flash (0731)
+provider: DeepInfra
+url: https://deepinfra.com/pricing
+summary: DeepSeek V4 Flash (0731) served by DeepInfra, billed per token.
+price:
+  currency: USD
+  period: usage
+catches: []
+sources:
+- https://deepinfra.com/pricing
+verified: 2026-12-26
+specs:
+  model_id: deepseek-ai/DeepSeek-V4-Flash-0731
+  model_by: DeepSeek
+  context_tokens: 1024000
+  input_per_mtok: 0.06
+  output_per_mtok: 0.18
+  cached_input_per_mtok: 0.015

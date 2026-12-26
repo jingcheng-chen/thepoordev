@@ -1,0 +1,19 @@
+name: .dev domain
+provider: Spaceship
+url: https://www.spaceship.com/domains/gtld/dev/
+summary: .dev registration at Spaceship.
+price:
+  amount: 8.28
+  currency: USD
+  period: year
+  renewal: 12.42
+catches:
+- First-year sale price with no stated end date; it renews at $12.42.
+- A $0.20 ICANN fee per year is added at checkout.
+sources:
+- https://www.spaceship.com/domains/gtld/dev/
+verified: 2026-12-26
+specs:
+  tld: .dev
+  transfer: 12.42
+  whois_privacy: free

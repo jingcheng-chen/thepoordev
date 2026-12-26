@@ -1,0 +1,22 @@
+name: Mistral Free
+provider: Mistral
+url: https://mistral.ai/pricing/
+summary: Mistral's assistant and the Vibe coding agent with limited sessions.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Limited coding sessions
+catches:
+- Your data can be used for model training unless you opt out, on paid plans too.
+- Includes no API usage.
+sources:
+- https://mistral.ai/pricing/
+- https://docs.mistral.ai/admin/billing-usage/usage-limits
+verified: 2026-12-25
+specs:
+  kind: both
+  usage: Limited coding sessions, no published number
+  trains_on_data: true

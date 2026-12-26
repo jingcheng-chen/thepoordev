@@ -1,0 +1,18 @@
+name: Postgres PS-5 (single node)
+provider: PlanetScale
+url: https://planetscale.com/pricing
+summary: Low-cost managed Postgres that does not depend on a free plan.
+price:
+  amount: 5
+  currency: USD
+  period: month
+catches:
+- $5 is a starting price; it varies by region.
+- A single node has no replicas.
+sources:
+- https://planetscale.com/docs/postgres/pricing
+verified: 2026-12-26
+specs:
+  engine: postgres
+  storage_gb: 10
+  backups: true

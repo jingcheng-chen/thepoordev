@@ -1,0 +1,23 @@
+name: Eco Dynos
+provider: Heroku
+url: https://devcenter.heroku.com/articles/eco-dyno-hours
+summary: Pool of 1,000 dyno hours per month shared by small apps; there is no free plan.
+price:
+  amount: 5
+  currency: USD
+  period: month
+catches:
+- Web dynos sleep after 30 minutes without traffic.
+- 1,000 hours cannot keep two dynos running all month; when they run out, all Eco dynos sleep until the next month.
+- Not available to apps in a Heroku Team.
+sources:
+- https://devcenter.heroku.com/articles/eco-dyno-hours
+- https://devcenter.heroku.com/articles/dyno-sizes
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - php
+  ram_mb: 512
+  sleeps_when_idle: true

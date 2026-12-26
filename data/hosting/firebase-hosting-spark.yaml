@@ -1,0 +1,27 @@
+name: Hosting (Spark plan)
+provider: Firebase
+url: https://firebase.google.com/docs/hosting
+summary: Static hosting with 10 GB of storage and no card needed.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 10 GB storage, 360 MB transfer per day
+card_required: false
+catches:
+- 'The transfer limit is daily: 360 MB, about 10 GB per month.'
+- Over the limit, the site is disabled until the next month after a short grace period.
+- On the paid Blaze plan, the same overage is billed at $0.15 per GB.
+- Old releases count toward storage.
+sources:
+- https://firebase.google.com/pricing
+- https://firebase.google.com/docs/hosting/usage-quotas-pricing
+verified: 2026-12-26
+specs:
+  runs:
+  - static
+  bandwidth_gb: 10
+  storage_gb: 10
+  custom_domain: true

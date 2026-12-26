@@ -1,0 +1,19 @@
+name: .net domain
+provider: NameSilo
+url: https://www.namesilo.com/tld/net
+summary: .net registration at NameSilo.
+price:
+  amount: 15.95
+  currency: USD
+  period: year
+  renewal: 15.95
+catches:
+- The lower $11.85 price needs the Discount Program.
+- The transfer price is a promotion; it is normally $15.95.
+sources:
+- https://www.namesilo.com/tld/net
+verified: 2026-12-26
+specs:
+  tld: .net
+  transfer: 11.35
+  whois_privacy: free

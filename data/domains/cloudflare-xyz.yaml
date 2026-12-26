@@ -1,0 +1,17 @@
+name: .xyz domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .xyz registration at Cloudflare.
+price:
+  amount: 13.5
+  currency: USD
+  period: year
+  renewal: 13.5
+catches: []
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .xyz
+  transfer: 13.5
+  whois_privacy: free

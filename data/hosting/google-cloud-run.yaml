@@ -1,0 +1,24 @@
+name: Cloud Run free tier
+provider: Google Cloud
+url: https://cloud.google.com/run/pricing
+summary: Runs any container and scales to zero between requests.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month
+catches:
+- A Google Cloud billing account is required, and usage past the free tier is billed.
+- Free outbound transfer is only 1 GB per month, from North America.
+sources:
+- https://cloud.google.com/run/pricing
+- https://docs.cloud.google.com/free
+verified: 2026-10-27
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  bandwidth_gb: 1

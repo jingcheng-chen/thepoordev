@@ -1,0 +1,25 @@
+name: PostgreSQL Free
+provider: Aiven
+url: https://aiven.io/free-postgresql-database
+summary: Managed Postgres for small projects that can live with 20 connections.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 GB storage, 1 GB RAM, 1 CPU, 20 connections, 1 service per organization
+card_required: false
+catches:
+- Services without activity may be powered off after a notice; you can turn them back on.
+- Aiven may move the service to another cloud or region.
+- Limited to 20 connections.
+sources:
+- https://aiven.io/docs/products/postgresql/concepts/pg-free-tier
+verified: 2026-12-26
+specs:
+  engine: postgres
+  storage_gb: 1
+  max_databases: 1
+  sleeps_when_idle: true
+  backups: true

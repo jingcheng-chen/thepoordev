@@ -1,0 +1,21 @@
+name: Redis Free
+provider: Upstash
+url: https://upstash.com/pricing/redis
+summary: Serverless Redis billed by command, for caching and queues.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 250 MB, 500,000 commands and 10 GB bandwidth per month, 1 database
+catches:
+- One free database per account.
+- Adding a credit card moves the database to pay-as-you-go.
+sources:
+- https://upstash.com/docs/redis/overall/pricing
+verified: 2026-12-25
+specs:
+  engine: redis
+  storage_gb: 0.25
+  max_databases: 1

@@ -1,0 +1,17 @@
+name: .net domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .net registration at Cloudflare.
+price:
+  amount: 11.86
+  currency: USD
+  period: year
+  renewal: 11.86
+catches: []
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .net
+  transfer: 11.86
+  whois_privacy: free

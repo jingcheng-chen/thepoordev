@@ -1,0 +1,26 @@
+name: Free Instance
+provider: Koyeb
+url: https://www.koyeb.com/docs/reference/instances
+summary: One small instance for a Node.js, Python or Docker app.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 0.1 vCPU, 512 MB RAM, 2 GB SSD
+catches:
+- Sleeps after 1 hour without traffic.
+- Only 0.1 vCPU, and only in Frankfurt or Washington, D.C.
+- Koyeb has announced that it is joining Mistral AI, so terms may change.
+sources:
+- https://www.koyeb.com/docs/reference/instances
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  storage_gb: 2
+  ram_mb: 512
+  sleeps_when_idle: true
