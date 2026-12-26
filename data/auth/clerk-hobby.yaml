@@ -1,0 +1,30 @@
+name: Hobby
+provider: Clerk
+url: https://clerk.com/pricing
+summary: Ready-made sign-in screens for React and Next.js apps, with a high free limit.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 50,000 monthly retained users per app, 3 social login providers
+upgrade:
+  name: Pro
+  amount: 25
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Passkeys and two-factor login need the Pro plan.
+- Sessions always last 7 days, and the Clerk logo stays on the login screens.
+- Clerk counts users who come back at least 24 hours after signing up, so the number is not the same as monthly active users.
+sources:
+- https://clerk.com/pricing
+verified: 2026-12-26
+specs:
+  users_included: 50000
+  social_login: true
+  passkeys: false
+  enterprise_sso: none
+  custom_domain: true

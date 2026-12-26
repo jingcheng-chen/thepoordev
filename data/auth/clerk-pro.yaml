@@ -1,0 +1,21 @@
+name: Pro
+provider: Clerk
+url: https://clerk.com/pricing
+summary: Adds passkeys, two-factor login and one company SSO connection to the free plan.
+price:
+  amount: 25
+  currency: USD
+  period: month
+catches:
+- Only 1 company SSO connection is included; the next ones cost $75 a month each.
+- The $20 a month price needs yearly billing.
+sources:
+- https://clerk.com/pricing
+verified: 2026-12-26
+specs:
+  users_included: 50000
+  extra_per_user: 0.02
+  social_login: true
+  passkeys: true
+  enterprise_sso: included
+  custom_domain: true

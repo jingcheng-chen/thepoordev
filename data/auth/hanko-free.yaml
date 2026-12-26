@@ -1,0 +1,28 @@
+name: Starter
+provider: Hanko
+url: https://www.hanko.io/pricing
+summary: Passkey-first login with two-factor and your own domain on the free plan.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 10,000 monthly active users, 2 projects
+upgrade:
+  name: Pro
+  amount: 29
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Webhooks, the admin API and your own email server need the Pro plan.
+- Company SSO (SAML) is a $49 a month add-on per connection, listed only for Pro.
+sources:
+- https://www.hanko.io/pricing
+verified: 2026-12-26
+specs:
+  users_included: 10000
+  social_login: true
+  passkeys: true
+  custom_domain: true
