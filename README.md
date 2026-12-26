@@ -29,6 +29,7 @@ The whole dataset is also at `/data.json`.
 | `src/lib/schema.ts` | The data format, used by the site and the checks |
 | `src/lib/categories.ts` | How each category is titled, compared and filtered |
 | `docs/deploy.md` | Hosting on Cloudflare |
+| `docs/plan.md` | What is being built next |
 
 ## License
 
