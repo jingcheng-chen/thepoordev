@@ -22,7 +22,7 @@ Each offer is one YAML file in [`data/`](data). [Astro](https://astro.build) tur
 | `npm run links` | Test every link in the data |
 | `npm run stale` | List offers not checked for 90 days |
 
-The whole dataset is also at `/data.json`.
+The whole dataset is also at `/data.json`, and price changes have an RSS feed at `/changes/rss.xml`.
 
 | Path | Contents |
 |---|---|

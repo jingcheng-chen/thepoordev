@@ -1,5 +1,6 @@
 ---
 import type { Item } from '../lib/categories';
+import { changesTo } from '../lib/changes';
 import { COUNTRIES } from '../lib/countries';
 import { longDate } from '../lib/dates';
 import { listedPrice, money, upfront, upgradePrice } from '../lib/money';
@@ -39,6 +40,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     const { offer } = item;
     const pay = upfront(offer);
     const locations = places(item);
+    const changes = changesTo(item.category, item.id, offer);
     const listed = listedPrice(offer);
     const ram = 'ram_gb' in offer.specs ? offer.specs.ram_gb : undefined;
     return (
@@ -84,6 +86,12 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                     <>
                       <h3>Catches</h3>
                       <ul>{offer.catches.map((c) => <li>{c}</li>)}</ul>
+                    </>
+                  )}
+                  {changes.length > 0 && (
+                    <>
+                      <h3>What changed</h3>
+                      <ul>{changes.map((c) => <li>{longDate(c.date)}: {c.label.toLowerCase()}. {c.text}.</li>)}</ul>
                     </>
                   )}
                 </div>

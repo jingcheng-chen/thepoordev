@@ -106,7 +106,11 @@ const base = {
   /** The day a person or agent last checked every number here against the sources. */
   verified: isoDate,
   /** What changed since the offer was listed. `npm run changes` fails when an entry is missing. */
-  history: z.array(change).min(1).optional(),
+  history: z
+    .array(change)
+    .min(1)
+    .refine((list) => new Set(list.map((c) => `${c.date} ${c.kind}`)).size === list.length, 'has two entries of the same kind on one day; combine them')
+    .optional(),
   /** The day the offer stopped existing. It is then left out of the site, but the file stays. */
   ended: isoDate.optional(),
 };
