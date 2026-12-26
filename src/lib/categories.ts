@@ -274,7 +274,7 @@ const definitions: { [C in Category]: Definition<C> } = {
       hosting('bandwidth_gb', 'Bandwidth', size, { sort: 'desc', filter: { label: 'Bandwidth a month', min: [10, 100, 500] } }),
       hosting('sleeps_when_idle', 'Sleeps when idle', yesNo, { sort: 'asc', filter: { label: 'Never sleeps', is: false, na: true } }),
       hosting('commercial_use', 'Commercial use', yesNo, { sort: 'desc', filter: { label: 'Commercial use allowed', is: true } }),
-      hosting('custom_domain', 'Own domain', yesNo, { place: 'details', sort: 'desc', filter: { label: 'Own domain', is: true } }),
+      hosting('custom_domain', 'Own domain', yesNo, { sort: 'desc', filter: { label: 'Own domain', is: true } }),
       hosting('ram_mb', 'RAM', (mb) => (mb >= 1024 ? `${mb / 1024} GB` : `${mb} MB`), { place: 'details', sort: 'desc' }),
       hosting('storage_gb', 'Storage', size, { place: 'details', sort: 'desc' }),
     ],
@@ -294,7 +294,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     columns: [
       databases('engine', 'Engine', (v) => ENGINES[v], { sort: 'asc' }),
       databases('storage_gb', 'Storage', size, { sort: 'desc', filter: { label: 'Storage', min: [0.5, 1, 5, 10] } }),
-      databases('sleeps_when_idle', 'Sleeps when idle', yesNo, { sort: 'asc', filter: { label: 'Never sleeps', is: false, na: true } }),
+      databases('sleeps_when_idle', 'Sleeps when idle', yesNo, { place: 'details', sort: 'asc', filter: { label: 'Never sleeps', is: false, na: true } }),
       databases('backups', 'Backups', yesNo, { sort: 'desc', filter: { label: 'Backups included', is: true } }),
       databases('max_databases', 'Databases', quantity, { place: 'details', sort: 'desc' }),
     ],
@@ -335,7 +335,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     budget: MONTHLY,
     columns: [
       auth('users_included', 'Monthly users', quantity, { sort: 'desc', filter: { label: 'Users included', min: [10_000, 25_000, 50_000] } }),
-      auth('extra_per_user', 'Extra user', inCurrency, { price: true, sort: 'asc' }),
+      auth('extra_per_user', 'Extra user', inCurrency, { place: 'details', price: true, sort: 'asc' }),
       auth('social_login', 'Social login', yesNo, { sort: 'desc', filter: { label: 'Social login', is: true } }),
       auth('passkeys', 'Passkeys', yesNo, { sort: 'desc', filter: { label: 'Passkeys', is: true } }),
       auth('enterprise_sso', 'Enterprise SSO', (v) => ({ included: 'Included', extra: 'Costs extra', none: 'No' })[v], { filter: { label: 'Enterprise SSO', options: { included: 'Included', extra: 'Costs extra' } } }),
@@ -358,7 +358,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     columns: [
       email('emails_per_month', 'Emails a month', quantity, { sort: 'desc', filter: { label: 'Emails a month', min: [1000, 3000, 10_000, 50_000] } }),
       email('emails_per_day', 'Emails a day', quantity, { sort: 'desc', filter: { label: 'Emails a day', min: [100, 200, 1000] } }),
-      email('extra_per_1000', 'Extra 1,000', inCurrency, { price: true, sort: 'asc' }),
+      email('extra_per_1000', 'Extra 1,000', inCurrency, { place: 'details', price: true, sort: 'asc' }),
       email('sending_domains', 'Domains', quantity, { sort: 'desc', filter: { label: 'Sending domains', min: [2, 5, 10] } }),
       email('log_days', 'Logs kept', days, { sort: 'desc', filter: { label: 'Days of logs', min: [3, 7, 30] } }),
     ],
@@ -399,9 +399,9 @@ const definitions: { [C in Category]: Definition<C> } = {
     columns: [
       monitoring('watches', 'Watches', (v) => v.map((w) => WATCHES[w]).join(', ')),
       onlyIf(watches('uptime', 'cron'), monitoring('monitors', 'Monitors', quantity, { sort: 'desc', filter: { label: 'Monitors', min: [10, 20, 50] } })),
-      onlyIf(watches('uptime'), monitoring('interval_minutes', 'Checks every', (v) => `${v} min`, { sort: 'asc', filter: { label: 'Minutes between checks', max: [1, 3, 5] } })),
-      onlyIf(watches('errors'), monitoring('errors_per_month', 'Errors a month', quantity, { sort: 'desc', filter: { label: 'Errors a month', min: [5000, 10_000, 100_000] } })),
-      onlyIf(watches('logs'), monitoring('logs_gb', 'Logs a month', size, { sort: 'desc', filter: { label: 'Logs a month, GB', min: [5, 50, 100] } })),
+      onlyIf(watches('uptime'), monitoring('interval_minutes', 'Checks every', (v) => (v < 1 ? `${Math.round(v * 60)} seconds` : `${v} min`), { sort: 'asc', filter: { label: 'Minutes between checks', max: [1, 3, 5] } })),
+      onlyIf(watches('errors'), monitoring('errors_per_month', 'Errors a month', quantity, { place: 'details', sort: 'desc', filter: { label: 'Errors a month', min: [5000, 10_000, 100_000] } })),
+      onlyIf(watches('logs'), monitoring('logs_gb', 'Logs a month', size, { place: 'details', sort: 'desc', filter: { label: 'Logs a month, GB', min: [5, 50, 100] } })),
       monitoring('retention_days', 'History', days, { sort: 'desc', filter: { label: 'Days of history', min: [7, 30, 90] } }),
       monitoring('users', 'Team members', quantity, { place: 'details', sort: 'desc', filter: { label: 'Team members', min: [2, 5] } }),
     ],
