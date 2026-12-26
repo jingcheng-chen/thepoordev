@@ -1,7 +1,9 @@
 ---
 /** A category page, or one of its facet pages such as /vps/germany/. */
 import Base from '../layouts/Base.astro';
+import ComparisonLinks from './ComparisonLinks.astro';
 import OfferTable from './OfferTable.astro';
+import { comparisonLinks } from '../lib/comparisons';
 import { categoryInfo, facetPages, lastVerified, REPO, type Facet, type Item } from '../lib/categories';
 import { longDate, monthYear } from '../lib/dates';
 import { fx, listedPrice, money, upfront } from '../lib/money';
@@ -50,6 +52,7 @@ const hasSoldOut = items.some((i) => i.offer.availability === 'sold-out');
 const broad = pages.filter((p) => p.facet.broad);
 const narrow = pages.filter((p) => !p.facet.broad);
 const filterable = facet ? [] : pages;
+const versus = facet ? [] : comparisonLinks().filter((c) => c.offers[0].startsWith(`${category}/`));
 const breadcrumbs = [{ name: info.title, path: `/${category}/` }, ...(facet ? [{ name: facet.label, path }] : [])];
 const jsonLd = [
   {
@@ -125,6 +128,13 @@ const jsonLd = [
           <li><a href={`/${category}/${p.facet.slug}/`} aria-current={p.facet.slug === facet?.slug ? 'page' : undefined}>{p.facet.label} <span>{p.items.length}</span></a></li>
         ))}
       </ul>
+    </nav>
+  )}
+
+  {versus.length > 0 && (
+    <nav class="band facets" aria-labelledby="versus-title">
+      <h2 id="versus-title">Head to head</h2>
+      <ComparisonLinks links={versus} />
     </nav>
   )}
 

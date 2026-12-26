@@ -138,6 +138,17 @@ nav.facets { padding-block: clamp(24px, 4vw, 44px); display: grid; gap: 14px; }
 .parts dd ul { display: grid; gap: 4px; }
 .stack .note { grid-column: 1 / -1; }
 
+/* Head to head */
+.groups { display: grid; gap: 24px; padding-block: 0 clamp(28px, 4vw, 48px); }
+.groups h2 { font-size: 22px; }
+.versus { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.versus th, .versus td { padding: 12px 24px 12px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.versus thead > tr > * { border: 0; font-size: 24px; font-weight: 800; font-stretch: 85%; }
+.versus thead td { width: 160px; }
+.versus tbody th { font-weight: 700; }
+.versus ul { display: grid; gap: 6px; }
+.versus a { display: inline-block; margin-right: 14px; }
+
 /* What changed */
 .changelog { display: grid; gap: 32px; padding-block: 12px clamp(28px, 4vw, 48px); }
 .changelog h2 { font-size: 22px; margin-bottom: 8px; }
@@ -171,6 +182,12 @@ footer.site p:nth-child(2) { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   output { margin-left: 0; }
 }
 @media (max-width: 520px) {
+  /* The row label moves above its two values. */
+  .versus tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+  .versus th, .versus td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .versus tbody th { grid-column: 1 / -1; font-size: 14px; color: var(--soft); }
+  .versus thead tr { border: 0; }
+  .versus thead td { display: none; }
   /* Beside the logo, so the menu stays on one line. */
   header.site { position: relative; }
   header.site nav > a:last-child { position: absolute; top: 6px; right: max(16px, 4vw); }

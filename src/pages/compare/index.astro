@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ComparisonLinks from '../../components/ComparisonLinks.astro';
+import { getAll } from '../../lib/categories';
+import { comparisonLinks } from '../../lib/comparisons';
+
+const links = comparisonLinks();
+const groups = (await getAll())
+  .map(({ category, info }) => ({ title: info.title, links: links.filter((l) => l.offers[0].startsWith(`${category}/`)) }))
+  .filter((g) => g.links.length > 0);
+---
+<Base
+  title="Head to head: free and cheap developer services"
+  description={`${links.length} side-by-side comparisons of prices, free limits and catches, such as ${links.slice(0, 2).map((l) => l.title).join(' and ')}.`}
+  breadcrumbs={[{ name: 'Head to head', path: '/compare/' }]}
+>
+  <section class="intro band">
+    <h1>Head to head</h1>
+    <p class="lede">Two services side by side: price, free limits, catches and what comes after the free plan.</p>
+  </section>
+  <section class="band facets groups">
+    {groups.map((g) => <div><h2>{g.title}</h2><ComparisonLinks links={g.links} /></div>)}
+  </section>
+</Base>

@@ -1,0 +1,39 @@
+# Pairs of offers that people choose between. Each one gets a page at /compare/<a>-vs-<b>/.
+# The table comes from the offers, so keep prices and limits out of the verdict where you can.
+# `a` comes before `b` in the alphabet. Both must be in the same category.
+- a: { name: Neon, offer: databases/neon-free }
+  b: { name: Supabase, offer: databases/supabase-free }
+  verdict: Pick Supabase if you also want auth, file storage and APIs from one place. Pick Neon if you only need Postgres, or want many small projects that wake up on their own.
+- a: { name: Cloudflare D1, offer: databases/cloudflare-d1-free }
+  b: { name: Turso, offer: databases/turso-free }
+  verdict: Pick D1 if your app already runs on Cloudflare Workers. Pick Turso if it runs elsewhere, or if you want a separate database for each user.
+- a: { name: Redis Cloud, offer: databases/redis-cloud-free }
+  b: { name: Upstash, offer: databases/upstash-redis-free }
+  verdict: Upstash gives you more memory for free, but counts every command. Redis Cloud limits memory, connections and speed instead, so it mostly suits testing.
+- a: { name: Firestore, offer: databases/firebase-firestore-free }
+  b: { name: MongoDB Atlas, offer: databases/mongodb-atlas-m0 }
+  verdict: Pick Firestore for web and mobile apps that talk to the database directly. Pick Atlas if you want standard MongoDB and have your own backend.
+- a: { name: Netlify, offer: hosting/netlify-free }
+  b: { name: Vercel, offer: hosting/vercel-hobby }
+  verdict: Vercel gives you far more traffic, but its free plan is for personal projects only. Netlify allows commercial sites, but its credits run out quickly if you deploy often.
+- a: { name: Cloudflare Pages, offer: hosting/cloudflare-pages-free }
+  b: { name: GitHub Pages, offer: hosting/github-pages }
+  verdict: Pick Cloudflare Pages for a business site, a private repository or heavy traffic. GitHub Pages is the simplest choice for docs of an open source project.
+- a: { name: Railway, offer: hosting/railway-free }
+  b: { name: Render, offer: hosting/render-web-service-free }
+  verdict: Pick Render if you need your own domain for free. Pick Railway if you need a disk that keeps its files. Both put idle apps to sleep.
+- a: { name: AWS Lambda, offer: hosting/aws-lambda-free }
+  b: { name: Cloudflare Workers, offer: hosting/cloudflare-workers-free }
+  verdict: Lambda allows heavy work, but bills you once you pass the free allowance. Workers stops at its limit instead of charging you, but allows very little CPU time per request.
+- a: { name: ChatGPT Plus, offer: ai-subscriptions/openai-chatgpt-plus }
+  b: { name: Claude Pro, offer: ai-subscriptions/anthropic-claude-pro }
+  verdict: They cost the same and both include a coding agent. OpenAI publishes estimated message ranges and Anthropic does not, so try your own work on each for a month before you pay for a year.
+- a: { name: ChatGPT Plus, offer: ai-subscriptions/openai-chatgpt-plus }
+  b: { name: Google AI Pro, offer: ai-subscriptions/google-ai-pro }
+  verdict: The prices are almost the same. ChatGPT Plus is easier to plan around, because OpenAI publishes estimated message ranges and Google describes its quota only in words.
+- a: { name: Claude Haiku 5.5, offer: ai-api/anthropic-claude-haiku-5-5 }
+  b: { name: GPT-6 Luna, offer: ai-api/openai-gpt-6-luna }
+  verdict: Short prompts cost the same on both. For long prompts GPT-6 Luna is cheaper, because its higher rate starts later and rises less.
+- a: { name: Contabo, offer: vps/contabo-cloud-vps-4 }
+  b: { name: OVHcloud, offer: vps/ovhcloud-vps-1 }
+  verdict: Contabo gives you more memory for each euro, plus a setup fee if you pay monthly. OVHcloud has the lower bill, NVMe disks and a faster connection.

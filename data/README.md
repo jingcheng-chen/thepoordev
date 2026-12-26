@@ -168,6 +168,10 @@ specs:
   whois_privacy: free          # optional: free, extra or none
 ```
 
+## Head-to-head pages
+
+[`comparisons.yaml`](comparisons.yaml) lists pairs of offers that people choose between, each with a verdict written by hand. Everything else on the page comes from the offers. Add a pair only if people really weigh the two against each other.
+
 ## Rules
 
 - No affiliate, referral or tracking links.

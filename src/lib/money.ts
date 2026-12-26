@@ -37,7 +37,10 @@ export function listedPrice({ price }: Offer): string {
 /** Where paying starts, such as "Pro, $20 per month". */
 export function upgradePrice({ upgrade }: Offer): string | undefined {
   if (!upgrade) return undefined;
-  return `${upgrade.name}, ${upgrade.amount === undefined ? 'pay as you go' : `${money(upgrade.amount, upgrade.currency)} ${PERIOD[upgrade.period]}`}`;
+  const { name, amount, currency, period } = upgrade;
+  if (amount !== undefined) return `${name}, ${money(amount, currency)} ${PERIOD[period]}`;
+  // Some providers use it as the plan's name.
+  return /pay as you go/i.test(name) ? name : `${name}, pay as you go`;
 }
 
 /** Cost in USD per month, spread over the paid term, so yearly and monthly plans can be compared. */
