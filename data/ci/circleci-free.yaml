@@ -1,0 +1,32 @@
+name: Free
+provider: CircleCI
+url: https://circleci.com/pricing/
+summary: The most free Linux minutes here, if your builds fit a small container.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 30,000 credits per month, up to 6,000 minutes on the small Docker size; 5 active users
+upgrade:
+  name: Performance
+  amount: 15
+  currency: USD
+  period: month
+card_required: false
+catches:
+- You only get 6,000 minutes on the smallest size. Larger machines use more credits per minute.
+- Unused credits expire each month.
+- Open-source projects get up to 400,000 credits, for Linux, Arm and Docker builds only.
+sources:
+- https://circleci.com/pricing/
+verified: 2026-12-25
+specs:
+  machine: Small Linux container
+  minutes_per_month: 6000
+  os:
+  - linux
+  - windows
+  - macos
+  concurrent_jobs: 30

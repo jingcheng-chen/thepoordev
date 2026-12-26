@@ -1,0 +1,22 @@
+name: Student Pack
+provider: MongoDB
+url: https://www.mongodb.com/students
+summary: Atlas credit for a course or a side project.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $50 of Atlas credit
+catches:
+- You need a payment card or PayPal account to use the credit.
+- The code expires if you do not use it within 90 days, and works once.
+sources:
+- https://www.mongodb.com/students
+verified: 2026-12-26
+specs:
+  for: students
+  eligibility: In the GitHub Student Developer Pack and at least 13 years old
+  worth: 50
+  renewable: false

@@ -1,0 +1,26 @@
+name: Hobby
+provider: GlitchTip
+url: https://glitchtip.com/pricing/
+summary: Open-source error tracking that you can also run on your own server.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1,000 events per month
+upgrade:
+  name: Small
+  amount: 15
+  currency: USD
+  period: month
+catches:
+- 1,000 events is the lowest limit here. The next plan has 100 times more.
+sources:
+- https://glitchtip.com/pricing/
+- https://glitchtip.com/
+verified: 2026-12-26
+specs:
+  watches:
+  - errors
+  errors_per_month: 1000

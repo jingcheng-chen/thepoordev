@@ -1,0 +1,28 @@
+name: GitHub runners
+provider: Ubicloud
+url: https://www.ubicloud.com/use-cases/github-actions
+summary: The cheapest extra minutes here, for GitHub Actions on Linux.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: $2.50 of credit per month, which is 1,250 minutes on 2 vCPU Linux
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+card_required: true
+catches:
+- Only for GitHub Actions.
+- You have to add a payment card before the first build.
+sources:
+- https://www.ubicloud.com/docs/github-actions-integration/price-performance
+verified: 2026-12-26
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 1250
+  extra_per_minute: 0.002
+  os:
+  - linux

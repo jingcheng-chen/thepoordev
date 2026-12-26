@@ -1,0 +1,21 @@
+name: Activate Founders
+provider: AWS
+url: https://aws.amazon.com/aws-startups/learn/applying-for-aws-activate-credits-a-step-by-step-guide/
+summary: AWS credit for founders who pay for everything themselves.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $1,000 of AWS credit; some startups can get up to $5,000 over time
+catches:
+- The credit expires after one to two years, and normal prices apply from then on.
+- You need a working company website before you apply.
+sources:
+- https://aws.amazon.com/aws-startups/learn/applying-for-aws-activate-credits-a-step-by-step-guide/
+verified: 2026-12-25
+specs:
+  for: startups
+  eligibility: Self-funded, founded in the past 10 years, with a working website and no earlier Activate credit
+  worth: 1000

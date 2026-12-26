@@ -1,0 +1,36 @@
+name: Free
+provider: GitLab
+url: https://about.gitlab.com/pricing/
+summary: Builds next to your code on GitLab.com, for small private projects.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 400 compute minutes per month per top-level group, 5 users in a private group
+upgrade:
+  name: 1,000 extra minutes
+  amount: 10
+  currency: USD
+  period: once
+card_required: true
+catches:
+- You need a payment card on file to use GitLab's own runners, even for free.
+- Public projects use up the same minutes.
+- macOS runners need the Premium plan.
+- You can buy 1,000 more minutes for $10; they are valid for a year.
+sources:
+- https://about.gitlab.com/pricing/
+- https://about.gitlab.com/pricing/faq-compute-minutes/
+- https://docs.gitlab.com/ci/runners/hosted_runners/linux/
+- https://docs.gitlab.com/ci/runners/hosted_runners/macos/
+- https://docs.gitlab.com/ci/pipelines/compute_minutes/
+verified: 2026-12-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 400
+  extra_per_minute: 0.01
+  os:
+  - linux
+  - windows

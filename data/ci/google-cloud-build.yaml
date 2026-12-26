@@ -1,0 +1,28 @@
+name: Cloud Build
+provider: Google
+url: https://cloud.google.com/build/pricing
+summary: For building containers that you run on Google Cloud.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2,500 build minutes per month on e2-standard-2, per billing account
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+catches:
+- The free minutes only count on the e2-standard-2 machine.
+- You need a Google Cloud billing account, and use beyond the free minutes is charged to it.
+- Google says the free amount may change.
+sources:
+- https://cloud.google.com/build/pricing
+verified: 2026-10-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 2500
+  extra_per_minute: 0.0061
+  os:
+  - linux

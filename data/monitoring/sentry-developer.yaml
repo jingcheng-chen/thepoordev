@@ -1,0 +1,33 @@
+name: Developer
+provider: Sentry
+url: https://sentry.io/pricing/
+summary: Shows where your code failed, with logs and a few session replays.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 5,000 errors, 5 GB of logs, 5 million spans and 50 replays per month, 1 user
+upgrade:
+  name: Team
+  amount: 29
+  currency: USD
+  period: month
+catches:
+- For one user. Adding a teammate needs the Team plan.
+- One bug in a busy app can use up 5,000 errors in a day.
+- Only 1 uptime and 1 cron monitor are included.
+sources:
+- https://sentry.io/pricing/
+verified: 2026-12-25
+specs:
+  watches:
+  - errors
+  - logs
+  - uptime
+  - cron
+  errors_per_month: 5000
+  logs_gb: 5
+  retention_days: 30
+  users: 1

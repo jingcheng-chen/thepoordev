@@ -1,0 +1,24 @@
+name: for Students
+provider: Azure
+url: https://azure.microsoft.com/en-us/free/students
+summary: Cloud credit that you can renew each year without a payment card.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $100 of credit for 12 months, plus free monthly amounts of some services
+card_required: false
+catches:
+- Only for full-time university students.
+- One account per person.
+sources:
+- https://azure.microsoft.com/en-us/free/students
+verified: 2026-10-27
+specs:
+  for: students
+  eligibility: Full-time university students
+  worth: 100
+  months: 12
+  renewable: true

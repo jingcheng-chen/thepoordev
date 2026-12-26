@@ -1,0 +1,29 @@
+name: Free credits
+provider: Semaphore
+url: https://semaphore.io/pricing
+summary: Monthly credit you can spend on Linux, Arm or Mac builds.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: $15 of credit per month, about 2,000 minutes on 2 vCPU x64 Linux
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+catches:
+- A macOS minute costs $0.09, so the $15 lasts about 165 minutes there.
+- 'Arm is cheaper: the same $15 is about 5,000 minutes on 2 vCPU.'
+- Running jobs on your own machine also costs $0.0025 a minute.
+sources:
+- https://semaphore.io/pricing
+verified: 2026-12-26
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 2000
+  extra_per_minute: 0.0075
+  os:
+  - linux
+  - macos

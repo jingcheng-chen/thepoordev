@@ -1,0 +1,24 @@
+name: for Startups
+provider: PostHog
+url: https://posthog.com/startups
+summary: Product analytics, session replay and error tracking for a new company.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $50,000 of PostHog credit for 12 months, plus partner perks
+catches:
+- You have to sign up for a paid plan first.
+- You need an email address at your own domain.
+- $50,000 only helps if you use that much; the normal free limits are already high.
+sources:
+- https://posthog.com/startups
+verified: 2026-12-26
+specs:
+  for: startups
+  eligibility: Company under 2 years old with less than $5M raised
+  worth: 50000
+  months: 12
+  renewable: false

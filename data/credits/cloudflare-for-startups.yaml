@@ -1,0 +1,24 @@
+name: for Startups, Tier 3
+provider: Cloudflare
+url: https://www.cloudflare.com/startups/
+summary: Pays for Workers, storage and databases at Cloudflare while you grow.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $10,000 of credit for one year
+catches:
+- The credit ends after a year, even if you have not used it, and cannot be extended.
+- Only for first-time applicants.
+- Larger amounts need an investor that works with Cloudflare.
+sources:
+- https://www.cloudflare.com/startups/
+verified: 2026-12-25
+specs:
+  for: startups
+  eligibility: Self-funded with under $1M raised, founded within 10 years, building a technology product, with a website and matching email
+  worth: 10000
+  months: 12
+  renewable: false

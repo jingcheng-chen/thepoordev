@@ -1,0 +1,31 @@
+name: Cloud Free
+provider: Grafana
+url: https://grafana.com/pricing/
+summary: Dashboards for metrics, logs and traces without running Grafana yourself.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 10,000 metric series, 50 GB of logs and 50 GB of traces per month, 3 users
+upgrade:
+  name: Pro, plus usage
+  amount: 19
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Everything is deleted after 14 days.
+- Pro costs $19 a month plus usage, so the bill is hard to predict.
+sources:
+- https://grafana.com/pricing/
+verified: 2026-12-26
+specs:
+  watches:
+  - uptime
+  - logs
+  - metrics
+  logs_gb: 50
+  retention_days: 14
+  users: 3

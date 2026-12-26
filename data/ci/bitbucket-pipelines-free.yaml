@@ -1,0 +1,27 @@
+name: Pipelines Free
+provider: Bitbucket
+url: https://www.atlassian.com/software/bitbucket/pricing
+summary: Only enough to try Pipelines on a Bitbucket repository.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 50 build minutes per month, shared by the whole workspace; 5 users
+upgrade:
+  name: Standard, per user
+  amount: 3.65
+  currency: USD
+  period: month
+catches:
+- 50 minutes is about two short builds a week.
+- Buying 1,000 more minutes costs $10 a month and needs the Standard plan.
+sources:
+- https://www.atlassian.com/software/bitbucket/pricing
+verified: 2026-12-25
+specs:
+  machine: Linux container
+  minutes_per_month: 50
+  os:
+  - linux

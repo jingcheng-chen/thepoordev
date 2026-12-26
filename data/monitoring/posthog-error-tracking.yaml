@@ -1,0 +1,25 @@
+name: Error tracking
+provider: PostHog
+url: https://posthog.com/error-tracking/pricing
+summary: A high free limit for errors, next to product analytics.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 100,000 exceptions per month
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: false
+catches:
+- With a card on file, more than 100,000 exceptions are charged, unless you set a billing limit.
+sources:
+- https://posthog.com/docs/error-tracking/pricing
+verified: 2026-12-26
+specs:
+  watches:
+  - errors
+  errors_per_month: 100000

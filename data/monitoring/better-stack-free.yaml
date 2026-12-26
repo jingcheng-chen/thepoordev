@@ -1,0 +1,37 @@
+name: Free
+provider: Better Stack
+url: https://betterstack.com/pricing
+summary: Uptime, logs and errors in one place, for personal projects.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 10 monitors and heartbeats, 1 status page, 3 GB of logs, 100,000 exceptions per month
+upgrade:
+  name: 50 more monitors
+  amount: 25
+  currency: USD
+  period: month
+catches:
+- The plan is meant for personal projects.
+- Logs are kept for only 3 days.
+- Uptime checks run every 3 minutes.
+- 'Paid use is priced per part: 50 more monitors cost $25 a month.'
+sources:
+- https://betterstack.com/pricing
+- https://betterstack.com/community/comparisons/better-stack-vs-uptimerobot/
+verified: 2026-12-26
+specs:
+  watches:
+  - uptime
+  - cron
+  - errors
+  - logs
+  - metrics
+  monitors: 10
+  interval_minutes: 3
+  errors_per_month: 100000
+  logs_gb: 3
+  retention_days: 3

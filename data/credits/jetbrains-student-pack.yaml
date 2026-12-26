@@ -1,0 +1,23 @@
+name: Student Pack
+provider: JetBrains
+url: https://www.jetbrains.com/academy/student-pack/
+summary: All JetBrains editors for learning.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: IntelliJ IDEA Ultimate, ReSharper and all other JetBrains IDEs and .NET tools
+catches:
+- You may not use it for commercial work.
+- JetBrains AI Pro is not included.
+sources:
+- https://sales.jetbrains.com/hc/en-gb/articles/207241195-Do-you-offer-free-educational-licenses-for-students-and-teachers
+- https://education.github.com/pack
+verified: 2026-12-23
+specs:
+  for: students
+  eligibility: Students and teachers
+  months: 12
+  renewable: true

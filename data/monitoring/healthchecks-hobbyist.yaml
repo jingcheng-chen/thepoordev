@@ -1,0 +1,26 @@
+name: Hobbyist
+provider: Healthchecks.io
+url: https://healthchecks.io/pricing/
+summary: Tells you when a cron job or backup did not run.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 20 jobs, 100 log entries per job
+upgrade:
+  name: Business
+  amount: 20
+  currency: USD
+  period: month
+catches:
+- It waits for a signal from your job. It does not visit your website.
+- The $5 Supporter plan has the same limits; more jobs start with Business.
+sources:
+- https://healthchecks.io/pricing/
+verified: 2026-12-25
+specs:
+  watches:
+  - cron
+  monitors: 20

@@ -1,0 +1,21 @@
+name: Startup Program, self-funded
+provider: Neon
+url: https://neon.com/startups
+summary: Postgres credit for a first product.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: Up to $1,000 of Neon credit for 12 months
+catches:
+- The larger amounts are for startups with venture funding or an accelerator.
+sources:
+- https://neon.com/startups
+verified: 2026-12-26
+specs:
+  for: startups
+  eligibility: Early-stage, less than $1M in funding, building a first product
+  worth: 1000
+  months: 12

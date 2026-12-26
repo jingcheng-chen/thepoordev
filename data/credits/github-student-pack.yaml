@@ -1,0 +1,21 @@
+name: Student Developer Pack
+provider: GitHub
+url: https://education.github.com/pack
+summary: One application that opens many student offers, so start here.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: GitHub Pro and Copilot Student, plus offers from Azure, Heroku, MongoDB, JetBrains, Namecheap, Sentry and others
+catches:
+- Each offer has its own end date; many domains are free for one year only.
+- You have to prove that you are enrolled, for example with a dated school ID.
+sources:
+- https://education.github.com/pack
+- https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student
+verified: 2026-12-23
+specs:
+  for: students
+  eligibility: Enrolled in a school, college or homeschool program that gives a degree or diploma, and at least 13 years old

@@ -14,7 +14,7 @@ export interface Facet {
 }
 
 /** The menu shows one drop-down per group, in this order. */
-export const GROUPS = ['Hosting', 'Backend', 'AI'] as const;
+export const GROUPS = ['Hosting', 'Backend', 'AI', 'Tools', 'Credits'] as const;
 
 interface Definition<C extends Category> {
   group: (typeof GROUPS)[number];
@@ -85,6 +85,8 @@ const RUNTIMES = {
 const ENGINES = {
   postgres: 'Postgres', mysql: 'MySQL', sqlite: 'SQLite', mongodb: 'MongoDB', redis: 'Redis', kv: 'Key-value', other: 'Other',
 } as const;
+const SYSTEMS = { linux: 'Linux', windows: 'Windows', macos: 'macOS' } as const;
+const WATCHES = { uptime: 'Uptime', cron: 'Cron jobs', errors: 'Errors', logs: 'Logs', metrics: 'Metrics' } as const;
 const KINDS = { assistant: 'Chat assistant', coding: 'Coding', both: 'Chat and coding' } as const;
 
 const definitions: { [C in Category]: Definition<C> } = {
@@ -244,6 +246,67 @@ const definitions: { [C in Category]: Definition<C> } = {
       ['Extra 1,000', s.extra_per_1000 === undefined ? 'Not listed' : money(s.extra_per_1000, price.currency)],
       ['Domains', quantity(s.sending_domains)],
       ['Logs kept', s.log_days === undefined ? 'Unknown' : `${s.log_days} ${s.log_days === 1 ? 'day' : 'days'}`],
+    ],
+  },
+  ci: {
+    group: 'Tools',
+    title: 'CI minutes',
+    heading: 'Free and cheap CI minutes',
+    noun: ['CI plan', 'CI plans'],
+    blurb: 'Hosted build machines, by minutes included and the price of the next one.',
+    facetLabel: 'Builds on',
+    facets: (o) => o.specs.os.map((s) => ({ slug: s, label: SYSTEMS[s], phrase: `for ${SYSTEMS[s]}` })),
+    compare: (o) => (o.price.period === 'usage' ? toUsd(2000 * o.specs.extra_per_minute!, o.price.currency) : usdPerMonth(o)),
+    tie: (o) => amountOf(o.specs.minutes_per_month),
+    sortNote: 'Sorted by price, then by minutes included. Minutes are for the machine shown; larger ones use them up faster.',
+    headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_minute!, o.price.currency)), unit: 'per minute' } : monthly(o)),
+    cells: ({ specs: s, price }) => [
+      ['Minutes a month', quantity(s.minutes_per_month)],
+      ['Machine', s.machine],
+      ['Extra minute', s.extra_per_minute === undefined ? 'Not listed' : money(s.extra_per_minute, price.currency)],
+      ['Jobs at once', quantity(s.concurrent_jobs)],
+      ['Builds on', s.os.map((o) => SYSTEMS[o]).join(', ')],
+    ],
+  },
+  monitoring: {
+    group: 'Tools',
+    title: 'Monitoring',
+    heading: 'Free and cheap monitoring',
+    noun: ['monitoring plan', 'monitoring plans'],
+    blurb: 'Know when your site is down, a cron job is late or your code throws errors.',
+    facetLabel: 'Watches',
+    facets: (o) => o.specs.watches.map((w) => ({ slug: slugify(WATCHES[w]), label: WATCHES[w], phrase: `for ${w === 'cron' ? 'cron jobs' : w}` })),
+    compare: usdPerMonth,
+    sortNote: 'Sorted by price. Plans with the same price are in alphabetical order, because they watch different things.',
+    headline: monthly,
+    cells: ({ specs: s }) => [
+      ['Watches', s.watches.map((w) => WATCHES[w]).join(', ')],
+      ['Monitors', s.watches.includes('uptime') || s.watches.includes('cron') ? quantity(s.monitors) : 'None'],
+      ['Checks every', !s.watches.includes('uptime') ? 'No checks' : s.interval_minutes === undefined ? 'Unknown' : `${s.interval_minutes} min`],
+      ['Errors a month', s.watches.includes('errors') ? quantity(s.errors_per_month) : 'None'],
+      ['Logs a month', !s.watches.includes('logs') ? 'None' : s.logs_gb === undefined ? 'Unknown' : s.logs_gb === 'unlimited' ? 'Unlimited' : size(s.logs_gb)],
+      ['History', s.retention_days === undefined ? 'Unknown' : `${s.retention_days} days`],
+    ],
+  },
+  credits: {
+    group: 'Credits',
+    title: 'Credits',
+    heading: 'Free credits and plans',
+    noun: ['offer', 'offers'],
+    blurb: 'For students and for startups without an investor: who qualifies, how much, and for how long.',
+    facetLabel: 'Who it is for',
+    facets: ({ specs: { for: who } }) => [{ slug: who, label: who === 'students' ? 'Students' : 'Startups', phrase: `for ${who}` }],
+    compare: (o) => -toUsd(o.specs.worth ?? 0, o.price.currency),
+    sortNote: 'Sorted by the largest credit first. Offers without a published amount come last.',
+    headline: ({ specs: s, price }) =>
+      s.worth ? { price: money(s.worth, price.currency), unit: 'in credits, at most' }
+      : s.for === 'students' ? { price: 'Free', unit: 'for students' }
+      : { price: 'Credits', unit: 'amount varies' },
+    cells: ({ specs: s }) => [
+      ['For', s.for === 'students' ? 'Students' : 'Startups'],
+      ['Who qualifies', s.eligibility],
+      ['Lasts', s.months === undefined ? 'Unknown' : `${s.months} months`],
+      ['Renewable', yesNo(s.renewable)],
     ],
   },
   domains: {

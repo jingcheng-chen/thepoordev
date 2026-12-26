@@ -31,7 +31,7 @@ npm run dev        # http://localhost:4321
 
 ## What gets accepted
 
-- It is cheap or free compared with the alternatives, and an ordinary developer can sign up for it.
+- It is cheap or free compared with the alternatives, and an ordinary developer can sign up for it. The exception is `credits`: student offers and startup programs with open applications. Programs that need an investor or a referral do not count.
 - Every number can be confirmed on an official page listed under `sources`. Reviews and comparison sites do not count.
 - The catches are honest: renewal price, up-front payment, card required, sleeps when idle, hard limits.
 - No affiliate, referral, coupon or tracking links.

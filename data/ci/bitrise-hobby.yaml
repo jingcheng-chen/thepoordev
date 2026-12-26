@@ -1,0 +1,28 @@
+name: Hobby
+provider: Bitrise
+url: https://bitrise.io/hobby-plan
+summary: Mobile app builds, with a cap on what extra minutes can cost.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 500 build minutes per month on Linux or macOS, any number of members
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: true
+catches:
+- Bitrise checks a payment card before you can start, but does not charge it unless you turn on pay as you go.
+- Pay as you go never costs more than $15 a month.
+sources:
+- https://bitrise.io/hobby-plan
+verified: 2026-12-25
+specs:
+  machine: Linux or macOS
+  minutes_per_month: 500
+  os:
+  - linux
+  - macos

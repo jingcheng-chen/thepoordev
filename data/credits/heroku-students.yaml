@@ -1,0 +1,25 @@
+name: for GitHub Students
+provider: Heroku
+url: https://www.heroku.com/github-students/
+summary: Enough for a small app on Heroku for two years.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $13 per month for 24 months, for dynos, Postgres and key-value storage
+card_required: true
+catches:
+- Credit you do not use in a month is lost.
+- A payment card is required, and use above $13 a month is charged to it.
+- After 24 months you pay or shut down.
+sources:
+- https://www.heroku.com/github-students/
+verified: 2026-12-26
+specs:
+  for: students
+  eligibility: In the GitHub Student Developer Pack and at least 18 years old
+  worth: 312
+  months: 24
+  renewable: false

@@ -1,0 +1,21 @@
+name: for Startups
+provider: MongoDB
+url: https://www.mongodb.com/solutions/startups
+summary: Atlas credit for a startup with one software product.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: Atlas credit, up to $15,000 depending on your stage and investor
+catches:
+- Without an investor or accelerator you may get much less than $15,000.
+- $500 of credit lasts six months; larger amounts last 12.
+- You have to use the code within 30 days.
+sources:
+- https://www.mongodb.com/solutions/startups
+verified: 2026-12-26
+specs:
+  for: startups
+  eligibility: Company up to 7 years old, Series B or earlier, one software product, with a website and LinkedIn page; no agencies
