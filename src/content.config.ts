@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { schemas } from './lib/schema';
+import { schemas, stackSchema } from './lib/schema';
 
 const from = (folder: string) => glob({ pattern: '*.yaml', base: `./data/${folder}` });
 
@@ -13,5 +13,6 @@ export const collections = {
   storage: defineCollection({ loader: from('storage'), schema: schemas.storage }),
   auth: defineCollection({ loader: from('auth'), schema: schemas.auth }),
   email: defineCollection({ loader: from('email'), schema: schemas.email }),
+  stacks: defineCollection({ loader: from('stacks'), schema: stackSchema }),
   domains: defineCollection({ loader: from('domains'), schema: schemas.domains }),
 };

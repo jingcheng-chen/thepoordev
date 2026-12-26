@@ -7,8 +7,8 @@ import { appendFileSync, globSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { isAffiliateUrl } from '../src/lib/schema.ts';
 
-const args = process.argv.slice(2).filter((f) => f.startsWith('data/') && f.endsWith('.yaml') && f.split('/').length === 3);
-const files = process.argv.length > 2 ? args : globSync('data/*/*.yaml');
+const args = process.argv.slice(2).filter((f) => f.startsWith('data/') && f.endsWith('.yaml') && f.split('/').length === 3 && !f.startsWith('data/stacks/'));
+const files = process.argv.length > 2 ? args : globSync('data/*/*.yaml', { exclude: ['data/stacks/*'] });
 
 const usedIn = new Map<string, string[]>();
 for (const file of files) {

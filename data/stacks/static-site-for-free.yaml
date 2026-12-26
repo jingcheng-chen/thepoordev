@@ -1,0 +1,20 @@
+title: Run a static site for $0
+summary: For a portfolio, docs or a landing page that also needs a contact form or a small API.
+commercial: false
+budget: { amount: 0, currency: USD }
+parts:
+  - need: Hosting
+    offer: hosting/cloudflare-pages-free
+    why: Static requests are unlimited, so a busy day does not cost anything, and you get a free pages.dev address.
+    first_limit: 500 builds a month, or 20,000 files in one site. Most sites reach neither.
+    alternatives: [hosting/github-pages, hosting/netlify-free]
+  - need: Contact form or small API
+    offer: hosting/cloudflare-workers-free
+    why: It runs the code behind a form without a server to look after.
+    first_limit: 100,000 requests a day, shared with Pages Functions. After that, calls fail until midnight UTC.
+  - need: Your own domain
+    offer: domains/cloudflare-com
+    optional: true
+    why: The price is the same in the first year and at renewal.
+    first_limit: This is the only part that costs money. Skip it and use the free address.
+    alternatives: [domains/spaceship-com]

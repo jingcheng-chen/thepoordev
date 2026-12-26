@@ -246,5 +246,41 @@ export const schemas = {
   ),
 };
 
+const offerRef = z.string().regex(/^[a-z-]+\/[a-z0-9-]+$/, 'must be <category>/<file name without .yaml>, such as hosting/vercel-hobby');
+
+/** A set of offers that work together, in data/stacks/. Prices, catches and dates come from the offers. */
+export const stackSchema = z.strictObject({
+  title: text.max(80),
+  /** Who it suits, in one sentence. */
+  summary: text.max(200),
+  /** May the reader earn money with it? Then every hosting part must allow commercial use. */
+  commercial: z.boolean(),
+  /** The monthly total may not go over this. */
+  budget: z.strictObject({ amount, currency: z.enum(['USD', 'EUR', 'GBP']) }),
+  parts: z
+    .array(
+      z
+        .strictObject({
+          /** What this part does, such as Database. */
+          need: text.max(40),
+          offer: offerRef,
+          why: text.max(240),
+          /** What you run into first, and what happens then. */
+          first_limit: text.max(240),
+          /** Monthly cost in the offer's currency, when it is not simply the listed price. */
+          estimate: amount.optional(),
+          /** The use that the estimate is based on. */
+          assumes: text.max(160).optional(),
+          /** Shown with its price, but not counted in the total. */
+          optional: z.boolean().optional(),
+          /** Other offers that fit here too. */
+          alternatives: z.array(offerRef).min(1).max(4).optional(),
+        })
+        .refine((p) => (p.estimate === undefined) === (p.assumes === undefined), { path: ['assumes'], message: 'goes together with estimate' }),
+    )
+    .min(2),
+});
+export type Stack = z.infer<typeof stackSchema>;
+
 export type Change = z.infer<typeof change>;
 export type Offer<C extends Category = Category> = z.infer<(typeof schemas)[C]>;

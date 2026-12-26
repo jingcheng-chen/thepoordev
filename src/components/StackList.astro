@@ -1,0 +1,20 @@
+---
+import { money } from '../lib/money';
+import type { StackPage } from '../lib/stack-pages';
+
+interface Props {
+  stacks: StackPage[];
+}
+const { stacks } = Astro.props;
+---
+<ul class="stacks">
+  {stacks.map(({ id, stack, parts, monthly }) => (
+    <li>
+      <a href={`/stacks/${id}/`}>
+        <span class="tag"><b>{money(monthly, stack.budget.currency)}</b><span>a month</span></span>
+        <strong>{stack.title}</strong>
+        <span>{parts.filter((p) => !p.part.optional).map((p) => `${p.item.offer.provider} ${p.item.offer.name}`).join(' + ')}</span>
+      </a>
+    </li>
+  ))}
+</ul>

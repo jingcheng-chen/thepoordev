@@ -10,7 +10,8 @@ export const fx = parse(readFileSync('data/fx.yaml', 'utf8')) as {
   per_eur: Record<Currency, number>;
 };
 
-export const toUsd = (amount: number, currency: Currency) => (amount / fx.per_eur[currency]) * fx.per_eur.USD;
+export const convert = (amount: number, from: Currency, to: Currency) => (amount / fx.per_eur[from]) * fx.per_eur[to];
+export const toUsd = (amount: number, currency: Currency) => convert(amount, currency, 'USD');
 
 export function money(amount: number, currency: Currency = 'USD'): string {
   const whole = Number.isInteger(amount);
@@ -45,11 +46,17 @@ export function usdPerMonth({ price }: Offer): number {
   return price.period === 'year' ? usd / 12 : usd;
 }
 
+/** Months covered by the first payment. */
+const paidMonths = ({ commitment_months, period }: Offer['price']) =>
+  period === 'usage' || period === 'once' ? 1 : (commitment_months ?? (period === 'year' ? 12 : 1));
+
+/** The first payment, in the offer's currency. Pay-as-you-go is billed later, so it is 0. */
+export const firstPayment = (price: Offer['price']) =>
+  (price.amount ?? 0) * (price.period === 'year' ? paidMonths(price) / 12 : paidMonths(price));
+
 /** What you have to pay on day one to get the listed price, when that is more than one month. */
 export function upfront({ price }: Offer): string | undefined {
-  if (!price.amount) return undefined;
-  const months = price.commitment_months ?? (price.period === 'year' ? 12 : 1);
-  if (months <= 1 || price.period === 'usage' || price.period === 'once') return undefined;
-  const total = price.period === 'year' ? price.amount * (months / 12) : price.amount * months;
-  return `${money(Math.round(total * 100) / 100, price.currency)} up front for ${months} months`;
+  const months = paidMonths(price);
+  if (!price.amount || months <= 1) return undefined;
+  return `${money(Math.round(firstPayment(price) * 100) / 100, price.currency)} up front for ${months} months`;
 }

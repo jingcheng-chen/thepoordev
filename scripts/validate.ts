@@ -1,9 +1,18 @@
 /** Checks every file in data/ against the schema. Usage: npm run validate [file ...] */
-import { globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname, relative, sep } from 'node:path';
 import { parse } from 'yaml';
-import { CATEGORIES, schemas, type Category } from '../src/lib/schema.ts';
+import { CATEGORIES, schemas, stackSchema, type Category, type Offer } from '../src/lib/schema.ts';
 import { COUNTRIES } from '../src/lib/countries.ts';
+import { stackProblems } from '../src/lib/stacks.ts';
+
+/** Reads an offer that a stack refers to, whether or not it is being checked itself. */
+function findOffer(ref: string): Offer | undefined {
+  const file = `data/${ref}.yaml`;
+  const category = ref.split('/')[0] as Category;
+  if (!CATEGORIES.includes(category) || !existsSync(file)) return undefined;
+  return schemas[category].safeParse(parse(readFileSync(file, 'utf8'))).data;
+}
 
 const args = process.argv.slice(2);
 const files = (args.length ? args : globSync('data/**/*.{yaml,yml}'))
@@ -16,9 +25,10 @@ const seen = new Map<string, string>();
 
 for (const file of files) {
   const fail = (message: string) => problems.push(`${file}: ${message}`);
-  const category = basename(dirname(file)) as Category;
-  if (!/^data\/[^/]+\/[^/]+$/.test(file) || !CATEGORIES.includes(category)) {
-    fail(`must be directly inside one of: ${CATEGORIES.map((c) => `data/${c}/`).join(', ')}`);
+  const folder = basename(dirname(file));
+  const category = folder as Category;
+  if (!/^data\/[^/]+\/[^/]+$/.test(file) || !(folder === 'stacks' || CATEGORIES.includes(category))) {
+    fail(`must be directly inside one of: ${[...CATEGORIES, 'stacks'].map((c) => `data/${c}/`).join(', ')}`);
     continue;
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*\.yaml$/.test(basename(file))) {
@@ -31,9 +41,13 @@ for (const file of files) {
     fail(`is not valid YAML. ${(error as Error).message}`);
     continue;
   }
-  const result = schemas[category].safeParse(raw);
+  const result = folder === 'stacks' ? stackSchema.safeParse(raw) : schemas[category].safeParse(raw);
   if (!result.success) {
     for (const issue of result.error.issues) fail(`${issue.path.join('.') || 'file'}: ${issue.message}`);
+    continue;
+  }
+  if ('parts' in result.data) {
+    stackProblems(result.data, findOffer).forEach(fail);
     continue;
   }
   const offer = result.data;
@@ -52,4 +66,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem(s). The format is explained in data/README.md.`);
   process.exit(1);
 }
-console.log(`✓ ${files.length} offer(s) are valid.`);
+console.log(`✓ ${files.length} file(s) are valid.`);

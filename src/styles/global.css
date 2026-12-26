@@ -112,6 +112,32 @@ nav.facets { padding-block: clamp(24px, 4vw, 44px); display: grid; gap: 14px; }
 .facets [aria-current] { font-weight: 700; text-decoration: none; }
 .ask { background: var(--tint); padding-block: clamp(28px, 4vw, 48px); display: grid; gap: 10px; }
 
+/* Stacks */
+.home-stacks { padding-block: clamp(32px, 5vw, 60px); display: grid; gap: 12px; border-bottom: 1px solid var(--line); }
+.home-stacks h2 a { text-decoration: none; }
+.stacks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; padding-block: 10px 20px; }
+.stacks a { display: grid; justify-items: start; align-content: start; gap: 8px; height: 100%; padding: 16px; background: var(--tint); text-decoration: none; }
+.stacks a:hover { box-shadow: 0 0 0 3px var(--ink); }
+.stacks strong { font-size: 20px; line-height: 1.25; }
+.stacks a > span:last-child { font-size: 15px; color: var(--soft); }
+.stack { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 56px; align-items: start; padding-block: 12px clamp(28px, 4vw, 48px); }
+.receipt { width: 100%; border-collapse: collapse; background: var(--label); color: var(--on-label); font-variant-numeric: tabular-nums; }
+.receipt th, .receipt td { padding: 10px 16px; vertical-align: top; text-align: left; font-weight: 700; }
+.receipt td { text-align: right; white-space: nowrap; }
+.receipt th span { display: block; font-size: 14px; font-weight: 400; }
+.receipt tfoot tr:first-child > * { border-top: 3px solid currentColor; }
+.receipt tr:last-child > * { padding-bottom: 16px; }
+.receipt .total > * { font-size: 22px; font-weight: 900; font-stretch: 85%; }
+.parts { margin: 0; padding: 0; list-style: none; }
+.parts > li { display: grid; gap: 8px; padding-block: 0 24px; }
+.parts > li + li { padding-top: 24px; border-top: 1px solid var(--line); }
+.parts h2 { font-size: 22px; }
+.parts dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 16px; margin: 0; font-size: 15px; }
+.parts dt { font-weight: 700; }
+.parts dd { margin: 0; }
+.parts dd ul { display: grid; gap: 4px; }
+.stack .note { grid-column: 1 / -1; }
+
 /* What changed */
 .changelog { display: grid; gap: 32px; padding-block: 12px clamp(28px, 4vw, 48px); }
 .changelog h2 { font-size: 22px; margin-bottom: 8px; }
@@ -133,7 +159,7 @@ footer.site { padding-block: 28px 40px; font-size: 14px; color: var(--soft); dis
 footer.site p:nth-child(2) { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
 @media (max-width: 860px) {
-  .category, .prose, .detail { grid-template-columns: minmax(0, 1fr); }
+  .category, .prose, .detail, .stack { grid-template-columns: minmax(0, 1fr); }
   .offers, .offers tbody, .offers .more, .offers .more td { display: block; }
   .offers [hidden], .offers[hidden] { display: none; }
   .offers thead { display: none; }
@@ -145,6 +171,11 @@ footer.site p:nth-child(2) { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   output { margin-left: 0; }
 }
 @media (max-width: 520px) {
+  /* Beside the logo, so the menu stays on one line. */
+  header.site { position: relative; }
+  header.site nav > a:last-child { position: absolute; top: 6px; right: max(16px, 4vw); }
+  .parts dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .parts dd { margin-bottom: 8px; }
   .changelog li { grid-template-columns: minmax(0, 1fr); }
   .offers .plan { flex-basis: 100%; }
   .price { width: auto; display: flex; align-items: center; gap: 10px; }
