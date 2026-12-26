@@ -31,3 +31,4 @@ specs:
   disk_type: nvme
   port_mbps: 2500
   ipv4: included
+  traffic_tb: unlimited

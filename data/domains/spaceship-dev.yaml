@@ -7,11 +7,13 @@ price:
   currency: USD
   period: year
   renewal: 12.42
+card_required: false
 catches:
 - First-year sale price with no stated end date; it renews at $12.42.
 - A $0.20 ICANN fee per year is added at checkout.
 sources:
 - https://www.spaceship.com/domains/gtld/dev/
+- https://www.spaceship.com/legal/universal-terms-of-service-agreement/
 verified: 2026-12-26
 specs:
   tld: .dev

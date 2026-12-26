@@ -18,7 +18,7 @@ sources:
 - https://stytch.com/pricing
 - https://stytch.com/docs/consumer-auth/overview
 verified: 2026-12-26
-not_stated: [card_required, extra_per_user]
+not_stated: [card_required, extra_per_user, custom_domain]
 specs:
   users_included: 10000
   social_login: true

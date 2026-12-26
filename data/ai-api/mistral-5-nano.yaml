@@ -13,6 +13,7 @@ sources:
 - https://docs.mistral.ai/models/mistral-5-nano
 - https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   input_per_mtok: 0.105
   output_per_mtok: 0.3

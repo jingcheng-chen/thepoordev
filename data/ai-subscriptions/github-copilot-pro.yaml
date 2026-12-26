@@ -6,12 +6,14 @@ price:
   amount: 10
   currency: USD
   period: month
+card_required: false
 catches:
 - A third of the monthly credits is a separate flex allotment.
 - GitHub may train AI models on your interaction data unless you opt out.
 sources:
 - https://github.com/features/copilot/plans
 - https://docs.github.com/en/copilot/get-started/plans
+- https://docs.github.com/en/billing/reference/supported-payment-methods
 verified: 2026-12-22
 specs:
   kind: coding

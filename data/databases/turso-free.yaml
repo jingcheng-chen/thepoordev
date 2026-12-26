@@ -21,6 +21,7 @@ catches:
 sources:
 - https://turso.tech/pricing.md
 verified: 2026-12-25
+not_stated: [sleeps_when_idle]
 specs:
   engine: sqlite
   storage_gb: 5

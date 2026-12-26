@@ -19,6 +19,7 @@ catches:
 - Only 2 triggers, which are the alerts, are included.
 sources:
 - https://www.honeycomb.io/pricing
+- https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage
 verified: 2026-12-25
 not_applicable: [logs_gb]
 not_stated: [card_required, users]
@@ -26,3 +27,4 @@ specs:
   watches:
   - logs
   - metrics
+  retention_days: 60

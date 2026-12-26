@@ -12,7 +12,7 @@ sources:
 - https://developers.openai.com/api/docs/guides/your-data.md
 - https://developers.openai.com/api/docs/models/gpt-6-luna.md
 verified: 2026-12-17
-not_stated: [open_weights]
+not_stated: [open_weights, card_required]
 specs:
   model_id: gpt-6-luna
   trains_on_data: false

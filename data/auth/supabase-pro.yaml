@@ -6,6 +6,7 @@ price:
   amount: 25
   currency: USD
   period: month
+card_required: true
 catches:
 - Your own domain costs another $10 a month.
 - Company SSO covers 50 users a month; each one after that costs $0.015.
@@ -14,6 +15,7 @@ catches:
 sources:
 - https://supabase.com/pricing
 - https://supabase.com/docs/guides/auth/passkeys
+- https://supabase.com/docs/guides/platform/billing-faq
 verified: 2026-12-26
 specs:
   users_included: 100000

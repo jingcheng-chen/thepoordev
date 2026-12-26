@@ -20,6 +20,7 @@ catches:
 - Pro costs $19 a month plus usage, so the bill is hard to predict.
 sources:
 - https://grafana.com/pricing/
+- https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/
 verified: 2026-12-26
 not_stated: [monitors]
 specs:
@@ -30,3 +31,4 @@ specs:
   logs_gb: 50
   retention_days: 14
   users: 3
+  interval_minutes: 0.17

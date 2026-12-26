@@ -12,10 +12,15 @@ free_tier:
 catches:
 - You have to verify your student status.
 - In some countries, including the UK and Japan, you must be above the age of consent.
+- Students keep access for one year, or six months at a bootcamp, and then have to verify again.
 sources:
 - https://www.figma.com/education/
+- https://help.figma.com/hc/en-us/articles/360041061214-Figma-for-Education
 verified: 2026-12-26
 not_applicable: [worth]
+not_stated: [card_required]
 specs:
   for: students
   eligibility: Over 13 and in a high school, university, trade school, bootcamp or online course
+  months: 12
+  renewable: true

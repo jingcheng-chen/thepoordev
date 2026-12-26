@@ -17,6 +17,7 @@ sources:
 - https://www.notion.com/help/notion-for-education
 verified: 2026-12-26
 not_applicable: [worth]
+not_stated: [card_required]
 specs:
   for: students
   eligibility: Students and teachers at an accredited college or university

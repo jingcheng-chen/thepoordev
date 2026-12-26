@@ -9,6 +9,7 @@ price:
 free_tier:
   type: credits
   limits: $10,000 of credit for one year
+card_required: false
 catches:
 - The credit ends after a year, even if you have not used it, and cannot be extended.
 - Only for first-time applicants.

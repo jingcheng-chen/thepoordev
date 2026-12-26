@@ -9,12 +9,17 @@ price:
 free_tier:
   type: credits
   limits: Azure credit that starts small and can reach $150,000 over time
+card_required: true
 catches:
-- Microsoft does not say how much you start with.
+- You start with $200 for 90 days. Verifying your business adds $4,800 for 180 days, and only startups that reach $25,000 get two years.
 - To unlock more, you have to show progress and keep using Azure.
 sources:
 - https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview
+- https://learn.microsoft.com/en-us/startups/microsoft-for-startups/mfs-faqs
 verified: 2026-11-14
 specs:
   for: startups
   eligibility: Startups that apply; reviewed within about three business days, and no investor is needed
+  months: 24
+  renewable: false
+  worth: 150000

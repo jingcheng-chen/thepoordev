@@ -16,6 +16,7 @@ catches:
 sources:
 - https://posthog.com/startups
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   for: startups
   eligibility: Company under 2 years old with less than $5M raised

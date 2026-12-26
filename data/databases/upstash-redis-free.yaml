@@ -23,6 +23,7 @@ sources:
 - https://upstash.com/docs/redis/help/faq.md
 verified: 2026-12-25
 not_applicable: [sleeps_when_idle]
+not_stated: [backups]
 specs:
   engine: redis
   storage_gb: 0.25

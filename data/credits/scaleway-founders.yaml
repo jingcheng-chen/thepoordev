@@ -15,6 +15,7 @@ catches:
 sources:
 - https://www.scaleway.com/en/startup-program/founders-program/
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   for: startups
   eligibility: Company under 5 years old, with fewer than 50 employees and new to Scaleway

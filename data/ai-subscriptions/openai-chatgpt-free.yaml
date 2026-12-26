@@ -15,6 +15,7 @@ sources:
 - https://learn.chatgpt.com/docs/pricing
 - https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   kind: both
   usage: Limited Codex use, no published number

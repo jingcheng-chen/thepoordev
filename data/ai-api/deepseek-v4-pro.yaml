@@ -13,6 +13,7 @@ sources:
 - https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
 - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
 verified: 2026-12-26
+not_stated: [trains_on_data, card_required]
 specs:
   model_id: deepseek-v4-pro
   context_tokens: 1000000

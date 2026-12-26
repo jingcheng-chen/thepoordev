@@ -18,6 +18,7 @@ sources:
 - https://aws.amazon.com/cognito/pricing/
 - https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html
 - https://aws.amazon.com/resources/create-account/
+- https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-add-custom-domain.html
 verified: 2026-12-26
 specs:
   users_included: 10000
@@ -25,3 +26,4 @@ specs:
   social_login: true
   passkeys: false
   enterprise_sso: included
+  custom_domain: true

@@ -20,6 +20,7 @@ catches:
 - Only 1 uptime and 1 cron monitor are included.
 sources:
 - https://sentry.io/pricing/
+- https://docs.sentry.io/product/monitors-and-alerts/monitors/uptime-monitoring/
 verified: 2026-12-25
 not_stated: [card_required]
 specs:
@@ -33,3 +34,4 @@ specs:
   retention_days: 30
   users: 1
   monitors: 2
+  interval_minutes: 1

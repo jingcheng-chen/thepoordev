@@ -7,10 +7,12 @@ price:
   currency: USD
   period: year
   renewal: 10.68
+card_required: false
 catches:
 - A $0.20 ICANN fee per year is added at checkout.
 sources:
 - https://www.spaceship.com/domains/gtld/com/
+- https://www.spaceship.com/legal/universal-terms-of-service-agreement/
 verified: 2026-12-26
 specs:
   tld: .com

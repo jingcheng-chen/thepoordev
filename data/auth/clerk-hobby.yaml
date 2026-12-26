@@ -22,6 +22,7 @@ catches:
 sources:
 - https://clerk.com/pricing
 verified: 2026-12-26
+not_applicable: [extra_per_user]
 specs:
   users_included: 50000
   social_login: true

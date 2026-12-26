@@ -20,9 +20,11 @@ catches:
 sources:
 - https://www.pingcap.com/tidb-cloud-starter-pricing-details/
 - https://docs.pingcap.com/tidbcloud/backup-and-restore-serverless/
+- https://www.pingcap.com/pricing/
 verified: 2026-12-26
 specs:
   engine: mysql
   storage_gb: 5
   max_databases: 5
   backups: true
+  sleeps_when_idle: true
