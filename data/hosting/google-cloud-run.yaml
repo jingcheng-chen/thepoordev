@@ -13,9 +13,9 @@ catches:
 - A Google Cloud billing account is required, and usage past the free tier is billed.
 - Free outbound transfer is only 1 GB per month, from North America.
 sources:
-- https://cloud.google.com/run/pricing
 - https://docs.cloud.google.com/free
-verified: 2026-10-27
+- https://cloud.google.com/run/pricing
+verified: 2026-12-26
 specs:
   runs:
   - node
