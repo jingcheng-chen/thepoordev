@@ -16,6 +16,7 @@ sources:
 - https://mistral.ai/pricing/
 - https://docs.mistral.ai/admin/billing-usage/usage-limits
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   kind: both
   usage: Limited coding sessions, no published number

@@ -8,12 +8,15 @@ price:
 free_tier:
   type: forever
   limits: 10 requests per minute, 100 requests and 200,000 tokens per day, per model
+card_required: false
 catches:
 - The free plan allows only 100 requests per day per model.
 sources:
 - https://console.groq.com/docs/models.md
 - https://console.groq.com/docs/rate-limits
 - https://console.groq.com/docs/prompt-caching
+- https://console.groq.com/docs/legal/services-agreement
+- https://console.groq.com/docs/billing-faqs
 verified: 2026-12-25
 specs:
   model_id: openai/gpt-oss-20b
@@ -23,3 +26,4 @@ specs:
   input_per_mtok: 0.17
   output_per_mtok: 0.36
   cached_input_per_mtok: 0.085
+  trains_on_data: false

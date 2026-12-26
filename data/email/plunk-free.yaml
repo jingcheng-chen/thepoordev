@@ -19,5 +19,6 @@ catches:
 sources:
 - https://www.useplunk.com/pricing
 verified: 2026-12-26
+not_stated: [emails_per_day, sending_domains, log_days, extra_per_1000]
 specs:
   emails_per_month: 1000

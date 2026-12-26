@@ -17,6 +17,7 @@ sources:
 - https://education.github.com/pack
 verified: 2026-12-23
 not_applicable: [worth]
+not_stated: [card_required]
 specs:
   for: students
   eligibility: Students and teachers

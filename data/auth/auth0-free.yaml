@@ -22,6 +22,7 @@ catches:
 sources:
 - https://auth0.com/pricing
 verified: 2026-12-26
+not_stated: [extra_per_user]
 specs:
   users_included: 25000
   social_login: true

@@ -20,6 +20,10 @@ catches:
 sources:
 - https://aiven.io/free-tier
 - https://aiven.io/pricing.md
+- https://aiven.io/docs/products/valkey/concepts/valkey-free-tier
 verified: 2026-12-26
+not_stated: [storage_gb, max_databases]
 specs:
   engine: redis
+  sleeps_when_idle: true
+  backups: true

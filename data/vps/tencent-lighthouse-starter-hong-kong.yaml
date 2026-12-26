@@ -7,6 +7,7 @@ price:
   currency: USD
   period: month
   commitment_months: 1
+card_required: true
 catches:
   - Bandwidth is capped at 20 Mbps.
   - Outbound traffic beyond 512 GB per month is billed per GB at $0.12.
@@ -15,6 +16,7 @@ catches:
 sources:
   - https://www.tencentcloud.com/document/product/1103/47794
   - https://www.tencentcloud.com/document/product/1103/41257
+  - https://www.tencentcloud.com/document/product/555/7425
 verified: 2026-12-26
 locations:
   - { country: HK, city: Hong Kong }

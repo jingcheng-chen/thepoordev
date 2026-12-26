@@ -16,7 +16,10 @@ catches:
 sources:
 - https://workos.com/pricing
 - https://workos.com/authkit
+- https://workos.com/pricing.md
 verified: 2026-12-26
+not_stated: [card_required]
+not_applicable: [extra_per_user]
 specs:
   users_included: 1000000
   social_login: true

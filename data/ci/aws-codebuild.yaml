@@ -20,6 +20,7 @@ catches:
 sources:
 - https://aws.amazon.com/codebuild/pricing/
 - https://aws.amazon.com/resources/create-account/
+- https://docs.aws.amazon.com/codebuild/latest/userguide/limits.html
 verified: 2026-12-22
 specs:
   machine: general1.small Linux
@@ -27,3 +28,4 @@ specs:
   extra_per_minute: 0.005
   os:
   - linux
+  concurrent_jobs: 1

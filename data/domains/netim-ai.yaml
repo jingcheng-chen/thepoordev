@@ -9,12 +9,14 @@ price:
   renewal: 105
   commitment_months: 24
   tax_included: false
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'The transfer price includes a two-year renewal.'
 - 'Whois privacy is not available for .ai.'
 sources:
 - https://www.netim.com/en/domain-name/ai-domain
+- https://support.netim.com/en/docs/general-public/manage-my-account/accepted-payment-methods
 verified: 2026-12-26
 specs:
   tld: .ai

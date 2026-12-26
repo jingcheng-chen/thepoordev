@@ -27,6 +27,7 @@ sources:
 - https://docs.gitlab.com/ci/runners/hosted_runners/macos/
 - https://docs.gitlab.com/ci/pipelines/compute_minutes/
 verified: 2026-12-25
+not_stated: [concurrent_jobs]
 specs:
   machine: 2 vCPU Linux
   minutes_per_month: 400

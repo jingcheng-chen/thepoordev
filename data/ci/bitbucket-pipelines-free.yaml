@@ -19,9 +19,13 @@ catches:
 - Buying 1,000 more minutes costs $10 a month and needs the Standard plan.
 sources:
 - https://www.atlassian.com/software/bitbucket/pricing
+- https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines/
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   machine: Linux container
   minutes_per_month: 50
   os:
   - linux
+  concurrent_jobs: 10
+  extra_per_minute: 0.01

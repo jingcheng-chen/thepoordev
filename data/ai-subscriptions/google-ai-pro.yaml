@@ -12,7 +12,9 @@ catches:
 sources:
 - https://one.google.com/about/google-ai-plans/
 - https://antigravity.google/docs/plans/
+- https://support.google.com/gemini/answer/13594961?hl=en
 verified: 2026-12-25
 specs:
   kind: both
   usage: Antigravity quota refreshed every 5 hours up to a weekly limit, no published number
+  trains_on_data: true

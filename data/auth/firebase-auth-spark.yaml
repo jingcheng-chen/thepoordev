@@ -13,6 +13,7 @@ upgrade:
   name: Blaze
   currency: USD
   period: usage
+card_required: false
 catches:
 - At most 3,000 users a day can sign in, which you may reach long before 50,000 a month.
 - Only 5 sign-in links by email and 150 password resets a day.
@@ -23,7 +24,10 @@ sources:
 - https://firebase.google.com/docs/auth/limits
 - https://firebase.google.com/docs/auth
 - https://firebase.google.com/docs/auth/web/google-signin
+- https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
 verified: 2026-12-26
+not_stated: [passkeys]
+not_applicable: [extra_per_user]
 specs:
   users_included: 50000
   social_login: true

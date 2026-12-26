@@ -14,6 +14,7 @@ catches:
 sources:
 - https://us.ovhcloud.com/startup-program/program-benefits/
 verified: 2026-12-22
+not_stated: [renewable, card_required]
 specs:
   for: startups
   eligibility: Selected pre-seed and seed startups

@@ -11,6 +11,7 @@ catches:
 sources:
 - https://platform.claude.com/docs/en/about-claude/pricing.md
 - https://platform.claude.com/docs/en/about-claude/models/overview.md
+- https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
 verified: 2026-12-26
 not_stated: [open_weights, card_required]
 specs:
@@ -19,3 +20,4 @@ specs:
   cached_input_per_mtok: 0.01
   context_tokens: 1000000
   model_id: claude-haiku-5-5
+  trains_on_data: false

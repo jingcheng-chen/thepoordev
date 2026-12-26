@@ -22,6 +22,7 @@ catches:
 sources:
 - https://circleci.com/pricing/
 verified: 2026-12-25
+not_applicable: [extra_per_minute]
 specs:
   machine: Small Linux container
   minutes_per_month: 6000

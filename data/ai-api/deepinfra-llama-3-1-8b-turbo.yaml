@@ -8,10 +8,15 @@ price:
 catches: []
 sources:
 - https://deepinfra.com/pricing
+- https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+- https://docs.deepinfra.com/account/data-privacy
 verified: 2026-12-26
+not_stated: [cached_input_per_mtok, card_required]
 specs:
   model_id: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
   model_by: Meta
   context_tokens: 128000
   input_per_mtok: 0.02
   output_per_mtok: 0.04
+  open_weights: true
+  trains_on_data: false

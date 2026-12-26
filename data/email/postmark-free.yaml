@@ -26,3 +26,4 @@ specs:
   emails_per_month: 100
   log_days: 45
   emails_per_day: unlimited
+  sending_domains: 10

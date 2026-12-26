@@ -7,6 +7,7 @@ price:
   currency: EUR
   period: month
   commitment_months: 1
+card_required: false
 catches:
   - Payments are non-refundable.
   - Traffic beyond 1 TB per month is billed at €2.50 per TB, in steps of 100 GB.

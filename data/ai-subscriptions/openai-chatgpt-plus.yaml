@@ -6,10 +6,13 @@ price:
   amount: 20
   currency: USD
   period: month
+card_required: true
 catches:
 - The message ranges are estimates, and weekly limits may also apply.
 sources:
 - https://learn.chatgpt.com/docs/pricing
+- https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+- https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus
 verified: 2026-12-25
 specs:
   kind: both
@@ -17,3 +20,4 @@ specs:
   models:
   - GPT-6.3 Astra
   - GPT-6 Luna
+  trains_on_data: true

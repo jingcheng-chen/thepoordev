@@ -5,13 +5,18 @@ summary: Low-cost MiniMax model, billed per token.
 price:
   currency: USD
   period: usage
+card_required: false
 catches:
 - The priority tier costs 1.5 times the standard rate.
 sources:
 - https://platform.minimax.io/docs/pricing/overview
+- https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash
+- https://platform.minimax.io/docs/faq/about-account
 verified: 2026-12-26
 specs:
   input_per_mtok: 0.15
   output_per_mtok: 0.6
   cached_input_per_mtok: 0.015
   model_id: MiniMax-M3.1-Flash
+  context_tokens: 1000000
+  open_weights: true

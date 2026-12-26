@@ -23,6 +23,7 @@ sources:
 - https://www.brevo.com/pricing/
 - https://www.brevo.com/products/transactional-email/
 verified: 2026-12-26
+not_stated: [sending_domains, log_days, extra_per_1000]
 specs:
   emails_per_month: 9000
   emails_per_day: 300

@@ -21,8 +21,10 @@ catches:
 sources:
 - https://www.hanko.io/pricing
 verified: 2026-12-26
+not_applicable: [extra_per_user]
 specs:
   users_included: 10000
   social_login: true
   passkeys: true
   custom_domain: true
+  enterprise_sso: none

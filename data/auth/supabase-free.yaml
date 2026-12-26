@@ -23,8 +23,11 @@ sources:
 - https://supabase.com/pricing
 - https://supabase.com/docs/guides/auth/passkeys
 verified: 2026-12-26
+not_stated: [card_required]
+not_applicable: [extra_per_user]
 specs:
   users_included: 50000
   social_login: true
   enterprise_sso: none
   custom_domain: false
+  passkeys: true

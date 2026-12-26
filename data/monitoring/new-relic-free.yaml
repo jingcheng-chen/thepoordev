@@ -16,7 +16,10 @@ catches:
 - The page does not say what use beyond the free amount costs.
 sources:
 - https://newrelic.com/pricing/free-tier
+- https://docs.newrelic.com/docs/apis/nerdgraph/examples/synthetics-api/ping-monitor/
 verified: 2026-12-25
+not_applicable: [errors_per_month]
+not_stated: [monitors]
 specs:
   watches:
   - uptime
@@ -26,3 +29,4 @@ specs:
   logs_gb: 100
   retention_days: 8
   users: 1
+  interval_minutes: 1

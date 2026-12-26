@@ -21,9 +21,11 @@ catches:
 sources:
 - https://neon.com/faqs/free-plan-limits-and-quotas
 - https://neon.com/pricing.md
+- https://neon.com/docs/postgres/backup-restore/backups
 verified: 2026-12-26
 specs:
   engine: postgres
   storage_gb: 1
   max_databases: 100
   sleeps_when_idle: true
+  backups: true

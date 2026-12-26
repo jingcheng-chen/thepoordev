@@ -20,6 +20,7 @@ catches:
 sources:
 - https://semaphore.io/pricing
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   machine: 2 vCPU Linux
   minutes_per_month: 2000
@@ -27,3 +28,4 @@ specs:
   os:
   - linux
   - macos
+  concurrent_jobs: 20

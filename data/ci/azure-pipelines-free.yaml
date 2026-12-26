@@ -9,6 +9,7 @@ price:
 free_tier:
   type: forever
   limits: 1 job at a time, 1,800 minutes per month, 60 minutes per job
+card_required: true
 catches:
 - You must link a valid Azure subscription before you get the free minutes.
 - Jobs longer than 60 minutes are cut off on the free grant.
@@ -16,7 +17,9 @@ catches:
 sources:
 - https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs
 - https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines
+- https://azure.microsoft.com/free/free-account-faq
 verified: 2026-12-26
+not_applicable: [extra_per_minute]
 specs:
   machine: Microsoft-hosted
   minutes_per_month: 1800

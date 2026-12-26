@@ -8,6 +8,7 @@ price:
 free_tier:
   type: forever
   limits: 10,000 Neurons per day across all models, reset at 00:00 UTC
+card_required: false
 catches:
 - The free allowance is metered in Neurons, so how many tokens it covers depends on the model.
 - Usage above the free allowance needs a paid billing method.
@@ -15,6 +16,8 @@ sources:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/platform/data-usage/
 - https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/
+- https://huggingface.co/ibm-granite/granite-4.0-h-micro
+- https://www.cloudflare.com/plans/
 verified: 2026-12-25
 not_stated: [cached_input_per_mtok]
 specs:
@@ -24,3 +27,4 @@ specs:
   input_per_mtok: 0.017
   output_per_mtok: 0.112
   context_tokens: 131000
+  open_weights: true

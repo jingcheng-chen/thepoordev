@@ -18,8 +18,11 @@ catches:
 - With a card on file, more than 100,000 exceptions are charged, unless you set a billing limit.
 sources:
 - https://posthog.com/docs/error-tracking/pricing
+- https://posthog.com/pricing.md
 verified: 2026-12-26
 specs:
   watches:
   - errors
   errors_per_month: 100000
+  retention_days: 365
+  users: unlimited

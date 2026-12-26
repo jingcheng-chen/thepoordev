@@ -12,6 +12,7 @@ catches:
 sources:
 - https://clerk.com/pricing
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   users_included: 50000
   extra_per_user: 0.02

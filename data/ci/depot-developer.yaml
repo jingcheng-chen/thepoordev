@@ -6,12 +6,14 @@ price:
   amount: 20
   currency: USD
   period: month
+card_required: false
 catches:
 - There is no free plan, only a 7-day trial.
 - 500 minutes of container builds are included; after that they cost $0.04 a minute.
 - For one user. The next plan costs $200 a month.
 sources:
 - https://depot.dev/pricing
+- https://depot.dev/docs
 verified: 2026-12-25
 specs:
   machine: 2 vCPU Linux
@@ -19,3 +21,4 @@ specs:
   extra_per_minute: 0.006
   os:
   - linux
+  concurrent_jobs: unlimited

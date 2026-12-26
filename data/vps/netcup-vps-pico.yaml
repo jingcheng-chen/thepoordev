@@ -29,3 +29,4 @@ specs:
   disk_type: ssd
   port_mbps: 1000
   ipv4: included
+  traffic_tb: unlimited

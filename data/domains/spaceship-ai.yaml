@@ -8,12 +8,14 @@ price:
   period: year
   renewal: 79.98
   commitment_months: 24
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'A transfer is listed at $79.98 a year and adds two years.'
 not_stated: [whois_privacy]
 sources:
 - https://www.spaceship.com/domains/cctld/ai/
+- https://www.spaceship.com/legal/universal-terms-of-service-agreement/
 verified: 2026-12-26
 specs:
   tld: .ai

@@ -9,7 +9,9 @@ catches: []
 sources:
 - https://deepinfra.com/pricing
 - https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE
+- https://docs.deepinfra.com/account/data-privacy
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   model_id: Qwen/Qwen4-35B-A3B
   model_by: Alibaba
@@ -18,3 +20,4 @@ specs:
   output_per_mtok: 0.36
   cached_input_per_mtok: 0.003
   open_weights: true
+  trains_on_data: false

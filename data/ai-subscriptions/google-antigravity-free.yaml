@@ -13,7 +13,10 @@ catches:
 - The quota is described only in words, without a number.
 sources:
 - https://antigravity.google/docs/plans/
+- https://antigravity.google/terms
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   kind: coding
   usage: Unlimited Tab completions and a quota refreshed weekly, no published number
+  trains_on_data: true

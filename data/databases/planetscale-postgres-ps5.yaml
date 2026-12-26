@@ -13,8 +13,11 @@ catches:
 sources:
 - https://planetscale.com/docs/postgres/pricing
 - https://planetscale.com/docs/billing
+- https://planetscale.com/changelog/sleep-postgres-databases
 verified: 2026-12-26
+not_stated: [max_databases]
 specs:
   engine: postgres
   storage_gb: 10
   backups: true
+  sleeps_when_idle: false
