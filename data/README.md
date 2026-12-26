@@ -218,12 +218,16 @@ specs:
 
 ```yaml
 # domains: one file per registrar and TLD, such as example-dev.yaml.
-# Use price.period: year. price.renewal is required, even when it equals year one.
+# Use price.period: year, with prices per year. price.renewal is required, even when it equals year one.
+# If the shortest term is two years, as for .ai, add price.commitment_months: 24.
 specs:
   tld: .dev
-  transfer: 12                 # optional
-  whois_privacy: free          # optional: free, extra or none
+  transfer: 12                 # optional: all you pay to move it in, with the years the transfer adds
+  first_price_years: 1         # optional: only when price.amount covers fewer years than the shortest term
+  whois_privacy: free          # optional: free, partial, extra or none
 ```
+
+The five-year total on the site is calculated: the first term at the registration price, then renewals at today's price.
 
 ## Stacks
 

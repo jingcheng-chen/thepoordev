@@ -42,7 +42,7 @@ if (category === 'vps') {
   if (items[0]) facts.push(`The largest is ${name(items[0])}, with up to ${items[0].headline.price}.`);
   facts.push('Programs that need an investor or a referral are left out.');
 } else {
-  if (paid[0] && category === 'domains') facts.push(`Sorted by the average yearly cost over three years, ${paid[0].offer.provider} comes first.`);
+  if (paid[0] && category === 'domains') facts.push(`The cheapest paid option over five years is ${name(paid[0])} at ${paid[0].cells.find(([label]) => label.endsWith('total'))![1]}.`);
   else if (paid[0]) facts.push(`The cheapest paid option is ${name(paid[0])} at ${paid[0].headline.price} ${paid[0].headline.unit}.`);
   if (free.length) facts.push(free.length === items.length ? `All ${items.length} are free, with limits.` : `${free.length} of ${items.length} ${free.length === 1 ? 'costs' : 'cost'} nothing.`);
 }

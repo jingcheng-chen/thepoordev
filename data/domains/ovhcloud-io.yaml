@@ -11,7 +11,9 @@ catches:
 - First-year promotion with no stated end date; it renews at $62.69.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
+- https://www.ovhcloud.com/en/domains/whois/
 verified: 2026-12-23
 specs:
   tld: .io
   transfer: 50.69
+  whois_privacy: free

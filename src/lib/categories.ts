@@ -1,7 +1,7 @@
 /** How each category is titled, compared and filtered. Adding a facet value here or in data/ creates its page. */
 import { getCollection } from 'astro:content';
 import { COUNTRIES } from './countries';
-import { money, toUsd, usdPerMonth } from './money';
+import { domainCost, domainTerm, money, toUsd, usdPerMonth } from './money';
 import { CATEGORIES, type Category, type Offer } from './schema';
 
 export interface Facet {
@@ -101,6 +101,9 @@ const ENGINES = {
 const SYSTEMS = { linux: 'Linux', windows: 'Windows', macos: 'macOS' } as const;
 const WATCHES = { uptime: 'Uptime', cron: 'Cron jobs', errors: 'Errors', logs: 'Logs', metrics: 'Metrics' } as const;
 const KINDS = { assistant: 'Chat assistant', coding: 'Coding', both: 'Chat and coding' } as const;
+
+/** Domains are compared by what they cost over this many years. */
+const DOMAIN_YEARS = 5;
 
 const definitions: { [C in Category]: Definition<C> } = {
   vps: {
@@ -360,20 +363,26 @@ const definitions: { [C in Category]: Definition<C> } = {
     title: 'Domains',
     heading: 'Cheapest domain registrars',
     noun: ['domain price', 'domain prices'],
-    blurb: 'First-year and renewal prices, by ending.',
+    blurb: 'Registration, renewal and transfer prices by ending, and what five years cost.',
     facetLabel: 'Ending',
     facets: ({ specs: { tld } }) => [{ slug: slugify(tld), label: tld, phrase: `for ${tld}` }],
-    sortNote: 'Sorted by the average yearly cost over three years, because first-year prices are often discounts.',
-    // Renewal decides the real cost, so compare the average year over three years.
-    compare: ({ price: p }) => toUsd(((p.amount ?? 0) + 2 * (p.renewal ?? p.amount ?? 0)) / 3, p.currency),
-    headline: ({ price: p }) => (p.amount || p.renewal ? { price: money(p.amount ?? 0, p.currency), unit: 'first year' } : { price: 'Free', unit: '' }),
+    sortNote:
+      'Sorted by the total for five years. We calculate it: the first registration plus renewals at today’s price, which can change. Small ICANN fees and tax are not counted.',
+    // Renewal decides the real cost, because first-year prices are often discounts.
+    compare: (o) => toUsd(domainCost(o, DOMAIN_YEARS), o.price.currency),
+    headline: (o) => {
+      const years = domainTerm(o);
+      if (!o.price.amount && !o.price.renewal) return { price: 'Free', unit: '' };
+      return { price: money(domainCost(o, years), o.price.currency), unit: years === 1 ? 'to register' : `to register, ${years} years` };
+    },
     cells: (o) => {
       const { specs: s, price } = o;
       return [
         ['Ending', s.tld],
         ['Renewal', `${money(price.renewal ?? 0, price.currency)} a year`],
         ['Transfer', spec(o, 'transfer', (v) => money(v, price.currency))],
-        ['WHOIS privacy', spec(o, 'whois_privacy', (v) => ({ free: 'Free', extra: 'Costs extra', none: 'None' })[v])],
+        [`${DOMAIN_YEARS}-year total`, money(domainCost(o, DOMAIN_YEARS), price.currency)],
+        ['WHOIS privacy', spec(o, 'whois_privacy', (v) => ({ free: 'Free', partial: 'Partial', extra: 'Costs extra', none: 'None' })[v])],
       ];
     },
   },

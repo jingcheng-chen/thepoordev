@@ -12,7 +12,9 @@ catches:
 - It renews at $38.38, far above the first-year price.
 sources:
 - https://www.gandi.net/en-US/domain
-verified: 2026-12-25
+- https://docs.gandi.net/en/domain_names/common_operations/whois_privacy.html
+verified: 2026-12-26
 specs:
   tld: .com
   transfer: 11.71
+  whois_privacy: free

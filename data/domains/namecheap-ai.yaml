@@ -1,0 +1,21 @@
+name: .ai domain
+provider: Namecheap
+url: https://www.namecheap.com/domains/registration/cctld/ai/
+summary: .ai registration at Namecheap.
+price:
+  amount: 89.98
+  currency: USD
+  period: year
+  renewal: 114.98
+  commitment_months: 24
+catches:
+- 'You register and renew for at least two years at a time.'
+- 'It renews at $114.98 a year, above the first two years.'
+- 'The transfer price includes a two-year renewal.'
+sources:
+- https://www.namecheap.com/domains/registration/cctld/ai/
+verified: 2026-12-25
+specs:
+  tld: .ai
+  transfer: 199.96
+  whois_privacy: free

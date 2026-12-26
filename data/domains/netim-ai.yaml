@@ -1,0 +1,22 @@
+name: .ai domain
+provider: Netim
+url: https://www.netim.com/en/domain-name/ai-domain
+summary: .ai registration at Netim.
+price:
+  amount: 105
+  currency: USD
+  period: year
+  renewal: 105
+  commitment_months: 24
+  tax_included: false
+catches:
+- 'You register and renew for at least two years at a time.'
+- 'The transfer price includes a two-year renewal.'
+- 'Whois privacy is not available for .ai.'
+sources:
+- https://www.netim.com/en/domain-name/ai-domain
+verified: 2026-12-26
+specs:
+  tld: .ai
+  transfer: 163.50
+  whois_privacy: none
