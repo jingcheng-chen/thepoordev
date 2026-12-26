@@ -25,7 +25,7 @@ sources:
 - https://www.cloudflare.com/terms/
 - https://www.cloudflare.com/plans/
 - https://developers.cloudflare.com/workers/reference/how-workers-works/
-verified: 2026-12-25
+verified: 2026-12-26
 not_applicable: [storage_gb]
 specs:
   runs:
