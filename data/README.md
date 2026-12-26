@@ -169,6 +169,38 @@ specs:
   whois_privacy: free          # optional: free, extra or none
 ```
 
+## Stacks
+
+A stack is a set of offers that work together, in `data/stacks/<name>.yaml`. Prices, catches and dates are read from the offers.
+
+```yaml
+title: Run a side project for under €5 a month
+summary: One sentence on who it suits.
+commercial: false              # true: every hosting offer in it must have commercial_use: true
+budget: { amount: 5, currency: EUR }  # the monthly total may not go over this
+parts:                         # at least two
+  - need: App
+    offer: hosting/example-starter  # <category>/<file name without .yaml>
+    why: One sentence on why this one.
+    first_limit: What you run into first, and what happens then.
+    alternatives: [hosting/other-free]  # optional: other offers that fit here too
+  - need: File storage
+    offer: storage/example-standard
+    why: One sentence on why this one.
+    first_limit: What you run into first, and what happens then.
+    estimate: 0.50             # required for pay-as-you-go: monthly cost in the offer's currency
+    assumes: 40 GB of files    # the use that the estimate is based on
+  - need: AI model
+    offer: ai-api/example-small
+    why: One sentence on why this one.
+    first_limit: What you run into first, and what happens then.
+    mtok: { input: 10, output: 3 }  # for AI models, instead of estimate: million tokens a month
+    assumes: 10,000 requests a month
+    optional: true             # shows the price, but leaves it out of the total
+```
+
+Yearly prices are divided by twelve, and the renewal price counts when there is one. `npm run validate` fails when an offer in a stack does not exist, is sold out or has ended, or when the total is over budget.
+
 ## Head-to-head pages
 
 [`comparisons.yaml`](comparisons.yaml) lists pairs of offers that people choose between, each with a verdict written by hand. Everything else on the page comes from the offers. Add a pair only if people really weigh the two against each other.
