@@ -15,7 +15,8 @@ catches:
 - 'The bandwidth and build limits are soft: GitHub may stop serving a site that exceeds them.'
 sources:
 - https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
-verified: 2026-10-27
+- https://docs.github.com/en/github/working-with-github-pages/about-github-pages
+verified: 2026-12-22
 specs:
   runs:
   - static
