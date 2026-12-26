@@ -14,13 +14,16 @@ upgrade:
   amount: 15
   currency: USD
   period: month
+card_required: false
 catches:
 - Logs are kept for 1 day, so you have little time to find out why an email did not arrive.
 - At most 100 emails a day.
 - Only 1 user per account.
 sources:
 - https://www.mailgun.com/pricing/
+- https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer
 verified: 2026-12-26
+not_stated: [extra_per_1000]
 specs:
   emails_per_month: 3000
   emails_per_day: 100

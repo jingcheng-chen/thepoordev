@@ -10,10 +10,13 @@ catches:
 sources:
 - https://developers.openai.com/api/docs/pricing
 - https://developers.openai.com/api/docs/guides/your-data.md
+- https://developers.openai.com/api/docs/models/gpt-6-luna.md
 verified: 2026-12-17
+not_stated: [open_weights]
 specs:
   model_id: gpt-6-luna
   trains_on_data: false
   input_per_mtok: 0.1
   output_per_mtok: 0.5
   cached_input_per_mtok: 0.01
+  context_tokens: 1050000

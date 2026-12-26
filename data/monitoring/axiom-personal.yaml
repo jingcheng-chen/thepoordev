@@ -21,6 +21,7 @@ catches:
 sources:
 - https://axiom.co/pricing
 verified: 2026-12-25
+not_stated: [users]
 specs:
   watches:
   - logs

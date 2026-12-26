@@ -15,8 +15,10 @@ catches:
 sources:
 - https://www.algolia.com/industries/startups
 verified: 2026-10-25
+not_stated: [card_required]
 specs:
   for: startups
   eligibility: Company under 7 years old with less than $15M raised, new to Algolia
   worth: 10000
   months: 12
+  renewable: false

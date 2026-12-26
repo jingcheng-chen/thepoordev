@@ -14,6 +14,7 @@ catches:
 sources:
 - https://neon.com/startups
 verified: 2026-12-26
+not_stated: [renewable, card_required]
 specs:
   for: startups
   eligibility: Early-stage, less than $1M in funding, building a first product

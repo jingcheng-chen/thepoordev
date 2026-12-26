@@ -28,7 +28,7 @@ upgrade:                       # optional: the cheapest paid plan above a free o
   amount: 20                   # leave out only for period: usage
   currency: USD
   period: month
-card_required: false           # optional
+card_required: false           # optional: true only when a card is needed; false when the provider documents another way to pay, such as PayPal or a bank transfer
 availability: sold-out         # optional: limited or sold-out; leave out when anyone can order it
 not_stated: [port_mbps]        # optional: fields the provider's own pages do not answer, see below
 not_applicable: [traffic_tb]   # optional: fields that make no sense for this offer, see below

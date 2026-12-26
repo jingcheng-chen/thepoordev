@@ -23,7 +23,7 @@ sources:
 - https://redis.io/docs/latest/operate/rc/databases/create-database/create-free-database/
 - https://support.redislabs.com/hc/en-us/articles/34131767970450-Preventing-Database-Deletion-Due-to-Inactivity-in-Redis-Cloud
 verified: 2026-12-16
-not_stated: [card_required]
+not_stated: [card_required, sleeps_when_idle]
 specs:
   engine: redis
   storage_gb: 0.03

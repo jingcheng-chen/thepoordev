@@ -8,6 +8,7 @@ price:
   period: year
   renewal: 99.99
   commitment_months: 24
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'The lower $94.99 price needs the Discount Program.'
@@ -15,6 +16,7 @@ catches:
 not_stated: [whois_privacy]
 sources:
 - https://www.namesilo.com/tld/ai
+- https://www.namesilo.com/payment-options
 verified: 2026-12-26
 specs:
   tld: .ai

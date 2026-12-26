@@ -22,6 +22,7 @@ catches:
 sources:
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - https://docs.github.com/en/billing/reference/actions-runner-pricing
+- https://docs.github.com/en/actions/reference/limits
 verified: 2026-12-25
 specs:
   machine: 2 vCPU Linux
@@ -31,3 +32,4 @@ specs:
   - linux
   - windows
   - macos
+  concurrent_jobs: 20

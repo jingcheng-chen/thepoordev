@@ -14,13 +14,16 @@ upgrade:
   amount: 5
   currency: USD
   period: month
+card_required: false
 catches:
 - Only 1,000 writes per day, and one write per second to the same key.
 - Operations fail once a daily limit is reached.
 sources:
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/kv/platform/limits/
+- https://www.cloudflare.com/plans/
 verified: 2026-12-25
+not_applicable: [sleeps_when_idle]
 specs:
   engine: kv
   storage_gb: 1

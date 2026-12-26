@@ -20,9 +20,11 @@ catches:
 - No daily backups, only 12 hours of point-in-time recovery.
 sources:
 - https://www.prisma.io/pricing
+- https://www.prisma.io/postgres/serverless-postgres-scale-to-zero
 verified: 2026-11-14
 specs:
   engine: postgres
   storage_gb: 2
   max_databases: 50
   backups: false
+  sleeps_when_idle: false

@@ -21,7 +21,10 @@ catches:
 sources:
 - https://docs.cockroachlabs.com/docs/cockroachcloud/costs.md
 - https://docs.cockroachlabs.com/docs/cockroachcloud/create-a-basic-cluster.md
+- https://docs.cockroachlabs.com/docs/cockroachcloud/managed-backups-basic
 verified: 2026-12-26
+not_stated: [sleeps_when_idle, max_databases]
 specs:
   engine: postgres
   storage_gb: 10
+  backups: true

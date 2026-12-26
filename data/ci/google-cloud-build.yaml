@@ -13,12 +13,15 @@ upgrade:
   name: Extra minutes
   currency: USD
   period: usage
+card_required: true
 catches:
 - The free minutes only count on the e2-standard-2 machine.
 - You need a Google Cloud billing account, and use beyond the free minutes is charged to it.
 - Google says the free amount may change.
 sources:
 - https://cloud.google.com/build/pricing
+- https://docs.cloud.google.com/build/quotas
+- https://docs.cloud.google.com/free/docs/free-cloud-features
 verified: 2026-10-25
 specs:
   machine: 2 vCPU Linux
@@ -26,3 +29,4 @@ specs:
   extra_per_minute: 0.0061
   os:
   - linux
+  concurrent_jobs: 10

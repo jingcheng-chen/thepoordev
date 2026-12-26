@@ -21,6 +21,7 @@ sources:
 - https://supabase.com/pricing
 - https://supabase.com/kb/faqs/platform/free-project-pausing
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   engine: postgres
   storage_gb: 0.5

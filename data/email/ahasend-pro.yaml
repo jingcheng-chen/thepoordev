@@ -7,12 +7,14 @@ price:
   currency: EUR
   period: month
   tax_included: false
+card_required: false
 catches:
 - VAT is added to the listed price.
 - Logs are kept for 14 days at most.
 sources:
 - https://ahasend.com/pricing
 verified: 2026-12-26
+not_stated: [emails_per_day]
 specs:
   emails_per_month: 25000
   extra_per_1000: 0.45

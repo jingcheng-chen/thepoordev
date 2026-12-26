@@ -22,6 +22,7 @@ sources:
 - https://render.com/docs/free
 - https://render.com/pricing
 verified: 2026-12-26
+not_stated: [sleeps_when_idle]
 specs:
   engine: postgres
   storage_gb: 1

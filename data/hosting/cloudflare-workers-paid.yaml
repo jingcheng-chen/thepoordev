@@ -6,10 +6,11 @@ price:
   amount: 5
   currency: USD
   period: month
-card_required: true
+card_required: false
 catches:
 - '$5 is a minimum: usage beyond 10 million requests or 30 million CPU ms is billed on top.'
 sources:
+- https://developers.cloudflare.com/billing/
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://www.cloudflare.com/terms/

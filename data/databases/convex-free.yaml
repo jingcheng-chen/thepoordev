@@ -21,7 +21,7 @@ sources:
 - https://www.convex.dev/pricing
 verified: 2026-12-25
 not_stated: [card_required]
-not_applicable: [max_databases]
+not_applicable: [max_databases, sleeps_when_idle]
 specs:
   engine: other
   storage_gb: 0.5

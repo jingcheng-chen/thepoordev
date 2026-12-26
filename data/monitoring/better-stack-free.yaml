@@ -23,6 +23,7 @@ sources:
 - https://betterstack.com/pricing
 - https://betterstack.com/community/comparisons/better-stack-vs-uptimerobot/
 verified: 2026-12-26
+not_stated: [card_required, users]
 specs:
   watches:
   - uptime

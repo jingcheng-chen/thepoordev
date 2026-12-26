@@ -19,6 +19,7 @@ catches:
 sources:
 - https://monitor.io/pricing
 verified: 2026-12-26
+not_stated: [retention_days, card_required]
 specs:
   watches:
   - uptime

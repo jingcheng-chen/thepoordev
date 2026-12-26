@@ -20,6 +20,8 @@ catches:
 sources:
 - https://healthchecks.io/pricing/
 verified: 2026-12-25
+not_applicable: [retention_days]
+not_stated: [card_required, users]
 specs:
   watches:
   - cron

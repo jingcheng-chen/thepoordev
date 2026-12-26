@@ -8,6 +8,7 @@ price:
 free_tier:
   type: forever
   limits: 20 requests per minute, 50 requests per day
+card_required: false
 catches:
 - Only 50 requests per day until you have bought at least $10 of credits, then 1,000.
 - Failed attempts count toward the daily cap.
@@ -15,8 +16,10 @@ catches:
 - Buying credits for paid models costs a 5.5% fee.
 sources:
 - https://openrouter.ai/pricing
+- https://openrouter.ai/docs/guides/privacy/provider-logging
 verified: 2026-12-25
 not_applicable: [cached_input_per_mtok, context_tokens, open_weights, model_id]
 specs:
   input_per_mtok: 0
   output_per_mtok: 0
+  trains_on_data: true

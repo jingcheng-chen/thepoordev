@@ -15,10 +15,13 @@ catches:
 sources:
 - https://aistudio.google.com/docs/pricing
 - https://ai.google.dev/gemini-api/docs/billing
+- https://aistudio.google.com/docs/models/gemini-3.8-flash
 verified: 2026-12-26
+not_stated: [open_weights]
 specs:
   input_per_mtok: 1.5
   output_per_mtok: 7.5
   cached_input_per_mtok: 0.15
   trains_on_data: true
   model_id: gemini-3.8-flash
+  context_tokens: 1048576

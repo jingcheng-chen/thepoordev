@@ -6,13 +6,17 @@ price:
   amount: 18
   currency: USD
   period: month
+card_required: false
 catches:
 - Peak use, Monday to Friday 14:00-18:00 UTC+8, costs twice the credits of off-peak use.
 - Credits used per token vary by model.
 sources:
 - https://docs.z.ai/devpack/overview
 - https://docs.z.ai/devpack/transition.md
+- https://docs.z.ai/legal-agreement/privacy-policy
+- https://docs.z.ai/devpack/faq
 verified: 2026-12-26
 specs:
   kind: coding
   usage: 2,000 credits per 5 hours, 10,000 per week
+  trains_on_data: true

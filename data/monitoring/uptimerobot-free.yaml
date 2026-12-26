@@ -29,3 +29,4 @@ specs:
   monitors: 50
   interval_minutes: 5
   retention_days: 90
+  users: 1

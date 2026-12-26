@@ -21,3 +21,4 @@ specs:
   social_login: true
   enterprise_sso: included
   custom_domain: false
+  passkeys: true

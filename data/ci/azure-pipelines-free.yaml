@@ -17,6 +17,7 @@ sources:
 - https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs
 - https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines
 verified: 2026-12-26
+not_applicable: [extra_per_minute]
 specs:
   machine: Microsoft-hosted
   minutes_per_month: 1800

@@ -20,7 +20,9 @@ sources:
 - https://glitchtip.com/pricing/
 - https://glitchtip.com/
 verified: 2026-12-26
+not_stated: [card_required, users]
 specs:
   watches:
   - errors
   errors_per_month: 1000
+  retention_days: 30

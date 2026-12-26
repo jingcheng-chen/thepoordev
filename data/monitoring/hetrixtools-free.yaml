@@ -19,10 +19,14 @@ catches:
 - Own domains for status pages are limited to 3.
 sources:
 - https://hetrixtools.com/betterstack-alternative/
+- https://hetrixtools.com/pricing/uptime-monitor/
 verified: 2026-12-26
+not_applicable: [retention_days]
+not_stated: [card_required]
 specs:
   watches:
   - uptime
   - metrics
   monitors: 15
   interval_minutes: 1
+  users: 1

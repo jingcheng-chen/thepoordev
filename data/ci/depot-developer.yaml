@@ -19,3 +19,4 @@ specs:
   extra_per_minute: 0.006
   os:
   - linux
+  concurrent_jobs: unlimited

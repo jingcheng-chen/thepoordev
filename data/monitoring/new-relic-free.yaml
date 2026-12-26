@@ -17,6 +17,7 @@ catches:
 sources:
 - https://newrelic.com/pricing/free-tier
 verified: 2026-12-25
+not_applicable: [errors_per_month]
 specs:
   watches:
   - uptime

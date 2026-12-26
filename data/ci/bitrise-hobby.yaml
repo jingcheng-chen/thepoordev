@@ -20,6 +20,7 @@ catches:
 sources:
 - https://bitrise.io/hobby-plan
 verified: 2026-12-25
+not_stated: [concurrent_jobs, extra_per_minute]
 specs:
   machine: Linux or macOS
   minutes_per_month: 500

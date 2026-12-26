@@ -6,11 +6,13 @@ price:
   amount: 20
   currency: USD
   period: month
+card_required: true
 catches:
 - No fixed usage number is published; it varies by model, chat length and file size.
 - The $17 per month price needs a full year ($200) paid up front.
 sources:
 - https://claude.com/pricing
+- https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs
 verified: 2026-12-26
 specs:
   kind: both

@@ -21,6 +21,7 @@ catches:
 sources:
 - https://sentry.io/pricing/
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   watches:
   - errors
@@ -31,3 +32,4 @@ specs:
   logs_gb: 5
   retention_days: 30
   users: 1
+  monitors: 2

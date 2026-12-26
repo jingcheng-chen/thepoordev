@@ -6,6 +6,7 @@ price:
   amount: 10
   currency: USD
   period: month
+card_required: false
 catches:
 - Per-model limits are shown only in the console after sign-in.
 - The model list may change.
@@ -16,3 +17,4 @@ verified: 2026-12-26
 specs:
   kind: coding
   usage: 5-hour limit is 20% and weekly limit 50% of a monthly allowance that varies by model
+  trains_on_data: false

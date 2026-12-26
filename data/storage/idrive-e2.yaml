@@ -10,9 +10,10 @@ catches:
 - Free downloads stop at 3 times what you store; after that it is $0.01 per GB.
 - The 50% discount on yearly plans is for the first year only.
 sources:
+- https://www.idrive.com/s3-storage-e2/faq-billing
 - https://www.idrive.com/s3-storage-e2/pricing
 verified: 2026-12-26
-not_stated: [card_required]
+card_required: false
 specs:
   included_gb: 1000
   included_download_gb: 300

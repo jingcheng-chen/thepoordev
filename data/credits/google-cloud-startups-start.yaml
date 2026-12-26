@@ -16,8 +16,10 @@ catches:
 sources:
 - https://cloud.google.com/startup/benefits
 verified: 2026-10-26
+not_stated: [card_required]
 specs:
   for: startups
   eligibility: Technology startup founded within 24 months, with a working first product and plans to seek venture funding
   worth: 2000
   months: 12
+  renewable: false

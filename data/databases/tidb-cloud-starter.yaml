@@ -19,8 +19,10 @@ catches:
 - A sixth instance needs a credit card and a spending limit.
 sources:
 - https://www.pingcap.com/tidb-cloud-starter-pricing-details/
+- https://docs.pingcap.com/tidbcloud/backup-and-restore-serverless/
 verified: 2026-12-26
 specs:
   engine: mysql
   storage_gb: 5
   max_databases: 5
+  backups: true

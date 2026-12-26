@@ -12,7 +12,9 @@ catches:
 sources:
 - https://docs.grok.com/build/agents-window/models-and-pricing
 - https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md
+- https://x.ai/legal/faq
 verified: 2026-12-26
 specs:
   kind: both
   usage: One weekly pool shared by Grok and Grok Build, no published number
+  trains_on_data: true

@@ -6,11 +6,13 @@ price:
   amount: 5
   currency: USD
   period: month
+card_required: false
 catches:
 - On the free Workers plan you can only send to addresses you verified yourself, not to your users.
 - Emails that bounce count toward the 3,000 included.
 sources:
 - https://developers.cloudflare.com/email-service/platform/pricing/
+- https://developers.cloudflare.com/billing/
 verified: 2026-12-26
 not_stated: [emails_per_day, sending_domains, log_days]
 specs:

@@ -9,6 +9,7 @@ price:
   renewal: 179.76
   commitment_months: 24
   tax_included: false
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'It renews at $179.76 a year, far above the first two years.'
@@ -17,6 +18,7 @@ catches:
 sources:
 - https://www.gandi.net/en-US/domain/tld/ai
 - https://docs.gandi.net/en/domain_names/common_operations/whois_privacy.html
+- https://docs.gandi.net/en/billing/means_of_payment/paypal.html
 verified: 2026-12-26
 specs:
   tld: .ai

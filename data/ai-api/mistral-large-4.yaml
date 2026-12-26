@@ -10,8 +10,14 @@ catches:
 sources:
 - https://docs.mistral.ai/inference/pricing.md
 - https://docs.mistral.ai/admin/billing-usage/usage-limits
+- https://docs.mistral.ai/models/mistral-large-4-0
+- https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
 verified: 2026-12-25
 specs:
   input_per_mtok: 0.7
   output_per_mtok: 2.1
   cached_input_per_mtok: 0.07
+  context_tokens: 1000000
+  open_weights: true
+  trains_on_data: true
+  model_id: mistral-large-4-0

@@ -9,12 +9,14 @@ price:
 free_tier:
   type: credits
   limits: $50 of Atlas credit
+card_required: false
 catches:
 - You need a payment card or PayPal account to use the credit.
 - The code expires if you do not use it within 90 days, and works once.
 sources:
 - https://www.mongodb.com/students
 verified: 2026-12-26
+not_stated: [months]
 specs:
   for: students
   eligibility: In the GitHub Student Developer Pack and at least 13 years old
