@@ -70,7 +70,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
               {offer.price.renewal !== undefined && offer.price.renewal !== offer.price.amount && item.category !== 'domains' && (
                 <strong>Renews at {money(offer.price.renewal, offer.price.currency)}</strong>
               )}
-              {offer.free_tier && item.headline.price !== 'Free' && <span>Free tier available</span>}
+              {offer.free_tier && item.category !== 'credits' && item.headline.price !== 'Free' && <span>Free tier available</span>}
             </small>
           </th>
           {item.cells.map(([label, value]) => <td data-label={label}>{value}</td>)}
@@ -102,7 +102,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                   {versus.length > 0 && <p>Head to head: {versus.map((c, i) => <>{i > 0 && ', '}<a href={`/compare/${c.slug}/`}>{c.title}</a></>)}</p>}
                   {offer.free_tier && (
                     <>
-                      <h3>{{ forever: 'Free forever', trial: 'Free trial', credits: 'Free credits' }[offer.free_tier.type]}</h3>
+                      <h3>{item.category === 'credits' ? 'What you get' : { forever: 'Free forever', trial: 'Free trial', credits: 'Free credits' }[offer.free_tier.type]}</h3>
                       <p>{offer.free_tier.limits}</p>
                     </>
                   )}

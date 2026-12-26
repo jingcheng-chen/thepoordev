@@ -1,0 +1,31 @@
+name: Free
+provider: UptimeRobot
+url: https://uptimerobot.com/pricing/
+summary: The most free uptime monitors here, and commercial use is allowed.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 50 monitors, checked every 5 minutes, 1 status page
+upgrade:
+  name: Solo, paid yearly
+  amount: 144
+  currency: USD
+  period: year
+card_required: false
+catches:
+- Checks run every 5 minutes, so short outages go unseen.
+- Solo, the next plan, starts with 10 monitors, fewer than the free one.
+- Text messages and calls use credits that you buy separately.
+sources:
+- https://uptimerobot.com/pricing/
+- https://uptimerobot.com/free-uptime-monitoring/
+verified: 2026-12-25
+specs:
+  watches:
+  - uptime
+  monitors: 50
+  interval_minutes: 5
+  retention_days: 90

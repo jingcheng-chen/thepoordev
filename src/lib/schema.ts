@@ -5,7 +5,7 @@
  */
 import { z } from 'astro/zod';
 
-export const CATEGORIES = ['vps', 'ai-api', 'ai-subscriptions', 'hosting', 'databases', 'storage', 'auth', 'email', 'domains'] as const;
+export const CATEGORIES = ['vps', 'ai-api', 'ai-subscriptions', 'hosting', 'databases', 'storage', 'auth', 'email', 'ci', 'monitoring', 'credits', 'domains'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 const AFFILIATE_PARAMS = /^(ref|refid|referral|referrer|aff|affid|aff_id|affiliate|affiliate_id|via|partner|irclickid|clickid|coupon|promo|utm_.+)$/i;
@@ -200,6 +200,40 @@ const specs = {
     sending_domains: limit.optional(),
     log_days: positive.optional(),
   }),
+  /** Hosted build machines. */
+  ci: z.strictObject({
+    /** The machine that the minutes and the rate below are for, such as "2 vCPU Linux". */
+    machine: text.max(40),
+    minutes_per_month: limit.optional(),
+    /** Beyond what is included, in price.currency. Leave out when you cannot buy more on this plan. */
+    extra_per_minute: positive.optional(),
+    /** Systems you can build on with this plan, even if they use up the minutes faster. */
+    os: z.array(z.enum(['linux', 'windows', 'macos'])).min(1),
+    concurrent_jobs: limit.optional(),
+  }),
+  monitoring: z.strictObject({
+    watches: z.array(z.enum(['uptime', 'cron', 'errors', 'logs', 'metrics'])).min(1),
+    /** Uptime and cron monitors together, when they share one limit. */
+    monitors: limit.optional(),
+    /** The shortest time between two uptime checks. */
+    interval_minutes: positive.optional(),
+    errors_per_month: limit.optional(),
+    logs_gb: limit.optional(),
+    retention_days: positive.optional(),
+    users: limit.optional(),
+  }),
+  /** Student offers and startup programs. price.amount is 0, and free_tier.limits says what you get. */
+  credits: z.strictObject({
+    for: z.enum(['students', 'startups']),
+    /** Who can get it, in one line. */
+    eligibility: text.max(200),
+    /** The most you can get without an investor, in price.currency. Leave out when it is not a sum of money or not published. */
+    worth: positive.optional(),
+    /** How long the credit or the free plan lasts. */
+    months: positive.optional(),
+    /** Can you get it again while you still qualify? */
+    renewable: z.boolean().optional(),
+  }),
   /** One file per registrar and TLD. price.amount is year one and price.renewal is year two. */
   domains: z.strictObject({
     tld: z.string().regex(/^\.[a-z0-9.-]+$/, 'must start with a dot, such as .dev'),
@@ -238,6 +272,14 @@ export const schemas = {
   storage: rated(['stored_per_gb', 'download_per_gb'], z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.storage })),
   auth: rated(['extra_per_user'], z.strictObject({ ...base, specs: specs.auth })),
   email: rated(['extra_per_1000'], z.strictObject({ ...base, specs: specs.email })),
+  ci: rated(['extra_per_minute'], z.strictObject({ ...base, specs: specs.ci })),
+  monitoring: priced(z.strictObject({ ...base, specs: specs.monitoring })),
+  credits: priced(
+    z
+      .strictObject({ ...base, specs: specs.credits })
+      .refine((o) => o.price.amount === 0, { path: ['price', 'amount'], message: 'must be 0 for credits' })
+      .refine((o) => o.free_tier !== undefined, { path: ['free_tier'], message: 'is required for credits: say what you get' }),
+  ),
   domains: priced(
     z.strictObject({ ...base, specs: specs.domains }).refine((o) => o.price.renewal !== undefined, {
       path: ['price', 'renewal'],

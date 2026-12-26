@@ -13,6 +13,9 @@ export const collections = {
   storage: defineCollection({ loader: from('storage'), schema: schemas.storage }),
   auth: defineCollection({ loader: from('auth'), schema: schemas.auth }),
   email: defineCollection({ loader: from('email'), schema: schemas.email }),
+  ci: defineCollection({ loader: from('ci'), schema: schemas.ci }),
+  monitoring: defineCollection({ loader: from('monitoring'), schema: schemas.monitoring }),
+  credits: defineCollection({ loader: from('credits'), schema: schemas.credits }),
   stacks: defineCollection({ loader: from('stacks'), schema: stackSchema }),
   domains: defineCollection({ loader: from('domains'), schema: schemas.domains }),
 };

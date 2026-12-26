@@ -1,0 +1,21 @@
+name: Startup Program, Start
+provider: OVHcloud
+url: https://us.ovhcloud.com/startup-program/program-benefits/
+summary: Public cloud credit, with some time from an engineer.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: Up to $12,000 of public cloud credit for 12 months, and 6 hours with an engineer
+catches:
+- OVHcloud selects who gets in and does not publish the criteria.
+sources:
+- https://us.ovhcloud.com/startup-program/program-benefits/
+verified: 2026-12-22
+specs:
+  for: startups
+  eligibility: Selected pre-seed and seed startups
+  worth: 12000
+  months: 12

@@ -1,0 +1,28 @@
+name: Free
+provider: HetrixTools
+url: https://hetrixtools.com/betterstack-alternative/
+summary: Checks every minute for free, and can watch your servers too.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 15 uptime monitors and 15 server monitors, checked every minute
+upgrade:
+  name: Professional
+  amount: 9.95
+  currency: USD
+  period: month
+catches:
+- Each check runs from only 3 or 4 locations.
+- Own domains for status pages are limited to 3.
+sources:
+- https://hetrixtools.com/betterstack-alternative/
+verified: 2026-12-26
+specs:
+  watches:
+  - uptime
+  - metrics
+  monitors: 15
+  interval_minutes: 1

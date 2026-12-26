@@ -1,0 +1,20 @@
+name: Education Plan
+provider: Figma
+url: https://www.figma.com/education/
+summary: Design tools, also for bootcamps and online courses.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: The Figma Professional plan and its AI tools
+catches:
+- You have to verify your student status.
+- In some countries, including the UK and Japan, you must be above the age of consent.
+sources:
+- https://www.figma.com/education/
+verified: 2026-12-26
+specs:
+  for: students
+  eligibility: Over 13 and in a high school, university, trade school, bootcamp or online course

@@ -1,0 +1,26 @@
+name: Free
+provider: Honeycomb
+url: https://www.honeycomb.io/pricing
+summary: Traces and events for finding out why a request was slow.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 20 million events and 100 million metric points per month, 2 alerts
+upgrade:
+  name: Pro
+  amount: 150
+  currency: USD
+  period: month
+catches:
+- The next plan starts at $150 a month.
+- Only 2 triggers, which are the alerts, are included.
+sources:
+- https://www.honeycomb.io/pricing
+verified: 2026-12-25
+specs:
+  watches:
+  - logs
+  - metrics

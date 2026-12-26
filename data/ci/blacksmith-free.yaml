@@ -1,0 +1,33 @@
+name: Free minutes
+provider: Blacksmith
+url: https://www.blacksmith.sh/pricing
+summary: Replaces the machines behind GitHub Actions, with more free minutes than GitHub.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 3,000 minutes per month on 2 vCPU x64 Linux
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+card_required: false
+catches:
+- Only for GitHub Actions.
+- 'All machines share the 3,000 minutes: a 4 vCPU minute counts as 2, a Windows minute as 2 and a macOS minute as 20.'
+- Docker layer caching and sticky disks cost $0.50 per GB a month.
+sources:
+- https://www.blacksmith.sh/pricing
+- https://docs.blacksmith.sh/blacksmith-runners/overview
+verified: 2026-12-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 3000
+  extra_per_minute: 0.004
+  os:
+  - linux
+  - windows
+  - macos
+  concurrent_jobs: unlimited

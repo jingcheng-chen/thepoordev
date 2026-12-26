@@ -1,0 +1,21 @@
+name: Developer
+provider: Depot
+url: https://depot.dev/pricing
+summary: For one person whose slow Docker builds are worth paying for.
+price:
+  amount: 20
+  currency: USD
+  period: month
+catches:
+- There is no free plan, only a 7-day trial.
+- 500 minutes of container builds are included; after that they cost $0.04 a minute.
+- For one user. The next plan costs $200 a month.
+sources:
+- https://depot.dev/pricing
+verified: 2026-12-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 2000
+  extra_per_minute: 0.006
+  os:
+  - linux

@@ -1,0 +1,23 @@
+name: Education Plan
+provider: Notion
+url: https://www.notion.com/help/notion-for-education
+summary: Notes and planning for one student.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Workspace for one member, 10 GB of files, 30 days of history, 100 guests
+catches:
+- A school email must be the main address of the account.
+- You have to confirm that address again every year.
+- Not for school pupils.
+sources:
+- https://www.notion.com/help/notion-for-education
+verified: 2026-12-26
+specs:
+  for: students
+  eligibility: Students and teachers at an accredited college or university
+  months: 12
+  renewable: true

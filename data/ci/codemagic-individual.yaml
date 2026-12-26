@@ -1,0 +1,29 @@
+name: Individual
+provider: Codemagic
+url: https://docs.codemagic.io/billing/pricing/
+summary: Free Mac builds for iOS and Flutter apps that one person makes.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 250 minutes per month on a macOS M2 machine
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+catches:
+- The free minutes are for macOS M2 only. Linux and Windows cost $0.045 a minute from the start.
+- You cannot invite anyone; teams get no free minutes.
+sources:
+- https://docs.codemagic.io/billing/pricing/
+verified: 2026-12-25
+specs:
+  machine: macOS M2
+  minutes_per_month: 250
+  extra_per_minute: 0.095
+  os:
+  - linux
+  - windows
+  - macos

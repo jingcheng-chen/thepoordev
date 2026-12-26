@@ -1,0 +1,23 @@
+name: Founders Program
+provider: Scaleway
+url: https://www.scaleway.com/en/startup-program/founders-program/
+summary: Credit at a European cloud provider.
+price:
+  amount: 0
+  currency: EUR
+  period: month
+free_tier:
+  type: credits
+  limits: €1,000 of cloud credit for 12 months
+catches:
+- Only if you are not a Scaleway customer yet.
+- An answer can take 21 business days.
+sources:
+- https://www.scaleway.com/en/startup-program/founders-program/
+verified: 2026-12-26
+specs:
+  for: startups
+  eligibility: Company under 5 years old, with fewer than 50 employees and new to Scaleway
+  worth: 1000
+  months: 12
+  renewable: false

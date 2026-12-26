@@ -1,0 +1,23 @@
+name: for Startups, Start tier
+provider: Google Cloud
+url: https://cloud.google.com/startup/benefits
+summary: For new startups that have a first product but no investor yet.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: Up to $2,000 of credit for one year, and Google Workspace Business Plus free for 12 months
+catches:
+- You must plan to look for venture funding soon.
+- Not if you already had Google Cloud credit beyond the free trial.
+- Google decides who is accepted; agencies and consultancies are not.
+sources:
+- https://cloud.google.com/startup/benefits
+verified: 2026-10-26
+specs:
+  for: startups
+  eligibility: Technology startup founded within 24 months, with a working first product and plans to seek venture funding
+  worth: 2000
+  months: 12

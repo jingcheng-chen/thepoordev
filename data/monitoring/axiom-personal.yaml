@@ -1,0 +1,28 @@
+name: Personal
+provider: Axiom
+url: https://axiom.co/pricing
+summary: Room for a lot of logs, kept for a month.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 500 GB of data loaded per month, 25 GB of storage, 30 days of history
+upgrade:
+  name: Axiom Cloud, plus usage
+  amount: 25
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Storage is limited to 25 GB, so you may reach that before 500 GB.
+- Queries have their own limit of 10 GB-hours a month.
+sources:
+- https://axiom.co/pricing
+verified: 2026-12-25
+specs:
+  watches:
+  - logs
+  logs_gb: 500
+  retention_days: 30

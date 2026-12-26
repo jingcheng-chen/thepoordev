@@ -25,7 +25,7 @@ const path = facet ? `/${category}/${facet.slug}/` : `/${category}/`;
 const name = (i: Item) => `${i.offer.provider} ${i.offer.name}`;
 
 const open = items.filter((i) => i.offer.availability !== 'sold-out');
-const free = open.filter((i) => i.sort === 0);
+const free = open.filter((i) => i.offer.price.amount === 0);
 const paid = open.filter((i) => !free.includes(i));
 const facts: string[] = [];
 if (category === 'vps') {
@@ -38,10 +38,13 @@ if (category === 'vps') {
   }
   if (value) facts.push(`${name(value)} gives the most memory for the money, at ${money(Math.round(value.unitPrice! * 100) / 100)} per GB of RAM.`);
   if (free.length) facts.push(`${new Intl.ListFormat('en').format(free.map(name))} ${free.length > 1 ? 'are' : 'is'} free, with limits.`);
+} else if (category === 'credits') {
+  if (items[0]) facts.push(`The largest is ${name(items[0])}, with up to ${items[0].headline.price}.`);
+  facts.push('Programs that need an investor or a referral are left out.');
 } else {
   if (paid[0] && category === 'domains') facts.push(`Sorted by the average yearly cost over three years, ${paid[0].offer.provider} comes first.`);
   else if (paid[0]) facts.push(`The cheapest paid option is ${name(paid[0])} at ${paid[0].headline.price} ${paid[0].headline.unit}.`);
-  if (free.length) facts.push(`${free.length} of ${items.length} ${free.length === 1 ? 'costs' : 'cost'} nothing.`);
+  if (free.length) facts.push(free.length === items.length ? `All ${items.length} are free, with limits.` : `${free.length} of ${items.length} ${free.length === 1 ? 'costs' : 'cost'} nothing.`);
 }
 
 const count = `${items.length} ${info.noun[1]} from ${providers} providers`;
@@ -113,8 +116,8 @@ const jsonLd = [
     <OfferTable items={items} caption={heading} unitLabel={info.unitPrice?.label} />
     <p id="empty" class="empty" hidden>Nothing matches these filters. <button type="button" id="reset">Clear filters</button></p>
     <p class="note">
-      {category === 'domains' || category === 'ai-api'
-        ? 'Prices are shown in the provider’s own currency.'
+      {['domains', 'ai-api', 'credits'].includes(category)
+        ? 'Amounts are shown in the provider’s own currency.'
         : 'Large prices are in US dollars per month, with yearly plans divided by twelve, so they can be compared. The provider’s own price is under the plan name.'}
       {' '}Euro and pound prices are converted at the rate of <a href={fx.source}>{longDate(fx.date)}</a>. Tax is not added or removed.
     </p>

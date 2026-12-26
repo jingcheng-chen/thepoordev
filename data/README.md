@@ -2,7 +2,7 @@
 
 One YAML file per offer: `data/<category>/<provider>-<plan>.yaml`. The folder is the category and the file name is the id.
 
-Categories: `vps`, `ai-api`, `ai-subscriptions`, `hosting`, `databases`, `storage`, `auth`, `email`, `domains`.
+Categories: `vps`, `ai-api`, `ai-subscriptions`, `hosting`, `databases`, `storage`, `auth`, `email`, `ci`, `monitoring`, `credits`, `domains`.
 
 Run `npm run validate` to check your files. The exact rules live in [`src/lib/schema.ts`](../src/lib/schema.ts).
 
@@ -158,7 +158,40 @@ specs:
   log_days: 30                 # optional
 ```
 
-For auth and email, an ongoing free allowance is a free plan: write `amount: 0`, `period: month` and the price for extra use. Use `period: usage` only when you pay from the first user or email.
+For auth, email and CI, an ongoing free allowance is a free plan: write `amount: 0`, `period: month` and the price for extra use. Use `period: usage` only when you pay from the first user, email or minute.
+
+```yaml
+# ci
+specs:
+  machine: 2 vCPU Linux        # what the minutes and the rate below are for
+  minutes_per_month: 2000      # optional, or unlimited; convert credits to minutes on that machine
+  extra_per_minute: 0.006      # optional: leave out if you cannot buy more on this plan
+  os: [linux, windows, macos]  # what you can build on with this plan
+  concurrent_jobs: 20          # optional, or unlimited
+```
+
+```yaml
+# monitoring
+specs:
+  watches: [uptime, cron]      # uptime, cron, errors, logs, metrics
+  monitors: 50                 # optional, or unlimited: uptime and cron monitors
+  interval_minutes: 5          # optional: shortest time between two uptime checks
+  errors_per_month: 5000       # optional, or unlimited
+  logs_gb: 5                   # optional: per month, or unlimited
+  retention_days: 30           # optional
+  users: 1                     # optional, or unlimited
+```
+
+```yaml
+# credits: student offers and startup programs with open applications, not those that need an investor or a referral.
+# Write price.amount: 0, and say what you get under free_tier.limits.
+specs:
+  for: startups                # students or startups
+  eligibility: Under 5 years old and new to the provider
+  worth: 1000                  # optional: the most you can get without an investor
+  months: 12                   # optional: how long it lasts
+  renewable: false             # optional: can you get it again while you qualify?
+```
 
 ```yaml
 # domains: one file per registrar and TLD, such as example-dev.yaml.

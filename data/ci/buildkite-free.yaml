@@ -1,0 +1,29 @@
+name: Free
+provider: Buildkite
+url: https://buildkite.com/pricing/
+summary: For small teams that want to mix hosted and own build machines.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2,000 Linux vCPU minutes per month on the Small size, 5 users, 10 jobs at once
+upgrade:
+  name: Pro, per user
+  amount: 30
+  currency: USD
+  period: month
+card_required: false
+catches:
+- The 2,000 are vCPU minutes. The Small machine has 2 vCPUs, so you get 1,000 minutes of building.
+- Mac, Windows and larger Linux machines need Pro, at $30 per user a month.
+sources:
+- https://buildkite.com/pricing/
+verified: 2026-12-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 1000
+  os:
+  - linux
+  concurrent_jobs: 10

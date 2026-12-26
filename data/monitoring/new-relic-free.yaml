@@ -1,0 +1,28 @@
+name: Free
+provider: New Relic
+url: https://newrelic.com/pricing/free-tier
+summary: The most free data here for one person, across logs, metrics and errors.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 100 GB of data per month, 1 full user, unlimited basic users
+card_required: false
+catches:
+- Logs, metrics and traces share the 100 GB.
+- Only one person gets full access.
+- The page does not say what use beyond the free amount costs.
+sources:
+- https://newrelic.com/pricing/free-tier
+verified: 2026-12-25
+specs:
+  watches:
+  - uptime
+  - errors
+  - logs
+  - metrics
+  logs_gb: 100
+  retention_days: 8
+  users: 1

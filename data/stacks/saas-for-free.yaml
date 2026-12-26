@@ -1,5 +1,5 @@
 title: Run a SaaS for $0, plus a domain
-summary: For launching a small product to your first customers. Payment fees come on top, and only when you sell something.
+summary: For launching to your first customers. Take card payments on your payment provider's own page, as Cloudflare's free plan does not allow card details on your site. Its fees come on top.
 commercial: true
 budget: { amount: 1, currency: USD }
 parts:

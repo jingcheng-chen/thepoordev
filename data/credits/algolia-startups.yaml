@@ -1,0 +1,22 @@
+name: for Startups
+provider: Algolia
+url: https://www.algolia.com/industries/startups
+summary: Search for your app without a bill in the first year.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: credits
+  limits: $10,000 of Algolia credit for 12 months
+catches:
+- Only for new Algolia customers.
+- After 12 months you pay normal prices, and moving search to another service takes work.
+sources:
+- https://www.algolia.com/industries/startups
+verified: 2026-10-25
+specs:
+  for: startups
+  eligibility: Company under 7 years old with less than $15M raised, new to Algolia
+  worth: 10000
+  months: 12

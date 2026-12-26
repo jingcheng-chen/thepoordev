@@ -1,0 +1,33 @@
+name: Actions Free
+provider: GitHub
+url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+summary: Builds next to your code on GitHub, free without limit for public repositories.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: $12 of runner time per month, which is 2,000 minutes on 2 vCPU Linux; public repositories do not count
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+card_required: false
+catches:
+- A macOS minute costs $0.062, so the $12 lasts about 190 minutes there.
+- Every job is rounded up to a whole minute, so many short jobs use more than you expect.
+- Without a payment method, private builds stop when the $12 is used up.
+- 500 MB of artifact storage is included.
+sources:
+- https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- https://docs.github.com/en/billing/reference/actions-runner-pricing
+verified: 2026-12-25
+specs:
+  machine: 2 vCPU Linux
+  minutes_per_month: 2000
+  extra_per_minute: 0.006
+  os:
+  - linux
+  - windows
+  - macos

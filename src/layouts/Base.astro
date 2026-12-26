@@ -59,7 +59,9 @@ if (breadcrumbs.length) {
     <header class="site band">
       <a class="logo" href="/">thepoor.dev</a>
       <nav aria-label="Main">
-        {menu.map(({ group, links }) => (
+        {menu.map(({ group, links }) => links.length === 1 ? (
+          <a href={`/${links[0]!.category}/`} aria-current={isCurrent(links[0]!.category) ? 'true' : undefined}>{links[0]!.info.title}</a>
+        ) : (
           <details class="menu" name="menu">
             <summary class={links.some((c) => isCurrent(c.category)) ? 'current' : undefined}>{group}</summary>
             <ul>

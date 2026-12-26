@@ -1,0 +1,27 @@
+name: CodeBuild
+provider: AWS
+url: https://aws.amazon.com/codebuild/pricing/
+summary: For small builds that already live in an AWS account.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 100 build minutes per month on general1.small or arm1.small
+upgrade:
+  name: Extra minutes
+  currency: USD
+  period: usage
+catches:
+- '100 minutes is little: a 5-minute build can run 20 times a month.'
+- This allowance does not end after 12 months, unlike some AWS free offers.
+sources:
+- https://aws.amazon.com/codebuild/pricing/
+verified: 2026-12-22
+specs:
+  machine: general1.small Linux
+  minutes_per_month: 100
+  extra_per_minute: 0.005
+  os:
+  - linux

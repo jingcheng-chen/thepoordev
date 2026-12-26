@@ -1,0 +1,28 @@
+name: Hacker
+provider: Monitor.io
+url: https://monitor.io/pricing
+summary: A few uptime and cron monitors with a status page. It used to be called Cronitor.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 5 monitors, checked every 5 minutes, 1 status page, 1 user
+upgrade:
+  name: Business, per monitor
+  amount: 2
+  currency: USD
+  period: month
+catches:
+- Paid use costs $2 per monitor a month, so 10 monitors cost $20.
+sources:
+- https://monitor.io/pricing
+verified: 2026-12-26
+specs:
+  watches:
+  - uptime
+  - cron
+  monitors: 5
+  interval_minutes: 5
+  users: 1

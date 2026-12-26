@@ -1,0 +1,27 @@
+name: Pipelines free grant
+provider: Azure
+url: https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs
+summary: Free builds on Linux, Windows and macOS for private projects.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 job at a time, 1,800 minutes per month, 60 minutes per job
+catches:
+- You must link a valid Azure subscription before you get the free minutes.
+- Jobs longer than 60 minutes are cut off on the free grant.
+- New public projects can no longer be created.
+sources:
+- https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs
+- https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines
+verified: 2026-12-26
+specs:
+  machine: Microsoft-hosted
+  minutes_per_month: 1800
+  os:
+  - linux
+  - windows
+  - macos
+  concurrent_jobs: 1
