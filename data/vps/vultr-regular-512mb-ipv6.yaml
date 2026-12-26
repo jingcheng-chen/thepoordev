@@ -1,0 +1,29 @@
+name: Regular Performance 512 MB (IPv6-only)
+provider: Vultr
+url: https://www.vultr.com/pricing/
+summary: A very small IPv6-only test server, offered in two US locations.
+price: { amount: 2.5, currency: USD, period: month }
+availability: limited
+catches:
+  - There is no public IPv4 address, so IPv4-only visitors and services cannot connect directly.
+  - Vultr calls it a sandbox plan for testing and allows at most two per account.
+  - It is only offered in New Jersey and Atlanta.
+  - The same server with an IPv4 address costs $3.50 per month and is only offered in New Jersey.
+  - Stopped servers are still billed until they are destroyed.
+sources:
+  - https://www.vultr.com/pricing/
+  - https://www.vultr.com/resources/faq/
+  - https://api.vultr.com/v2/plans?type=vc2
+verified: 2026-12-26
+locations:
+  - { country: US, city: New Jersey }
+  - { country: US, city: Atlanta }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 0.5
+  disk_gb: 10
+  disk_type: ssd
+  traffic_tb: 0.5
+  ipv4: none

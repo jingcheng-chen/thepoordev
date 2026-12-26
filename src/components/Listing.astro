@@ -1,0 +1,194 @@
+---
+/** A category page, or one of its facet pages such as /vps/germany/. */
+import Base from '../layouts/Base.astro';
+import OfferTable from './OfferTable.astro';
+import { categoryInfo, facetPages, lastVerified, REPO, type Facet, type Item } from '../lib/categories';
+import { longDate, monthYear } from '../lib/dates';
+import { fx, listedPrice, money, upfront } from '../lib/money';
+import type { Category } from '../lib/schema';
+
+interface Props {
+  category: Category;
+  items: Item[];
+  allItems: Item[];
+  facet?: Facet;
+}
+const { category, items, allItems, facet } = Astro.props;
+const info = categoryInfo(category);
+const pages = facetPages(allItems);
+const heading = facet ? `${info.heading} ${facet.phrase}` : info.heading;
+const checked = lastVerified(items);
+const providers = new Set(items.map((i) => i.offer.provider)).size;
+const path = facet ? `/${category}/${facet.slug}/` : `/${category}/`;
+const name = (i: Item) => `${i.offer.provider} ${i.offer.name}`;
+
+const open = items.filter((i) => i.offer.availability !== 'sold-out');
+const free = open.filter((i) => i.sort === 0);
+const paid = open.filter((i) => !free.includes(i));
+const facts: string[] = [];
+if (category === 'vps') {
+  const flexible = paid.find((i) => !upfront(i.offer));
+  const value = [...paid].sort((a, b) => a.unitPrice! - b.unitPrice!)[0];
+  if (paid[0]) {
+    const pay = upfront(paid[0].offer);
+    facts.push(`The cheapest paid plan is ${name(paid[0])} at ${paid[0].headline.price} a month${pay ? `, with ${pay}` : ', paid monthly'}.`);
+    if (pay && flexible) facts.push(`Without paying ahead, it is ${name(flexible)} at ${flexible.headline.price} a month.`);
+  }
+  if (value) facts.push(`${name(value)} gives the most memory for the money, at ${money(Math.round(value.unitPrice! * 100) / 100)} per GB of RAM.`);
+  if (free.length) facts.push(`${new Intl.ListFormat('en').format(free.map(name))} ${free.length > 1 ? 'are' : 'is'} free, with limits.`);
+} else {
+  if (paid[0] && category === 'domains') facts.push(`Sorted by the average yearly cost over three years, ${paid[0].offer.provider} comes first.`);
+  else if (paid[0]) facts.push(`The cheapest paid option is ${name(paid[0])} at ${paid[0].headline.price} ${paid[0].headline.unit}.`);
+  if (free.length) facts.push(`${free.length} of ${items.length} ${free.length === 1 ? 'costs' : 'cost'} nothing.`);
+}
+
+const count = `${items.length} ${info.noun[1]} from ${providers} providers`;
+const description = `${count}${facet ? ` ${facet.phrase}` : ''}, checked against official pages. ${facts[0] ?? ''}`.trim();
+const hasRam = category === 'vps';
+const sortNote =
+  category === 'domains'
+    ? ' Sorted by the average yearly cost over three years, because first-year prices are often discounts.'
+    : category === 'ai-api'
+      ? ' Sorted by a blend of three input tokens for each output token.'
+      : '';
+const hasUpfront = category !== 'domains' && items.some((i) => upfront(i.offer));
+const hasSoldOut = items.some((i) => i.offer.availability === 'sold-out');
+const broad = pages.filter((p) => p.facet.broad);
+const narrow = pages.filter((p) => !p.facet.broad);
+const filterable = facet ? [] : pages;
+const breadcrumbs = [{ name: info.title, path: `/${category}/` }, ...(facet ? [{ name: facet.label, path }] : [])];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: heading,
+    numberOfItems: items.length,
+    itemListElement: items.map((i, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      name: `${name(i)}, ${listedPrice(i.offer)}`,
+      url: new URL(`${path}#${i.id}`, Astro.site).href,
+    })),
+  },
+];
+---
+<Base title={`${heading}, ${monthYear(checked)}`} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
+  <section class="intro band">
+    <h1>{heading}</h1>
+    <p class="lede">{facts.join(' ')}</p>
+    <p class="meta">{count}. Last checked <time datetime={checked}>{longDate(checked)}</time>.{sortNote}</p>
+  </section>
+
+  <section class="band listing">
+    <form id="filters" class="filters" hidden>
+      {filterable.length > 0 && (
+        <label>{info.facetLabel}
+          <select id="facet" name="facet">
+            <option value="">All</option>
+            {broad.length > 0 && <optgroup label="Areas">{broad.map((p) => <option value={p.facet.slug}>{p.facet.label}</option>)}</optgroup>}
+            {broad.length > 0
+              ? <optgroup label="Countries">{narrow.map((p) => <option value={p.facet.slug}>{p.facet.label}</option>)}</optgroup>
+              : narrow.map((p) => <option value={p.facet.slug}>{p.facet.label}</option>)}
+          </select>
+        </label>
+      )}
+      {hasRam && (
+        <label>Memory
+          <select id="ram" name="ram">
+            <option value="0">Any</option>
+            {[1, 2, 4, 8].map((n) => <option value={n}>{n} GB or more</option>)}
+          </select>
+        </label>
+      )}
+      {hasRam && (
+        <label>Sort by
+          <select id="sort" name="sort">
+            <option value="price">Price</option>
+            <option value="unit">Price per GB of RAM</option>
+            <option value="ram">Most memory</option>
+          </select>
+        </label>
+      )}
+      {hasUpfront && <label class="check"><input type="checkbox" id="noupfront" /> Pay monthly</label>}
+      {hasSoldOut && <label class="check"><input type="checkbox" id="instock" /> Hide sold out</label>}
+      <output id="count" for="facet ram noupfront instock">{items.length} shown</output>
+    </form>
+    <OfferTable items={items} caption={heading} unitLabel={info.unitPrice?.label} />
+    <p id="empty" class="empty" hidden>Nothing matches these filters. <button type="button" id="reset">Clear filters</button></p>
+    <p class="note">
+      {category === 'domains' || category === 'ai-api'
+        ? 'Prices are shown in the provider’s own currency.'
+        : 'Large prices are in US dollars per month, with yearly plans divided by twelve, so they can be compared. The provider’s own price is under the plan name.'}
+      {' '}Euro and pound prices are converted at the rate of <a href={fx.source}>{longDate(fx.date)}</a>. Tax is not added or removed.
+    </p>
+  </section>
+
+  {pages.length > 0 && (
+    <nav class="band facets" aria-labelledby="facets-title">
+      <h2 id="facets-title">{info.title} by {info.facetLabel.toLowerCase()}</h2>
+      <ul>
+        {pages.map((p) => (
+          <li><a href={`/${category}/${p.facet.slug}/`} aria-current={p.facet.slug === facet?.slug ? 'page' : undefined}>{p.facet.label} <span>{p.items.length}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  <section class="band ask">
+    <h2>Know a cheaper one, or see a wrong price?</h2>
+    <p>Every offer is one small file that anyone can edit. <a href="/contribute/">See how to add one</a> or <a href={`${REPO}/issues/new/choose`}>report a change</a>.</p>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const table = document.querySelector<HTMLTableElement>('table.offers')!;
+  const rows = [...table.tBodies];
+  const original = [...rows];
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+  const count = el<HTMLOutputElement>('count')!;
+  const num = (row: HTMLElement, key: string) => Number(row.dataset[key] ?? 0);
+
+  function apply() {
+    const facet = el<HTMLSelectElement>('facet')?.value ?? '';
+    const ram = Number(el<HTMLSelectElement>('ram')?.value ?? 0);
+    const sort = el<HTMLSelectElement>('sort')?.value ?? 'price';
+    const monthly = el<HTMLInputElement>('noupfront')?.checked ?? false;
+    const inStock = el<HTMLInputElement>('instock')?.checked ?? false;
+    let shown = 0;
+    for (const row of rows) {
+      const visible =
+        (!facet || row.dataset.facets!.split(' ').includes(facet)) &&
+        (!ram || num(row, 'ram') >= ram) &&
+        (!monthly || !('upfront' in row.dataset)) &&
+        (!inStock || !('soldout' in row.dataset));
+      row.hidden = !visible;
+      if (visible) shown++;
+    }
+    const order = [...original];
+    const soldOut = (row: HTMLElement) => Number('soldout' in row.dataset);
+    if (sort !== 'price') {
+      order.sort((a, b) => soldOut(a) - soldOut(b) || (sort === 'ram' ? num(b, 'ram') - num(a, 'ram') : num(a, 'unit') - num(b, 'unit')));
+    }
+    table.append(...order);
+    table.hidden = shown === 0;
+    count.textContent = `${shown} shown`;
+    el('empty')!.hidden = shown > 0;
+  }
+
+  form.hidden = !form.querySelector('select, input');
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  el('reset')!.addEventListener('click', () => { form.reset(); apply(); });
+  // Browsers can restore form values on reload or back.
+  apply();
+
+  // Flag old checks at view time, so a page that has not been rebuilt still tells the truth.
+  for (const time of table.querySelectorAll('time')) {
+    const days = (Date.now() - Date.parse(time.dateTime)) / 86_400_000;
+    if (days > 90) time.closest('tbody')!.classList.add('stale');
+  }
+
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target instanceof HTMLTableSectionElement) target.querySelector('details')!.open = true;
+</script>

@@ -1,0 +1,116 @@
+---
+import type { Item } from '../lib/categories';
+import { COUNTRIES } from '../lib/countries';
+import { longDate } from '../lib/dates';
+import { listedPrice, money, upfront } from '../lib/money';
+
+interface Props {
+  items: Item[];
+  caption: string;
+  unitLabel?: string;
+}
+const { items, caption, unitLabel } = Astro.props;
+const labels = items[0]?.cells.map(([label]) => label) ?? [];
+const columns = labels.length + 2;
+
+function places(item: Item): [string, string][] {
+  const offer = item.offer as { locations?: { country: string; city?: string }[] };
+  const byCountry = new Map<string, string[]>();
+  for (const { country, city } of offer.locations ?? []) {
+    byCountry.set(country, [...(byCountry.get(country) ?? []), ...(city ? [city] : [])]);
+  }
+  return [...byCountry].map(([code, cities]) => {
+    const { name } = COUNTRIES[code]!;
+    return [name, cities.filter((c) => c !== name).join(', ')];
+  });
+}
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+<table class="offers">
+  <caption class="sr">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Price</th>
+      <th scope="col">Plan</th>
+      {labels.map((l) => <th scope="col">{l}</th>)}
+    </tr>
+  </thead>
+  {items.map((item) => {
+    const { offer } = item;
+    const pay = upfront(offer);
+    const locations = places(item);
+    const listed = listedPrice(offer);
+    const ram = 'ram_gb' in offer.specs ? offer.specs.ram_gb : undefined;
+    return (
+      <tbody
+        id={item.id}
+        data-price={item.sort}
+        data-unit={item.unitPrice}
+        data-ram={ram}
+        data-facets={item.facets.map((f) => f.slug).join(' ')}
+        data-upfront={pay ? '' : undefined}
+        data-soldout={offer.availability === 'sold-out' ? '' : undefined}
+      >
+        <tr class="main">
+          <td class="price">
+            <span class="tag"><b>{item.headline.price}</b>{item.headline.unit && <span>{item.headline.unit}</span>}</span>
+            {item.unitPrice !== undefined && item.unitPrice > 0 && <small>{money(Math.round(item.unitPrice * 100) / 100)} {unitLabel}</small>}
+          </td>
+          <th scope="row" class="plan">
+            <a href={offer.url} rel="nofollow noopener">{offer.provider} {offer.name}</a>
+            {offer.availability && <em class={offer.availability}>{offer.availability === 'sold-out' ? 'Sold out' : 'Limited stock'}</em>}
+            <small>
+              {offer.price.period !== 'usage' && listed !== 'Free' && listed}
+              {pay && offer.price.period === 'month' && <strong>{pay}</strong>}
+              {offer.price.renewal !== undefined && offer.price.renewal !== offer.price.amount && item.category !== 'domains' && (
+                <strong>Renews at {money(offer.price.renewal, offer.price.currency)}</strong>
+              )}
+              {offer.free_tier && item.headline.price !== 'Free' && <span>Free tier available</span>}
+            </small>
+          </th>
+          {item.cells.map(([label, value]) => <td data-label={label}>{value}</td>)}
+        </tr>
+        <tr class="more">
+          <td colspan={columns}>
+            <details>
+              <summary>
+                <span>{offer.catches[0] ?? 'No catches found. See details and sources.'}</span>
+                <b>{offer.catches.length > 1 ? `+${offer.catches.length - 1} more` : 'Details'}</b>
+              </summary>
+              <div class="detail">
+                <div>
+                  <p>{offer.summary}</p>
+                  {offer.catches.length > 0 && (
+                    <>
+                      <h3>Catches</h3>
+                      <ul>{offer.catches.map((c) => <li>{c}</li>)}</ul>
+                    </>
+                  )}
+                </div>
+                <div>
+                  {offer.free_tier && (
+                    <>
+                      <h3>{{ forever: 'Free forever', trial: 'Free trial', credits: 'Free credits' }[offer.free_tier.type]}</h3>
+                      <p>{offer.free_tier.limits}</p>
+                    </>
+                  )}
+                  {offer.card_required !== undefined && <p>{offer.card_required ? 'A payment card is required.' : 'No payment card is needed.'}</p>}
+                  {locations.length > 0 && (
+                    <>
+                      <h3>Locations</h3>
+                      <ul class="places">{locations.map(([country, cities]) => <li><b>{country}</b>{cities && ` ${cities}`}</li>)}</ul>
+                    </>
+                  )}
+                  <h3>Checked <time datetime={offer.verified}>{longDate(offer.verified)}</time></h3>
+                  <ul class="sources">
+                    {offer.sources.map((s, i) => <li><a href={s} rel="nofollow noopener">{host(s)}{offer.sources.filter((x) => host(x) === host(s)).length > 1 && ` (${offer.sources.slice(0, i + 1).filter((x) => host(x) === host(s)).length})`}</a></li>)}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    );
+  })}
+</table>

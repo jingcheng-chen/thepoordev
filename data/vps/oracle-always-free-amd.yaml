@@ -1,0 +1,76 @@
+name: Always Free AMD Micro
+provider: Oracle Cloud
+url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+summary: Up to two very small free x86 servers, for light tasks such as monitoring or a DNS resolver.
+price: { amount: 0, currency: USD, period: month }
+free_tier:
+  type: forever
+  limits: Up to two servers with 1/8 OCPU and 1 GB of memory each, 200 GB of block storage in total and 10 TB of outbound transfer
+card_required: true
+availability: limited
+catches:
+  - Each server is guaranteed only 1/8 of a processor core, with bursts above that when capacity allows.
+  - Internet bandwidth is limited to 50 Mbps.
+  - Oracle may reclaim an idle server. For a server to count as idle, CPU use at the 95th percentile must be below 20% for 7 days, along with low network use.
+  - Free servers only run in the home region, which cannot be changed after sign-up.
+  - Creating a server can fail with an "out of host capacity" error when the home region has no free capacity.
+  - Most users need a credit card and a mobile phone number to sign up.
+sources:
+  - https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+  - https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm
+  - https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingregions.htm
+  - https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm
+verified: 2026-12-26
+locations:
+  - { country: US, city: Ashburn }
+  - { country: US, city: Chicago }
+  - { country: US, city: Phoenix }
+  - { country: US, city: San Jose }
+  - { country: CA, city: Montreal }
+  - { country: CA, city: Toronto }
+  - { country: MX, city: Queretaro }
+  - { country: MX, city: Monterrey }
+  - { country: BR, city: São Paulo }
+  - { country: BR, city: Vinhedo }
+  - { country: CL, city: Santiago }
+  - { country: CL, city: Valparaiso }
+  - { country: GB, city: London }
+  - { country: GB, city: Newport }
+  - { country: FR, city: Paris }
+  - { country: FR, city: Marseille }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: IT, city: Milan }
+  - { country: IT, city: Turin }
+  - { country: ES, city: Madrid }
+  - { country: SE, city: Stockholm }
+  - { country: CH, city: Zurich }
+  - { country: IL, city: Jerusalem }
+  - { country: SA, city: Riyadh }
+  - { country: SA, city: Jeddah }
+  - { country: AE, city: Abu Dhabi }
+  - { country: AE, city: Dubai }
+  - { country: ZA, city: Johannesburg }
+  - { country: IN, city: Mumbai }
+  - { country: IN, city: Hyderabad }
+  - { country: SG, city: Singapore }
+  - { country: ID, city: Batam }
+  - { country: MY, city: Kulai }
+  - { country: JP, city: Tokyo }
+  - { country: JP, city: Osaka }
+  - { country: KR, city: Seoul }
+  - { country: KR, city: Chuncheon }
+  - { country: AU, city: Sydney }
+  - { country: AU, city: Melbourne }
+  - { country: CO, city: Bogota }
+  - { country: RS, city: Jovanovac }
+  - { country: MA, city: Casablanca }
+specs:
+  vcpu: 0.25
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 50
+  traffic_tb: 10
+  port_mbps: 50
+  ipv4: included

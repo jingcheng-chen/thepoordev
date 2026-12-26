@@ -1,0 +1,30 @@
+name: Lighthouse Starter Linux (Hong Kong)
+provider: Tencent Cloud
+url: https://www.tencentcloud.com/document/product/1103/47794
+summary: A 2 GB monthly VPS in Hong Kong with two vCPUs and a public IPv4 address.
+price:
+  amount: 6
+  currency: USD
+  period: month
+  commitment_months: 1
+catches:
+  - Bandwidth is capped at 20 Mbps.
+  - Outbound traffic beyond 512 GB per month is billed per GB at $0.12.
+  - IPv6 is not supported, and the public IP address cannot be changed.
+  - The same plan costs $4.20 per month in other regions such as Singapore and Tokyo.
+sources:
+  - https://www.tencentcloud.com/document/product/1103/47794
+  - https://www.tencentcloud.com/document/product/1103/41257
+verified: 2026-12-26
+locations:
+  - { country: HK, city: Hong Kong }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 2
+  disk_gb: 40
+  disk_type: ssd
+  traffic_tb: 0.5
+  port_mbps: 20
+  ipv4: included

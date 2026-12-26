@@ -1,0 +1,36 @@
+name: KVM 1
+provider: Hostinger
+url: https://www.hostinger.com/vps-hosting
+summary: A server with 4 GB of memory for a low monthly rate, if you can pay for two years up front.
+price: { amount: 6.49, currency: USD, period: month, renewal: 11.99, commitment_months: 24, tax_included: false }
+catches:
+  - The price requires paying $155.76 up front for 24 months.
+  - It renews at $11.99 per month, for another 24 months, which is 85% more than the first term.
+  - The final list of available locations is only shown in the dashboard during setup.
+sources:
+  - https://www.hostinger.com/vps-hosting
+  - https://www.hostinger.com/support/1583267-where-are-hostinger-servers-located/
+  - https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/
+verified: 2026-12-26
+locations:
+  - { country: US, city: Phoenix }
+  - { country: US, city: Boston }
+  - { country: US, city: Asheville }
+  - { country: BR }
+  - { country: GB }
+  - { country: DE }
+  - { country: FR }
+  - { country: LT }
+  - { country: IN }
+  - { country: ID }
+  - { country: MY }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 4
+  disk_gb: 50
+  disk_type: nvme
+  traffic_tb: 4
+  port_mbps: 1000
+  ipv4: included

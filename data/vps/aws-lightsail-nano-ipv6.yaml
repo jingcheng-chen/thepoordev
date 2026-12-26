@@ -1,0 +1,40 @@
+name: Lightsail Nano 0.5 GB (IPv6-only)
+provider: AWS
+url: https://aws.amazon.com/lightsail/pricing/
+summary: The cheapest fixed-price AWS server, for workloads that can run without a public IPv4 address.
+price: { amount: 3.5, currency: USD, period: month }
+catches:
+  - There is no public IPv4 address, so IPv4-only visitors and services cannot connect directly.
+  - Inbound and outbound traffic both count toward the 1 TB allowance, and excess outbound traffic is charged, for example at $0.09 per GB in N. Virginia.
+  - Mumbai, Sydney, Jakarta, Malaysia, Hong Kong and São Paulo include only half the transfer allowance, so they are not listed here.
+  - The Spain region is disabled by default and must be enabled in the AWS account first.
+  - The server is charged even while it is stopped.
+sources:
+  - https://aws.amazon.com/lightsail/pricing/
+  - https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html
+  - https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html
+  - https://aws.amazon.com/lightsail/faq/
+verified: 2026-12-26
+locations:
+  - { country: US, city: N. Virginia }
+  - { country: US, city: Ohio }
+  - { country: US, city: Oregon }
+  - { country: CA }
+  - { country: DE, city: Frankfurt }
+  - { country: IE }
+  - { country: GB, city: London }
+  - { country: FR, city: Paris }
+  - { country: SE, city: Stockholm }
+  - { country: ES }
+  - { country: JP, city: Tokyo }
+  - { country: KR, city: Seoul }
+  - { country: SG, city: Singapore }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 0.5
+  disk_gb: 20
+  disk_type: ssd
+  traffic_tb: 1
+  ipv4: none

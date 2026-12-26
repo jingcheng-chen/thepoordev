@@ -1,0 +1,38 @@
+name: 1 GB KVM VPS (New Year sale)
+provider: RackNerd
+url: https://www.racknerd.com/NewYear/
+summary: A small yearly VPS with a public IPv4 address and a choice of North American locations.
+price:
+  amount: 21.99
+  currency: USD
+  period: year
+  renewal: 21.99
+  commitment_months: 12
+availability: limited
+catches:
+  - This is a sale plan that RackNerd offers "while available", so it can disappear without notice.
+  - You pay for a full year up front.
+  - The standard monthly 1 GB plan on the regular price list costs $17.99 per month, so this price only applies through the sale page.
+sources:
+  - https://www.racknerd.com/NewYear/
+  - https://www.racknerd.com/kvm-vps
+verified: 2026-12-26
+locations:
+  - { country: US, city: Los Angeles }
+  - { country: US, city: San Jose }
+  - { country: US, city: Chicago }
+  - { country: US, city: Dallas }
+  - { country: US, city: New York }
+  - { country: US, city: Atlanta }
+  - { country: US, city: Ashburn }
+  - { country: CA, city: Toronto }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 20
+  disk_type: ssd
+  traffic_tb: 3
+  port_mbps: 1000
+  ipv4: included

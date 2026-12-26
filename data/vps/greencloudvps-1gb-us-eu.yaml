@@ -1,0 +1,41 @@
+name: Budget KVM 1 GB (US and Europe)
+provider: GreenCloudVPS
+url: https://greencloudvps.com/budget-kvm-vps.php
+summary: A small monthly VPS with a fast port, one IPv4 address and a wide choice of US cities.
+price:
+  amount: 6
+  currency: USD
+  period: month
+  commitment_months: 1
+catches:
+  - Toronto is listed at the same price but was out of stock when checked.
+  - Extra RAM, CPU cores and storage cost $3 per month per 1 GB, core or 10 GB, and depend on server capacity.
+sources:
+  - https://greencloudvps.com/budget-kvm-vps.php
+  - https://greencloudvps.com/billing/store/ssd-kvm-vps
+verified: 2026-12-26
+locations:
+  - { country: US, city: Los Angeles }
+  - { country: US, city: San Jose }
+  - { country: US, city: Phoenix }
+  - { country: US, city: Ogden }
+  - { country: US, city: Dallas }
+  - { country: US, city: Kansas City }
+  - { country: US, city: Chicago }
+  - { country: US, city: Jacksonville }
+  - { country: US, city: Ashburn }
+  - { country: US, city: Buffalo }
+  - { country: US, city: Staten Island }
+  - { country: NL, city: Amsterdam }
+  - { country: DE, city: Frankfurt }
+  - { country: GB, city: Coventry }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 15
+  disk_type: ssd
+  traffic_tb: 1.5
+  port_mbps: 10000
+  ipv4: included

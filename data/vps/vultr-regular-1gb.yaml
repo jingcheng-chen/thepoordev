@@ -1,0 +1,57 @@
+name: Regular Performance 1 GB
+provider: Vultr
+url: https://www.vultr.com/pricing/
+summary: A small server with one of the widest choices of locations, including Africa and South America.
+price: { amount: 5, currency: USD, period: month }
+catches:
+  - Outbound traffic above 1 TB per month costs $0.01 per GB.
+  - Stopped servers are still billed until they are destroyed.
+  - It runs on previous-generation Intel processors.
+  - The Honolulu location does not offer this plan.
+sources:
+  - https://www.vultr.com/pricing/
+  - https://www.vultr.com/resources/faq/
+  - https://www.vultr.com/products/regular-performance-compute/
+  - https://api.vultr.com/v2/plans?type=vc2
+verified: 2026-12-26
+locations:
+  - { country: US, city: New Jersey }
+  - { country: US, city: Chicago }
+  - { country: US, city: Dallas }
+  - { country: US, city: Seattle }
+  - { country: US, city: Los Angeles }
+  - { country: US, city: Atlanta }
+  - { country: US, city: Silicon Valley }
+  - { country: US, city: Miami }
+  - { country: CA, city: Toronto }
+  - { country: MX, city: Mexico City }
+  - { country: BR, city: São Paulo }
+  - { country: CL, city: Santiago }
+  - { country: NL, city: Amsterdam }
+  - { country: GB, city: London }
+  - { country: GB, city: Manchester }
+  - { country: DE, city: Frankfurt }
+  - { country: FR, city: Paris }
+  - { country: ES, city: Madrid }
+  - { country: PL, city: Warsaw }
+  - { country: SE, city: Stockholm }
+  - { country: JP, city: Tokyo }
+  - { country: JP, city: Osaka }
+  - { country: KR, city: Seoul }
+  - { country: SG, city: Singapore }
+  - { country: IN, city: Mumbai }
+  - { country: IN, city: Bangalore }
+  - { country: IN, city: Delhi NCR }
+  - { country: AU, city: Sydney }
+  - { country: AU, city: Melbourne }
+  - { country: IL, city: Tel Aviv }
+  - { country: ZA, city: Johannesburg }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 25
+  disk_type: ssd
+  traffic_tb: 1
+  ipv4: included

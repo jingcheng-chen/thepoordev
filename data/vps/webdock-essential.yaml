@@ -1,0 +1,29 @@
+name: VPS Essential
+provider: Webdock
+url: https://webdock.io/pricing
+summary: A very cheap monthly VPS in Denmark with 2 GB of RAM, a public IPv4 address and daily backups.
+price:
+  amount: 2.15
+  currency: EUR
+  period: month
+  commitment_months: 1
+catches:
+  - Payments are non-refundable.
+  - Traffic beyond 1 TB per month is billed at €2.50 per TB, in steps of 100 GB.
+  - Paying yearly gives no discount.
+sources:
+  - https://webdock.io/pricing
+  - https://webdock.io/cheap-vps-hosting
+verified: 2026-12-26
+locations:
+  - { country: DK, city: Nørre Aaby }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 2
+  disk_gb: 15
+  disk_type: nvme
+  traffic_tb: 1
+  port_mbps: 1000
+  ipv4: included

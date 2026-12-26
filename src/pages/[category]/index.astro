@@ -1,0 +1,12 @@
+---
+import Listing from '../../components/Listing.astro';
+import { getAll, isWorthAPage } from '../../lib/categories';
+
+export async function getStaticPaths() {
+  return (await getAll())
+    .filter(({ items }) => isWorthAPage(items))
+    .map(({ category, items }) => ({ params: { category }, props: { category, items } }));
+}
+const { category, items } = Astro.props;
+---
+<Listing category={category} items={items} allItems={items} />

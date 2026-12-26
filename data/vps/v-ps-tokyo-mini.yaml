@@ -1,0 +1,30 @@
+name: NRT Mini
+provider: V.PS
+url: https://v.ps/products/mini-kvm-vps/
+summary: A small yearly VPS in Tokyo on the SoftBank network with a public IPv4 address.
+price:
+  amount: 39.95
+  currency: EUR
+  period: year
+  commitment_months: 12
+catches:
+  - The plan is billed yearly only.
+  - The port is limited to 400 Mbps and the plan includes 500 GB of traffic per month.
+  - If you use up the monthly traffic, the VPS is suspended until the end of the month unless you buy more bandwidth.
+sources:
+  - https://v.ps/faq/
+  - https://v.ps/products/mini-kvm-vps/
+  - https://v.ps/locations/tokyo/
+verified: 2026-12-26
+locations:
+  - { country: JP, city: Tokyo }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 15
+  disk_type: ssd
+  traffic_tb: 0.5
+  port_mbps: 400
+  ipv4: included

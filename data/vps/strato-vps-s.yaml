@@ -1,0 +1,33 @@
+name: VPS S (monthly)
+provider: Strato
+url: https://www.strato.de/server/vps/
+summary: "Small server with 2 GB of RAM that can be cancelled every month."
+price:
+  amount: 5
+  currency: EUR
+  period: month
+  commitment_months: 1
+  tax_included: true
+catches:
+  - "The monthly contract adds a one-time setup fee of 9 EUR."
+  - "With a 12-month contract it costs 2 EUR per month for 3 months and then 4 EUR, without a setup fee."
+  - "Backups are not included."
+  - "The product pages are in German."
+sources:
+  - https://www.strato.de/server/vps/
+  - https://www.strato.de/server/linux-vserver/
+verified: 2026-12-26
+locations:
+  - { country: DE }
+  - { country: ES }
+  - { country: FR }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 2
+  disk_gb: 60
+  disk_type: nvme
+  traffic_tb: unlimited
+  port_mbps: 1000
+  ipv4: included

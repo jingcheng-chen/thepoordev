@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib/categories';
+
+const example = `name: Starter
+provider: Example Cloud
+url: https://example.com/vps
+summary: A small server for one light web app.
+price:
+  amount: 3
+  currency: EUR
+  period: month
+  tax_included: false
+catches:
+  - A monthly contract adds a 5 EUR setup fee.
+sources: [https://example.com/vps]
+verified: 2026-12-26
+locations:
+  - { country: DE, city: Berlin }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 2
+  disk_gb: 20
+  ipv4: included`;
+---
+<Base
+  title="Add or fix an offer"
+  description="How to add a cheap VPS, hosting, database, AI or domain offer to thepoor.dev, and the rules every entry follows."
+  breadcrumbs={[{ name: 'Add an offer', path: '/contribute/' }]}
+>
+  <section class="intro band">
+    <h1>Add or fix an offer</h1>
+    <p class="lede">Every offer is one small text file on GitHub. If you would rather not edit files, fill in a form and we will do it.</p>
+    <p class="actions">
+      <a class="button" href={`${REPO}/issues/new/choose`}>Fill in the form</a>
+      <a class="button quiet" href={`${REPO}/blob/main/CONTRIBUTING.md`}>Open a pull request</a>
+    </p>
+  </section>
+  <section class="band prose">
+    <div>
+      <h2>What gets accepted</h2>
+      <ul>
+        <li>Prices and limits come from the provider's own pages, and those pages are linked.</li>
+        <li>The catches are written down: renewal price, up-front payment, sleeping when idle, a card being required.</li>
+        <li>Affiliate, referral and tracking links are rejected automatically.</li>
+        <li>You can add your own company's offer if it meets the same rules. Say so in the pull request.</li>
+      </ul>
+      <h2>How offers stay current</h2>
+      <p>Each offer shows the day it was last checked. After 90 days it is marked as old here and put on a list to be checked again. Links are tested every week.</p>
+      <h2>How this site makes money</h2>
+      <p>It does not. If that ever changes, paid links will be labelled and will not affect the order.</p>
+    </div>
+    <div>
+      <h2>What a file looks like</h2>
+      <pre tabindex="0"><code>{example}</code></pre>
+      <p><a href={`${REPO}/blob/main/data/README.md`}>All fields, for every category</a></p>
+    </div>
+  </section>
+</Base>
