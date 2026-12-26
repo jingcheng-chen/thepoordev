@@ -4,6 +4,7 @@ import { basename, dirname, relative, sep } from 'node:path';
 import { parse } from 'yaml';
 import { CATEGORIES, schemas, stackSchema, type Category, type Offer } from '../src/lib/schema.ts';
 import { COUNTRIES } from '../src/lib/countries.ts';
+import { comparisonProblems, readComparisons } from '../src/lib/comparisons.ts';
 import { stackProblems } from '../src/lib/stacks.ts';
 
 /** Reads an offer that a stack refers to, whether or not it is being checked itself. */
@@ -60,6 +61,12 @@ for (const file of files) {
   if (seen.has(key)) fail(`duplicates ${seen.get(key)} (same provider and name)`);
   seen.set(key, file);
 }
+
+const comparisons = readComparisons();
+const pairProblems = comparisons.success
+  ? comparisonProblems(comparisons.data, findOffer)
+  : comparisons.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`);
+problems.push(...pairProblems.map((p) => `data/comparisons.yaml: ${p}`));
 
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join('\n'));

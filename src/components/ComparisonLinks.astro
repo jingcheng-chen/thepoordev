@@ -1,0 +1,8 @@
+---
+import type { ComparisonLink } from '../lib/comparisons';
+
+interface Props {
+  links: ComparisonLink[];
+}
+---
+<ul>{Astro.props.links.map(({ slug, title }) => <li><a href={`/compare/${slug}/`}>{title}</a></li>)}</ul>

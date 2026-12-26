@@ -282,5 +282,11 @@ export const stackSchema = z.strictObject({
 });
 export type Stack = z.infer<typeof stackSchema>;
 
+/** data/comparisons.yaml: pairs of offers with a page of their own. */
+const side = z.strictObject({ name: text.max(40), offer: offerRef });
+const comparison = z.strictObject({ a: side, b: side, verdict: text.max(240) });
+export const comparisonsSchema = z.array(comparison);
+export type Comparison = z.infer<typeof comparison>;
+
 export type Change = z.infer<typeof change>;
 export type Offer<C extends Category = Category> = z.infer<(typeof schemas)[C]>;

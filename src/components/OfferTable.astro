@@ -1,6 +1,7 @@
 ---
 import type { Item } from '../lib/categories';
 import { changesTo } from '../lib/changes';
+import { comparisonLinks } from '../lib/comparisons';
 import { COUNTRIES } from '../lib/countries';
 import { longDate } from '../lib/dates';
 import { listedPrice, money, upfront, upgradePrice } from '../lib/money';
@@ -25,6 +26,7 @@ function places(item: Item): [string, string][] {
     return [name, cities.filter((c) => c !== name).join(', ')];
   });
 }
+const comparisons = comparisonLinks();
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
 <table class="offers">
@@ -40,6 +42,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     const { offer } = item;
     const pay = upfront(offer);
     const locations = places(item);
+    const versus = comparisons.filter((c) => c.offers.includes(`${item.category}/${item.id}`));
     const changes = changesTo(item.category, item.id, offer);
     const listed = listedPrice(offer);
     const ram = 'ram_gb' in offer.specs ? offer.specs.ram_gb : undefined;
@@ -96,6 +99,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                   )}
                 </div>
                 <div>
+                  {versus.length > 0 && <p>Head to head: {versus.map((c, i) => <>{i > 0 && ', '}<a href={`/compare/${c.slug}/`}>{c.title}</a></>)}</p>}
                   {offer.free_tier && (
                     <>
                       <h3>{{ forever: 'Free forever', trial: 'Free trial', credits: 'Free credits' }[offer.free_tier.type]}</h3>

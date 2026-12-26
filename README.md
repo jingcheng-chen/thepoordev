@@ -26,7 +26,7 @@ The whole dataset is also at `/data.json`, and price changes have an RSS feed at
 
 | Path | Contents |
 |---|---|
-| `data/` | The offers, the stacks built from them, and the exchange rates used for sorting |
+| `data/` | The offers, the stacks and comparisons built from them, and the exchange rates used for sorting |
 | `src/lib/schema.ts` | The data format, used by the site and the checks |
 | `src/lib/categories.ts` | How each category is titled, compared and filtered |
 | `docs/deploy.md` | Hosting on Cloudflare |
