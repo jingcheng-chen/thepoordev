@@ -9,12 +9,20 @@ price:
 free_tier:
   type: forever
   limits: 1 million requests and 400,000 GB-seconds per month
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - Usage past the allowance is billed at $0.20 per million requests plus compute time.
+- A new AWS account on the Free plan is suspended after 6 months or when its credits run out; upgrade to the Paid plan to keep it.
 sources:
 - https://aws.amazon.com/lambda/pricing/
 - https://aws.amazon.com/free/serverless
+- https://aws.amazon.com/free/free-tier-faqs/
 verified: 2026-12-25
 specs:
   runs:
   - functions
+  commercial_use: true

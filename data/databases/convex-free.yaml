@@ -9,11 +9,16 @@ price:
 free_tier:
   type: forever
   limits: 0.5 GB, 1 million function calls, 1 GB database I/O and 1 GB egress per month
+upgrade:
+  name: Starter (pay as you go)
+  currency: USD
+  period: usage
 catches:
 - Writes may fail once a limit is reached.
 - Database I/O and egress are each capped at 1 GB per month.
 sources:
 - https://docs.convex.dev/production/state/limits
+- https://www.convex.dev/pricing
 verified: 2026-12-25
 specs:
   engine: other

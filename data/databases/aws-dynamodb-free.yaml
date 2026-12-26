@@ -9,10 +9,17 @@ price:
 free_tier:
   type: forever
   limits: 25 GB, 25 read and 25 write capacity units, 1 GB egress per month
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - The free throughput is in provisioned capacity units and does not cover on-demand requests.
+- A new AWS account on the Free plan is suspended after 6 months or when its credits run out; upgrade to the Paid plan to keep it.
 sources:
 - https://aws.amazon.com/dynamodb/pricing/
+- https://aws.amazon.com/free/free-tier-faqs/
 verified: 2026-12-26
 specs:
   engine: other

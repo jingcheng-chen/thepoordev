@@ -9,6 +9,10 @@ price:
 free_tier:
   type: forever
   limits: 10 GB storage, 360 MB transfer per day
+upgrade:
+  name: Blaze (pay as you go)
+  currency: USD
+  period: usage
 card_required: false
 catches:
 - 'The transfer limit is daily: 360 MB, about 10 GB per month.'
@@ -18,6 +22,7 @@ catches:
 sources:
 - https://firebase.google.com/pricing
 - https://firebase.google.com/docs/hosting/usage-quotas-pricing
+- https://firebase.google.com/terms
 verified: 2026-12-26
 specs:
   runs:
@@ -25,3 +30,4 @@ specs:
   bandwidth_gb: 10
   storage_gb: 10
   custom_domain: true
+  commercial_use: true

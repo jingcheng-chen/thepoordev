@@ -9,11 +9,18 @@ price:
 free_tier:
   type: trial
   limits: 1 GB storage for 30 days, 1 active database per workspace
+upgrade:
+  name: 0.1c-256mb instance
+  amount: 6
+  currency: USD
+  period: month
+card_required: false
 catches:
 - Expires 30 days after creation and is deleted 14 days later unless you upgrade.
 - No backups.
 sources:
 - https://render.com/docs/free
+- https://render.com/pricing
 verified: 2026-12-26
 specs:
   engine: postgres

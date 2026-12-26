@@ -9,13 +9,20 @@ price:
 free_tier:
   type: forever
   limits: 512 MB storage, up to 100 operations per second
+upgrade:
+  name: Flex (from $8, up to $30)
+  amount: 8
+  currency: USD
+  period: month
 catches:
 - No backups and no uptime SLA.
-- The next tier, Flex, costs $8 to $30 per month.
+- Paused after 30 days without connections.
 sources:
 - https://www.mongodb.com/pricing.md
+- https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
 verified: 2026-12-25
 specs:
   engine: mongodb
   storage_gb: 0.5
   backups: false
+  sleeps_when_idle: true

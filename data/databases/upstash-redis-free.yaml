@@ -9,11 +9,18 @@ price:
 free_tier:
   type: forever
   limits: 250 MB, 500,000 commands and 10 GB bandwidth per month, 1 database
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - One free database per account.
 - Adding a credit card moves the database to pay-as-you-go.
+- Deleted after about 30 days without requests, following two warning emails; a backup is kept.
 sources:
 - https://upstash.com/docs/redis/overall/pricing
+- https://upstash.com/docs/redis/help/faq.md
 verified: 2026-12-25
 specs:
   engine: redis

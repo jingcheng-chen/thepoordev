@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 750 instance hours per workspace per month
+upgrade:
+  name: 0.5c-512mb instance
+  amount: 7
+  currency: USD
+  period: month
 card_required: false
 catches:
 - Sleeps after 15 minutes without traffic; the next request takes about a minute.
@@ -17,6 +22,8 @@ catches:
 - With a payment method on file, bandwidth and build overage is billed.
 sources:
 - https://render.com/docs/free
+- https://render.com/pricing
+- https://render.com/terms
 verified: 2026-12-26
 specs:
   runs:
@@ -25,3 +32,5 @@ specs:
   - docker
   sleeps_when_idle: true
   custom_domain: true
+  commercial_use: true
+  bandwidth_gb: 5

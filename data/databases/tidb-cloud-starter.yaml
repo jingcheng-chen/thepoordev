@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 5 instances, each with 5 GiB row storage and 50 million request units per month
+upgrade:
+  name: Scalable instance (pay as you go)
+  currency: USD
+  period: usage
+card_required: false
 catches:
 - A free instance is throttled once its monthly quota is used up.
 - A sixth instance needs a credit card and a spending limit.

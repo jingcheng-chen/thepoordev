@@ -9,13 +9,19 @@ price:
 free_tier:
   type: forever
   limits: 30 MB, 30 connections, 100 operations per second, 5 GB bandwidth per month
+upgrade:
+  name: Essentials 250 MB
+  amount: 5
+  currency: USD
+  period: month
 catches:
 - Only 30 MB of data and 30 connections.
-- The next size, 250 MB, starts at $5 per month.
+- May be deleted after about 14 days without any Redis commands.
 sources:
 - https://redis.io/pricing/
 - https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/
 - https://redis.io/docs/latest/operate/rc/databases/create-database/create-free-database/
+- https://support.redislabs.com/hc/en-us/articles/34131767970450-Preventing-Database-Deletion-Due-to-Inactivity-in-Redis-Cloud
 verified: 2026-12-16
 specs:
   engine: redis

@@ -9,12 +9,20 @@ price:
 free_tier:
   type: forever
   limits: 0.1 vCPU, 512 MB RAM, 2 GB SSD
+upgrade:
+  name: Starter (pay as you go)
+  currency: USD
+  period: usage
+card_required: true
 catches:
 - Sleeps after 1 hour without traffic.
 - Only 0.1 vCPU, and only in Frankfurt or Washington, D.C.
 - Koyeb has announced that it is joining Mistral AI, so terms may change.
+- Sign-up preselects the $29 Pro plan and places a $29 hold on your card; choose Starter to stay free.
 sources:
 - https://www.koyeb.com/docs/reference/instances
+- https://www.koyeb.com/docs/faqs/pricing
+- https://www.koyeb.com/docs/legal/msa
 verified: 2026-12-25
 specs:
   runs:
@@ -24,3 +32,4 @@ specs:
   storage_gb: 2
   ram_mb: 512
   sleeps_when_idle: true
+  commercial_use: true

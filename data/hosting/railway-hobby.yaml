@@ -11,6 +11,7 @@ catches:
 - $5 is a minimum that includes $5 of usage; anything above it is billed on top.
 sources:
 - https://docs.railway.com/pricing/plans
+- https://railway.com/legal/terms
 verified: 2026-12-25
 specs:
   runs:
@@ -19,3 +20,4 @@ specs:
   - docker
   storage_gb: 5
   ram_mb: 48000
+  commercial_use: true

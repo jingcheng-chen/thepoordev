@@ -9,11 +9,20 @@ price:
 free_tier:
   type: forever
   limits: 1 GB per site on GitLab.com
+upgrade:
+  name: Premium (per user, billed yearly)
+  amount: 348
+  currency: USD
+  period: year
+card_required: false
 catches:
 - Sites are built by GitLab CI, so builds use your compute minutes.
 - No server-side code.
+- 'Using GitLab''s shared CI runners needs a card check: a $1 authorization.'
+- Private groups on Free are limited to 5 users.
 sources:
 - https://docs.gitlab.com/user/project/pages/
+- https://about.gitlab.com/pricing/
 verified: 2026-12-25
 specs:
   runs:

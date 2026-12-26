@@ -9,12 +9,18 @@ price:
 free_tier:
   type: forever
   limits: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month
+upgrade:
+  name: Pay as you go
+  currency: USD
+  period: usage
+card_required: true
 catches:
 - A Google Cloud billing account is required, and usage past the free tier is billed.
 - Free outbound transfer is only 1 GB per month, from North America.
 sources:
 - https://docs.cloud.google.com/free
 - https://cloud.google.com/run/pricing
+- https://cloud.google.com/terms
 verified: 2026-12-26
 specs:
   runs:
@@ -22,3 +28,4 @@ specs:
   - python
   - docker
   bandwidth_gb: 1
+  commercial_use: true

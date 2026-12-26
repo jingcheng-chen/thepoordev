@@ -9,6 +9,11 @@ price:
 free_tier:
   type: forever
   limits: 5 GB in total, 5 million rows read and 100,000 rows written per day
+upgrade:
+  name: Workers Paid
+  amount: 5
+  currency: USD
+  period: month
 catches:
 - Each database is capped at 500 MB.
 - Allowances are daily, so one busy day can exhaust them.

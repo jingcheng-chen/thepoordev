@@ -9,11 +9,15 @@ price:
 free_tier:
   type: forever
   limits: 100 GB transfer, 1 million function calls and 4 CPU-hours per month, 200 projects
+upgrade:
+  name: Pro (per developer)
+  amount: 20
+  currency: USD
+  period: month
 catches:
 - Personal or non-commercial use only.
 - Over a limit, you usually wait 30 days for that feature, and a paused account does not resume on its own.
 - Vercel can shut down Hobby projects without notice.
-- The next step up, Pro, costs $20 per developer per month.
 sources:
 - https://vercel.com/docs/plans/hobby
 - https://vercel.com/terms

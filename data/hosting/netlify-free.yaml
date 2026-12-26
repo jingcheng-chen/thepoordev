@@ -9,6 +9,12 @@ price:
 free_tier:
   type: forever
   limits: 300 credits per month; 15 per production deploy, 20 per GB of bandwidth
+upgrade:
+  name: Personal
+  amount: 9
+  currency: USD
+  period: month
+card_required: false
 catches:
 - 300 credits equal 15 GB of bandwidth or 20 production deploys, not both.
 - When credits run out, every site on the account is paused.
@@ -17,9 +23,12 @@ sources:
 - https://www.netlify.com/pricing.md
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/
+- https://www.netlify.com/blog/introducing-netlify-free-plan.md
+- https://www.netlify.com/legal/self-serve-subscription-agreement.md
 verified: 2026-12-09
 specs:
   runs:
   - static
   - functions
   custom_domain: true
+  commercial_use: true
