@@ -5,11 +5,13 @@ summary: Cheap storage for backups and media, with free downloads up to three ti
 price:
   currency: USD
   period: usage
+card_required: false
 catches:
 - Free downloads stop at 3 times your average stored data; after that it is $0.01 per GB.
 sources:
 - https://www.backblaze.com/cloud-storage/pricing
 - https://www.backblaze.com/cloud-storage/comparison/backblaze-vs-s3
+- https://www.backblaze.com/sign-up/b2-cloud-storage-backup-archive
 verified: 2026-12-26
 specs:
   included_gb: 10

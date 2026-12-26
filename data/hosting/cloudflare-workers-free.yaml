@@ -14,6 +14,7 @@ upgrade:
   amount: 5
   currency: USD
   period: month
+card_required: false
 catches:
 - 10 ms of CPU time per request is tight for CPU-heavy work.
 - 'The quota is daily: after 100,000 requests, calls fail until midnight UTC.'
@@ -22,7 +23,10 @@ sources:
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://www.cloudflare.com/terms/
+- https://www.cloudflare.com/plans/
+- https://developers.cloudflare.com/workers/reference/how-workers-works/
 verified: 2026-12-25
+not_applicable: [storage_gb]
 specs:
   runs:
   - functions
@@ -30,3 +34,4 @@ specs:
   ram_mb: 128
   custom_domain: true
   commercial_use: true
+  sleeps_when_idle: false

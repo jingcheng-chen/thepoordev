@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 1
   tax_included: false
+card_required: false
 availability: limited
 catches:
   - "The same plan costs 6.49 EUR in Germany and 7.99 EUR in Singapore."
@@ -16,6 +17,7 @@ sources:
   - https://www.hetzner.com/cloud/regular-performance
   - https://www.hetzner.com/cloud/
   - https://status.hetzner.com/incident/0a75c7ae-3377-41dc-aabe-601063724d24
+  - https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/
 verified: 2026-12-26
 locations:
   - { country: FI, city: Helsinki }

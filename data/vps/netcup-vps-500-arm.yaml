@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 24
   tax_included: true
+card_required: false
 catches:
   - "The contract runs for at least 24 months and is billed for 24 months at a time."
   - "At this price netcup picks the country, which can be Germany, Austria or the Netherlands."
@@ -15,6 +16,7 @@ catches:
   - "It uses an Arm processor, so software must be available for arm64."
 sources:
   - https://www.netcup.com/en/server/arm-server/vps-500-arm-g12.5-iv-24m-eu
+  - https://www.netcup.com/en/helpcenter/documentation/general/payment-methods
 verified: 2026-12-26
 locations:
   - { country: DE }

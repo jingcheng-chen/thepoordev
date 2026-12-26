@@ -16,6 +16,7 @@ catches:
 sources:
 - https://openrouter.ai/pricing
 verified: 2026-12-25
+not_applicable: [cached_input_per_mtok, context_tokens, open_weights, model_id]
 specs:
   input_per_mtok: 0
   output_per_mtok: 0

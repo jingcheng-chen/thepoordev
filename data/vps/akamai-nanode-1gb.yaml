@@ -3,6 +3,7 @@ provider: Akamai (Linode)
 url: https://www.akamai.com/cloud/pricing/cpu
 summary: A small general-purpose server with 1 TB of traffic and many locations.
 price: { amount: 5, currency: USD, period: month }
+card_required: false
 catches:
   - Outbound traffic above the allowance costs $0.005 per GB.
   - Jakarta and São Paulo have different prices, so they are not listed here.
@@ -13,6 +14,7 @@ sources:
   - https://techdocs.akamai.com/cloud-computing/docs/how-to-choose-a-data-center
   - https://techdocs.akamai.com/cloud-computing/docs/shared-cpu-compute-instances
   - https://techdocs.akamai.com/cloud-computing/docs/create-a-compute-instance
+  - https://techdocs.akamai.com/cloud-computing/docs/getting-started
 verified: 2026-12-26
 locations:
   - { country: US, city: Atlanta }

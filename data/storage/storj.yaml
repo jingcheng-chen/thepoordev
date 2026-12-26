@@ -5,6 +5,7 @@ summary: Low price per GB for both storage and downloads, once you use enough to
 price:
   currency: USD
   period: usage
+card_required: false
 catches:
 - You pay at least $5 a month after the 30-day trial.
 - Files deleted within 30 days are still billed for the full 30 days.

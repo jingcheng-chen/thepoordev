@@ -14,6 +14,7 @@ upgrade:
   amount: 5
   currency: USD
   period: month
+card_required: false
 catches:
 - Pages Functions share 100,000 requests per day with Workers; only static requests are unlimited.
 - Single files are capped at 25 MiB, and a site at 20,000 files.
@@ -23,10 +24,16 @@ sources:
 - https://developers.cloudflare.com/pages/platform/limits/
 - https://www.cloudflare.com/terms/
 - https://developers.cloudflare.com/workers/platform/pricing/
+- https://pages.cloudflare.com/
+- https://www.cloudflare.com/plans/
+- https://developers.cloudflare.com/workers/reference/how-workers-works/
 verified: 2026-12-25
+not_stated: [storage_gb, ram_mb]
 specs:
   runs:
   - static
   - functions
   custom_domain: true
   commercial_use: true
+  bandwidth_gb: unlimited
+  sleeps_when_idle: false

@@ -21,8 +21,10 @@ sources:
 - https://www.mongodb.com/pricing.md
 - https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   engine: mongodb
   storage_gb: 0.5
   backups: false
   sleeps_when_idle: true
+  max_databases: 100

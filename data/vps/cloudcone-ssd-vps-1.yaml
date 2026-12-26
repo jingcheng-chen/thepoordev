@@ -8,11 +8,13 @@ price:
   period: year
   renewal: 28
   commitment_months: 12
+card_required: false
 catches:
   - The plan is billed yearly only, although the page also shows a monthly equivalent of $2.33.
   - The 7-day money-back guarantee mentioned on the page is described for SC2 cloud servers, not for these VPS plans.
 sources:
   - https://pull.hello.cloudcone.com/ssd-vps-plans/
+  - https://help.cloudcone.com/en-us/article/how-to-add-funds-to-your-account-1n6vknv/
 verified: 2026-12-26
 locations:
   - { country: US, city: Los Angeles }

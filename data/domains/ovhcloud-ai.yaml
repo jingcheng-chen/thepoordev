@@ -8,6 +8,7 @@ price:
   period: year
   renewal: 130.79
   commitment_months: 24
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'Only the first year costs $77.39. The second is counted here at the renewal price of $130.79, because OVHcloud does not show a two-year total.'
@@ -15,6 +16,7 @@ catches:
 sources:
 - https://www.ovhcloud.com/en/domains/tld/ai/
 - https://www.ovhcloud.com/en/domains/whois/
+- https://www.ovhcloud.com/en/terms-and-conditions/payment/
 verified: 2026-12-26
 history:
 - date: 2026-12-26

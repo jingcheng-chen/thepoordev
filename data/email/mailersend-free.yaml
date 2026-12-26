@@ -23,6 +23,7 @@ sources:
 - https://www.mailersend.com/pricing
 - https://www.mailersend.com/help/plans-features-and-limits
 verified: 2026-12-26
+not_applicable: [extra_per_1000]
 specs:
   emails_per_month: 500
   emails_per_day: 100

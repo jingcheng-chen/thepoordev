@@ -7,6 +7,7 @@ price:
   currency: EUR
   period: month
   tax_included: false
+card_required: false
 catches:
 - You pay the full base price even for a few GB, for as long as you have a bucket.
 - Files smaller than 64 KB are billed as 64 KB.
@@ -14,6 +15,7 @@ catches:
 sources:
 - https://www.hetzner.com/storage/object-storage/
 - https://docs.hetzner.com/storage/object-storage/overview/
+- https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/
 verified: 2026-12-26
 locations:
 - country: DE
@@ -27,3 +29,4 @@ specs:
   included_download_gb: 1000
   stored_per_gb: 0.0065
   s3_compatible: true
+  download_per_gb: 0.001

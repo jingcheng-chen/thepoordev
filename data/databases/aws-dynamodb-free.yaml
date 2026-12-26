@@ -20,7 +20,10 @@ catches:
 sources:
 - https://aws.amazon.com/dynamodb/pricing/
 - https://aws.amazon.com/free/free-tier-faqs/
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
 verified: 2026-12-26
+not_applicable: [sleeps_when_idle, max_databases]
 specs:
   engine: other
   storage_gb: 25
+  backups: false

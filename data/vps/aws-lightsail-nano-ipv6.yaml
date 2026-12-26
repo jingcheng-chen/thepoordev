@@ -3,6 +3,7 @@ provider: AWS
 url: https://aws.amazon.com/lightsail/pricing/
 summary: The cheapest fixed-price AWS server, for workloads that can run without a public IPv4 address.
 price: { amount: 3.5, currency: USD, period: month }
+card_required: false
 catches:
   - There is no public IPv4 address, so IPv4-only visitors and services cannot connect directly.
   - Inbound and outbound traffic both count toward the 1 TB allowance, and excess outbound traffic is charged, for example at $0.09 per GB in N. Virginia.
@@ -14,6 +15,7 @@ sources:
   - https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html
   - https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html
   - https://aws.amazon.com/lightsail/faq/
+  - https://aws.amazon.com/resources/create-account/
 verified: 2026-12-26
 locations:
   - { country: US, city: N. Virginia }

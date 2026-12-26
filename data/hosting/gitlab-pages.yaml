@@ -23,8 +23,13 @@ catches:
 sources:
 - https://docs.gitlab.com/user/project/pages/
 - https://about.gitlab.com/pricing/
+- https://docs.gitlab.com/user/project/pages/introduction/
 verified: 2026-12-25
+not_applicable: [sleeps_when_idle, ram_mb]
+not_stated: [bandwidth_gb]
 specs:
   runs:
   - static
   storage_gb: 1
+  custom_domain: true
+  commercial_use: true

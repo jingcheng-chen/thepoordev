@@ -14,10 +14,13 @@ catches:
 sources:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/
 verified: 2026-12-25
+not_stated: [cached_input_per_mtok]
 specs:
   model_id: '@cf/ibm-granite/granite-4.0-h-micro'
   model_by: IBM
   trains_on_data: false
   input_per_mtok: 0.017
   output_per_mtok: 0.112
+  context_tokens: 131000

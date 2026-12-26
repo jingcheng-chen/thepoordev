@@ -6,12 +6,14 @@ price:
   amount: 4.54
   currency: USD
   period: month
+card_required: false
 catches:
   - "The price is shown as a starting price, and the page does not say which contract length it needs."
   - "The page does not say whether tax is included."
 sources:
   - https://us.ovhcloud.com/vps/
   - https://www.ovhcloud.com/en/vps/vps-usa/
+  - https://docs.us.ovhcloud.com/en/account/billing/manage-payment-methods
 verified: 2026-12-26
 locations:
   - { country: US }

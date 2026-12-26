@@ -14,14 +14,19 @@ catches:
 - Bandwidth is per subscription, not per app, and cannot be extended on Free.
 - Microsoft labels this plan as for personal projects and gives it no SLA.
 - The Azure account is disabled after 30 days unless you move it to pay-as-you-go; this plan stays free.
+- Functions start slowly after a quiet period. Static files are always ready.
 sources:
 - https://learn.microsoft.com/en-us/azure/static-web-apps/plans
 - https://learn.microsoft.com/en-us/azure/static-web-apps/quotas
 - https://azure.microsoft.com/free/free-account-faq
+- https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
 verified: 2026-11-30
+not_stated: [commercial_use, ram_mb]
 specs:
   runs:
   - static
   - functions
   bandwidth_gb: 100
   custom_domain: true
+  storage_gb: 0.25
+  sleeps_when_idle: true

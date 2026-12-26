@@ -6,12 +6,14 @@ price:
   amount: 5
   currency: USD
   period: month
+card_required: false
 catches:
 - You pay the full $5 even for a few GB.
 - Extra storage costs $0.02 per GB, more than most alternatives.
 sources:
 - https://www.digitalocean.com/pricing/spaces-object-storage
 - https://www.digitalocean.com/products/spaces
+- https://docs.digitalocean.com/platform/billing/manage-payment-methods/
 verified: 2026-12-26
 specs:
   included_gb: 250

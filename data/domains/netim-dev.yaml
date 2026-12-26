@@ -8,11 +8,13 @@ price:
   period: year
   renewal: 24
   tax_included: false
+card_required: false
 catches:
 - First-year promotion until 2026-12-31; it renews at $24.00.
 - Whois privacy for .dev is only partial.
 sources:
 - https://www.netim.com/en/domain-name/dev-domain
+- https://support.netim.com/en/docs/general-public/manage-my-account/accepted-payment-methods
 verified: 2026-12-26
 specs:
   tld: .dev

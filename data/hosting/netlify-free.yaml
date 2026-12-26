@@ -19,16 +19,23 @@ catches:
 - 300 credits equal 15 GB of bandwidth or 20 production deploys, not both.
 - When credits run out, every site on the account is paused.
 - You cannot buy extra credits on Free.
+- Functions start slowly after a quiet period. Static files are always ready.
 sources:
 - https://www.netlify.com/pricing.md
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/
 - https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/
 - https://www.netlify.com/blog/introducing-netlify-free-plan.md
 - https://www.netlify.com/legal/self-serve-subscription-agreement.md
+- https://docs.netlify.com/build/functions/configuration/
+- https://www.netlify.com/blog/intro-to-serverless-functions/
 verified: 2026-12-09
+not_stated: [storage_gb]
 specs:
   runs:
   - static
   - functions
   custom_domain: true
   commercial_use: true
+  ram_mb: 1024
+  bandwidth_gb: 15
+  sleeps_when_idle: true

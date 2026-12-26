@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 1
   tax_included: true
+card_required: false
 catches:
   - "The monthly contract adds a one-time setup fee of 9 EUR."
   - "With a 12-month contract it costs 2 EUR per month for 3 months and then 4 EUR, without a setup fee."
@@ -16,6 +17,7 @@ catches:
 sources:
   - https://www.strato.de/server/vps/
   - https://www.strato.de/server/linux-vserver/
+  - https://www.strato.de/agb/
 verified: 2026-12-26
 locations:
   - { country: DE }

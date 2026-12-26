@@ -5,6 +5,7 @@ summary: Pay-as-you-go email with no monthly fee, for apps that can live without
 price:
   currency: USD
   period: usage
+card_required: false
 catches:
 - New accounts start in a sandbox that only sends to addresses you verified, 200 a day, until AWS approves you.
 - Attachments cost $0.12 per GB on top.
@@ -13,7 +14,9 @@ sources:
 - https://aws.amazon.com/ses/pricing/
 - https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html
 - https://docs.aws.amazon.com/ses/latest/dg/quotas.html
+- https://aws.amazon.com/resources/create-account/
 verified: 2026-12-26
+not_stated: [emails_per_month, emails_per_day, log_days]
 specs:
   extra_per_1000: 0.10
   sending_domains: 10000

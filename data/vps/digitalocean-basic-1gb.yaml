@@ -3,6 +3,7 @@ provider: DigitalOcean
 url: https://www.digitalocean.com/pricing/droplets
 summary: A small general-purpose server for one light web app or API.
 price: { amount: 6, currency: USD, period: month }
+card_required: false
 catches:
   - Outbound transfer is limited to 1,000 GiB per month.
   - The Atlanta, Richmond, Kansas City and Memphis regions do not offer this plan's Regular CPU type.
@@ -10,6 +11,7 @@ sources:
   - https://www.digitalocean.com/pricing/droplets
   - https://docs.digitalocean.com/products/droplets/details/availability/
   - https://docs.digitalocean.com/platform/regional-availability/
+  - https://docs.digitalocean.com/platform/billing/manage-payment-methods/
 verified: 2026-12-26
 locations:
   - { country: US, city: New York City }

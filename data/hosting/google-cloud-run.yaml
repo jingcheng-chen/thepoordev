@@ -21,7 +21,11 @@ sources:
 - https://docs.cloud.google.com/free
 - https://cloud.google.com/run/pricing
 - https://cloud.google.com/terms
+- https://docs.cloud.google.com/run/docs/configuring/services/memory-limits
+- https://docs.cloud.google.com/run/docs/about-instance-autoscaling
+- https://docs.cloud.google.com/run/docs/mapping-custom-domains
 verified: 2026-12-26
+not_applicable: [storage_gb]
 specs:
   runs:
   - node
@@ -29,3 +33,6 @@ specs:
   - docker
   bandwidth_gb: 1
   commercial_use: true
+  ram_mb: 32768
+  sleeps_when_idle: true
+  custom_domain: true

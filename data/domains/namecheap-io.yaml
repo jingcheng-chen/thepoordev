@@ -7,10 +7,12 @@ price:
   currency: USD
   period: year
   renewal: 75.98
+card_required: false
 catches:
 - First-year sale price; it renews at $75.98.
 sources:
 - https://www.namecheap.com/domains/
+- https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/what-payment-methods-do-you-accept-for-domain-registrations/
 verified: 2026-12-25
 specs:
   tld: .io

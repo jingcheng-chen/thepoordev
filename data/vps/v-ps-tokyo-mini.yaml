@@ -7,6 +7,7 @@ price:
   currency: EUR
   period: year
   commitment_months: 12
+card_required: false
 catches:
   - The plan is billed yearly only.
   - The port is limited to 400 Mbps and the plan includes 500 GB of traffic per month.

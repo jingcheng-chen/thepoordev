@@ -7,10 +7,12 @@ price:
   currency: USD
   period: year
   renewal: 12.87
+card_required: false
 catches:
 - First-year sale price; it renews at $12.87.
 sources:
 - https://porkbun.com/tld/dev
+- https://porkbun.com/support/payment_options
 verified: 2026-12-26
 specs:
   tld: .dev

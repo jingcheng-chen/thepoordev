@@ -12,6 +12,7 @@ catches:
 sources:
 - https://developers.cloudflare.com/email-service/platform/pricing/
 verified: 2026-12-26
+not_stated: [emails_per_day, sending_domains, log_days]
 specs:
   emails_per_month: 3000
   extra_per_1000: 0.35

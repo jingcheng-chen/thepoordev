@@ -8,11 +8,13 @@ price:
   period: year
   renewal: 38.38
   tax_included: false
+card_required: false
 catches:
 - It renews at $38.38, far above the first-year price.
 sources:
 - https://www.gandi.net/en-US/domain
 - https://docs.gandi.net/en/domain_names/common_operations/whois_privacy.html
+- https://docs.gandi.net/en/billing/means_of_payment/paypal.html
 verified: 2026-12-26
 specs:
   tld: .com

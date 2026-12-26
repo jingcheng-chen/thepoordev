@@ -10,8 +10,12 @@ catches:
 - No free tier or trial credit; the minimum credit purchase is $5.
 sources:
 - https://platform.claude.com/docs/en/about-claude/pricing.md
+- https://platform.claude.com/docs/en/about-claude/models/overview.md
 verified: 2026-12-26
+not_stated: [open_weights, card_required]
 specs:
   input_per_mtok: 0.1
   output_per_mtok: 0.5
   cached_input_per_mtok: 0.01
+  context_tokens: 1000000
+  model_id: claude-haiku-5-5

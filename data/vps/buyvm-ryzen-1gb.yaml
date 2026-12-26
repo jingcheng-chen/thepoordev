@@ -6,6 +6,7 @@ price:
   amount: 5
   currency: USD
   period: month
+card_required: false
 availability: sold-out
 catches:
   - The order page showed zero units available in Las Vegas and New York when checked.
@@ -13,6 +14,7 @@ catches:
 sources:
   - https://my.frantech.ca/cart.php
   - https://my.frantech.ca/cart.php?gid=38
+  - https://buyvm.net/terms-of-service/
 verified: 2026-12-26
 locations:
   - { country: US, city: Las Vegas }

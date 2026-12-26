@@ -13,11 +13,13 @@ upgrade:
   name: Extra minutes
   currency: USD
   period: usage
+card_required: false
 catches:
 - '100 minutes is little: a 5-minute build can run 20 times a month.'
 - This allowance does not end after 12 months, unlike some AWS free offers.
 sources:
 - https://aws.amazon.com/codebuild/pricing/
+- https://aws.amazon.com/resources/create-account/
 verified: 2026-12-22
 specs:
   machine: general1.small Linux

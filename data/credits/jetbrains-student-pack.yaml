@@ -16,6 +16,7 @@ sources:
 - https://sales.jetbrains.com/hc/en-gb/articles/207241195-Do-you-offer-free-educational-licenses-for-students-and-teachers
 - https://education.github.com/pack
 verified: 2026-12-23
+not_applicable: [worth]
 specs:
   for: students
   eligibility: Students and teachers

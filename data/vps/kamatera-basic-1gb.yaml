@@ -3,6 +3,7 @@ provider: Kamatera
 url: https://www.kamatera.com/pricing/
 summary: A small server with 5 TB of traffic, including locations in the Middle East and Asia.
 price: { amount: 4, currency: USD, period: month }
+card_required: false
 catches:
   - Type A servers share a processor thread and Kamatera does not guarantee its performance.
   - Traffic above 5 TB per month costs $0.01 per GB.
@@ -13,6 +14,7 @@ sources:
   - https://www.kamatera.com/solutions/vps-hosting/
   - https://www.kamatera.com/faq/answer/which-cpu-types-are-offered-by-kamatera/
   - https://www.kamatera.com/faq/answer/which-server-add-ons-incur-additional-costs/
+  - https://www.kamatera.com/faq/answer/which-payment-methods-do-you-accept/
 verified: 2026-12-26
 locations:
   - { country: US, city: Atlanta }

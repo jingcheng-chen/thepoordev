@@ -21,7 +21,11 @@ sources:
 - https://surge.sh/pricing
 - https://surge.sh/docs/platform/plans
 verified: 2026-12-26
+not_applicable: [sleeps_when_idle, ram_mb]
+not_stated: [commercial_use, card_required]
 specs:
   runs:
   - static
   custom_domain: true
+  bandwidth_gb: unlimited
+  storage_gb: 0.45

@@ -23,6 +23,7 @@ sources:
 - https://www.smtp2go.com/pricing/
 - https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan
 verified: 2026-12-26
+not_applicable: [extra_per_1000]
 specs:
   emails_per_month: 1000
   emails_per_day: 200

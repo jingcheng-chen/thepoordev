@@ -12,7 +12,10 @@ catches:
 sources:
 - https://docs.railway.com/pricing/plans
 - https://railway.com/legal/terms
+- https://docs.railway.com/pricing/free-plan
+- https://docs.railway.com/networking/domains/working-with-domains
 verified: 2026-12-25
+not_applicable: [bandwidth_gb]
 specs:
   runs:
   - node
@@ -21,3 +24,5 @@ specs:
   storage_gb: 5
   ram_mb: 48000
   commercial_use: true
+  sleeps_when_idle: false
+  custom_domain: true

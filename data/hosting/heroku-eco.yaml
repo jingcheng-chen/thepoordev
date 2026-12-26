@@ -16,7 +16,9 @@ sources:
 - https://devcenter.heroku.com/articles/dyno-sizes
 - https://www.heroku.com/pricing/
 - https://devcenter.heroku.com/articles/account-verification
+- https://devcenter.heroku.com/articles/limits
 verified: 2026-12-25
+not_applicable: [storage_gb]
 specs:
   runs:
   - node
@@ -24,3 +26,5 @@ specs:
   - php
   ram_mb: 512
   sleeps_when_idle: true
+  bandwidth_gb: 2048
+  custom_domain: true

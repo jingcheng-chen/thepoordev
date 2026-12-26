@@ -3,6 +3,7 @@ provider: Vultr
 url: https://www.vultr.com/pricing/
 summary: A very small IPv6-only test server, offered in two US locations.
 price: { amount: 2.5, currency: USD, period: month }
+card_required: false
 availability: limited
 catches:
   - There is no public IPv4 address, so IPv4-only visitors and services cannot connect directly.
@@ -14,6 +15,7 @@ sources:
   - https://www.vultr.com/pricing/
   - https://www.vultr.com/resources/faq/
   - https://api.vultr.com/v2/plans?type=vc2
+  - https://docs.vultr.com/platform/create-an-account
 verified: 2026-12-26
 locations:
   - { country: US, city: New Jersey }

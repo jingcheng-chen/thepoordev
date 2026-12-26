@@ -14,7 +14,9 @@ catches:
 sources:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/
 verified: 2026-12-25
+not_stated: [cached_input_per_mtok]
 specs:
   model_id: '@cf/openai/gpt-oss-120b'
   model_by: OpenAI
@@ -22,3 +24,4 @@ specs:
   open_weights: true
   input_per_mtok: 0.35
   output_per_mtok: 0.75
+  context_tokens: 128000

@@ -7,10 +7,12 @@ price:
   currency: USD
   period: year
   renewal: 50.0
+card_required: false
 catches:
 - 'Read as a first-year sale: the price list shows $32.00 beside the regular $50.00 without explaining it. It renews at $50.00.'
 sources:
 - https://pricing.registrar.cloudflare.com/
+- https://developers.cloudflare.com/billing/
 verified: 2026-12-25
 specs:
   tld: .io

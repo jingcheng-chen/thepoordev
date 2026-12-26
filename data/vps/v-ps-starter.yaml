@@ -7,6 +7,7 @@ price:
   currency: EUR
   period: month
   commitment_months: 1
+card_required: false
 catches:
   - The same plan costs €8.95 per month in San Jose, and it is not offered in Singapore.
   - Storage is NVMe in Tokyo, Osaka, Hong Kong, Amsterdam and Frankfurt, but SSD in Sydney, London, Düsseldorf and Warsaw.

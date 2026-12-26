@@ -7,12 +7,14 @@ price:
   currency: USD
   period: month
   tax_included: false
+card_required: false
 catches:
   - "This is the US site price; the UK site lists 5 GBP per month without VAT, plus a 10 GBP setup fee."
 sources:
   - https://www.ionos.com/servers/vps
   - https://www.ionos.com/servers/vps-usa
   - https://www.ionos.co.uk/servers/vps
+  - https://www.ionos.com/help/my-account/payments/selecting-a-payment-method/
 verified: 2026-12-26
 locations:
   - { country: US }

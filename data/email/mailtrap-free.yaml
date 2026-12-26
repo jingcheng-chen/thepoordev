@@ -21,6 +21,7 @@ catches:
 sources:
 - https://mailtrap.io/pricing.md
 verified: 2026-12-26
+not_applicable: [extra_per_1000]
 specs:
   emails_per_month: 4000
   emails_per_day: 150
