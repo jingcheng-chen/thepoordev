@@ -10,7 +10,7 @@ price:
   commitment_months: 24
   tax_included: false
 catches:
-- 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
+- 'You register and renew for at least two years at a time.'
 - 'It renews at $179.76 a year, far above the first two years.'
 - 'The transfer price includes a two-year renewal.'
 - 'Whois privacy does not hide your email address for .ai.'

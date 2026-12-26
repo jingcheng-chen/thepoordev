@@ -1,10 +1,13 @@
 ---
+import FilterStatus from '../../components/FilterStatus.astro';
 import Base from '../../layouts/Base.astro';
 import { categoryInfo, REPO } from '../../lib/categories';
-import { getChanges } from '../../lib/changes';
+import { getChanges, MIN_CHANGES } from '../../lib/changes';
 import { longDate } from '../../lib/dates';
 
 const changes = await getChanges();
+const kinds = [...new Set(changes.map((c) => c.label))].sort();
+const categories = [...new Set(changes.map((c) => c.category))];
 const days = [...new Set(changes.map((c) => c.date))];
 ---
 <Base
@@ -17,13 +20,36 @@ const days = [...new Set(changes.map((c) => c.date))];
     <p class="lede">Price rises, price cuts and free tiers that grew or shrank, across every offer we track.</p>
     <p class="meta">We started recording changes on 26 December 2026. <a href="/changes/rss.xml">Follow with RSS</a></p>
   </section>
+  {changes.length >= MIN_CHANGES && (
+    <section class="band">
+      <noscript><style>.filters { display: none; }</style></noscript>
+      <form class="filters" aria-label="Filter" autocomplete="off">
+        <label>Search
+          <input type="search" name="q" data-test="search" />
+        </label>
+        <label>Category
+          <select name="category" data-test="has">
+            <option value="">All</option>
+            {categories.map((c) => <option value={c}>{categoryInfo(c).title}</option>)}
+          </select>
+        </label>
+        <label>Change
+          <select name="kind" data-test="has">
+            <option value="">All</option>
+            {kinds.map((k) => <option value={k}>{k}</option>)}
+          </select>
+        </label>
+        <FilterStatus count={changes.length} />
+      </form>
+    </section>
+  )}
   <section class="band changelog">
     {days.map((day) => (
       <div>
         <h2><time datetime={day}>{longDate(day)}</time></h2>
         <ul>
           {changes.filter((c) => c.date === day).map((c) => (
-            <li id={c.key}>
+            <li id={c.key} data-values={JSON.stringify({ category: c.category, kind: c.label })} data-search>
               <b class={c.worse ? 'worse' : undefined}>{c.label}</b>
               <div>
                 <p>{c.ended ? c.name : <a href={`/${c.category}/#${c.id}`}>{c.name}</a>} <span>{categoryInfo(c.category).title}</span></p>
@@ -41,3 +67,14 @@ const days = [...new Set(changes.map((c) => c.date))];
     <p><a href={`${REPO}/issues/new/choose`}>Report it</a>, with a link to the provider's page.</p>
   </section>
 </Base>
+
+<script>
+  import { setUpFilters } from '../../scripts/filters';
+
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  if (form) {
+    setUpFilters(form, [...document.querySelectorAll<HTMLElement>('.changelog li')], () => {
+      for (const day of document.querySelectorAll<HTMLElement>('.changelog > div')) day.hidden = !day.querySelector('li:not([hidden])');
+    });
+  }
+</script>

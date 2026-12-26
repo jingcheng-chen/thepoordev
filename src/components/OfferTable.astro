@@ -1,5 +1,5 @@
 ---
-import type { Item } from '../lib/categories';
+import { NOT_APPLICABLE, NOT_CHECKED, NOT_STATED, type Item } from '../lib/categories';
 import { changesTo } from '../lib/changes';
 import { comparisonLinks } from '../lib/comparisons';
 import { COUNTRIES } from '../lib/countries';
@@ -10,10 +10,15 @@ interface Props {
   items: Item[];
   caption: string;
   unitLabel?: string;
+  /** Columns that can be sorted by. */
+  sortable: string[];
+  /** What the Price heading sorts by. */
+  tagKey?: string;
 }
-const { items, caption, unitLabel } = Astro.props;
-const labels = items[0]?.cells.map(([label]) => label) ?? [];
-const columns = labels.length + 2;
+const { items, caption, unitLabel, sortable, tagKey = 'price' } = Astro.props;
+const heads = items[0]?.cells.filter((c) => !c.place) ?? [];
+const columns = heads.length + 2;
+const sortKey = (key: string) => (sortable.includes(key) ? key : undefined);
 
 function places(item: Item): [string, string][] {
   const offer = item.offer as { locations?: { country: string; city?: string }[] };
@@ -26,6 +31,7 @@ function places(item: Item): [string, string][] {
     return [name, cities.filter((c) => c !== name).join(', ')];
   });
 }
+const GAPS = [NOT_APPLICABLE, NOT_CHECKED, NOT_STATED];
 const comparisons = comparisonLinks();
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
@@ -33,9 +39,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   <caption class="sr">{caption}</caption>
   <thead>
     <tr>
-      <th scope="col">Price</th>
-      <th scope="col">Plan</th>
-      {labels.map((l) => <th scope="col">{l}</th>)}
+      <th scope="col" data-sort={tagKey}>Price</th>
+      <th scope="col" data-sort="name">Plan</th>
+      {heads.map(({ key, label }) => <th scope="col" data-sort={sortKey(key)}>{label}</th>)}
     </tr>
   </thead>
   {items.map((item) => {
@@ -45,18 +51,14 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     const versus = comparisons.filter((c) => c.offers.includes(`${item.category}/${item.id}`));
     const changes = changesTo(item.category, item.id, offer);
     const listed = listedPrice(offer);
-    const ram = 'ram_gb' in offer.specs ? offer.specs.ram_gb : undefined;
+    const details = item.cells.filter((c) => c.place === 'details' && c.text !== NOT_APPLICABLE && c.text !== NOT_CHECKED);
     return (
       <tbody
         id={item.id}
-        data-price={item.sort}
-        data-unit={item.unitPrice}
-        data-ram={ram}
-        data-facets={item.facets.map((f) => f.slug).join(' ')}
-        data-upfront={pay ? '' : undefined}
+        data-values={JSON.stringify(item.values)}
         data-soldout={offer.availability === 'sold-out' ? '' : undefined}
       >
-        <tr class="main">
+        <tr class="main" data-search>
           <td class="price">
             <span class="tag"><b>{item.headline.price}</b>{item.headline.unit && <span>{item.headline.unit}</span>}</span>
             {item.unitPrice !== undefined && item.unitPrice > 0 && <small>{money(Math.round(item.unitPrice * 100) / 100)} {unitLabel}</small>}
@@ -73,7 +75,11 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
               {offer.free_tier && item.category !== 'credits' && item.headline.price !== 'Free' && <span>Free tier available</span>}
             </small>
           </th>
-          {item.cells.map(([label, value]) => <td data-label={label}>{value}</td>)}
+          {item.cells.filter((c) => !c.place).map(({ label, text }) => (
+            <td data-label={label} class={GAPS.includes(text) ? 'gap' : undefined}>
+              {text === NOT_APPLICABLE ? <><span aria-hidden="true">{text}</span><span class="sr">Does not apply</span></> : text}
+            </td>
+          ))}
         </tr>
         <tr class="more">
           <td colspan={columns}>
@@ -108,10 +114,11 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                   )}
                   {offer.upgrade && <p>Next paid plan: {upgradePrice(offer)}.</p>}
                   {offer.card_required !== undefined && <p>{offer.card_required ? 'A payment card is required.' : 'No payment card is needed.'}</p>}
+                  {details.length > 0 && <dl>{details.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
                   {locations.length > 0 && (
                     <>
                       <h3>Locations</h3>
-                      <ul class="places">{locations.map(([country, cities]) => <li><b>{country}</b>{cities && ` ${cities}`}</li>)}</ul>
+                      <ul class="places" data-search>{locations.map(([country, cities]) => <li><b>{country}</b>{cities && ` ${cities}`}</li>)}</ul>
                     </>
                   )}
                   <h3>Checked <time datetime={offer.verified}>{longDate(offer.verified)}</time></h3>

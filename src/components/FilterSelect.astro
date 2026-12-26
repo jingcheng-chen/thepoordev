@@ -1,0 +1,11 @@
+---
+import type { Control } from '../lib/controls';
+
+const { control: c } = Astro.props as { control: Control };
+---
+<label>{c.label}
+  <select name={c.key} data-test={c.test} data-na={c.na ? '' : undefined}>
+    <option value="">Any</option>
+    {c.options.map((o) => <option value={o.value}>{o.label}</option>)}
+  </select>
+</label>

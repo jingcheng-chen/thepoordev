@@ -20,7 +20,7 @@ const converted = parts.some((p) => p.item.offer.price.amount && p.item.offer.pr
 const beforeTax = counted.some((p) => p.item.offer.price.tax_included === false);
 const price = ({ offer, headline, cells, category }: Item) =>
   offer.price.period === 'usage'
-    ? `${headline.price} ${headline.unit}${category === 'ai-api' ? `, ${cells[0]![1]} output` : ''}`
+    ? `${headline.price} ${headline.unit}${category === 'ai-api' ? `, ${cells.find((c) => c.key === 'output_per_mtok')!.text} output` : ''}`
     : [listedPrice(offer), offer.price.period === 'month' && upfront(offer)].filter(Boolean).join('; ');
 const total = `${money(monthly, currency)} a month`;
 ---

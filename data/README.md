@@ -227,7 +227,7 @@ specs:
   whois_privacy: free          # optional: free, partial, extra or none
 ```
 
-The five-year total on the site is calculated: the first term at the registration price, then renewals at today's price. For .ai that is two years and then three, because both terms must be at least two years.
+The five-year total on the site is calculated: the first term at the registration price, then renewals at today's price.
 
 ## Stacks
 
