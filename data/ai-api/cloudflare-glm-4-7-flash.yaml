@@ -14,10 +14,13 @@ catches:
 sources:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/workers-ai/platform/data-usage/
+- https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/
 verified: 2026-12-25
+not_stated: [cached_input_per_mtok]
 specs:
   model_id: '@cf/zai-org/glm-4.7-flash'
   model_by: Z.ai
   trains_on_data: false
   input_per_mtok: 0.06
   output_per_mtok: 0.4
+  context_tokens: 131072

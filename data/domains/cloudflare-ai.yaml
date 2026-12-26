@@ -8,11 +8,13 @@ price:
   period: year
   renewal: 80.0
   commitment_months: 24
+card_required: false
 catches:
 - 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'A transfer is listed at $80.00 a year and adds two years.'
 sources:
 - https://pricing.registrar.cloudflare.com/
+- https://developers.cloudflare.com/billing/
 verified: 2026-12-25
 history:
 - date: 2026-12-26

@@ -24,7 +24,9 @@ sources:
 - https://render.com/docs/free
 - https://render.com/pricing
 - https://render.com/terms
+- https://render.com/pricing.md
 verified: 2026-12-26
+not_applicable: [storage_gb]
 specs:
   runs:
   - node
@@ -34,3 +36,4 @@ specs:
   custom_domain: true
   commercial_use: true
   bandwidth_gb: 5
+  ram_mb: 512

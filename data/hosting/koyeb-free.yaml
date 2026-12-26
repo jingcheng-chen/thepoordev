@@ -23,6 +23,7 @@ sources:
 - https://www.koyeb.com/docs/reference/instances
 - https://www.koyeb.com/docs/faqs/pricing
 - https://www.koyeb.com/docs/legal/msa
+- https://www.koyeb.com/pricing
 verified: 2026-12-25
 specs:
   runs:
@@ -33,3 +34,5 @@ specs:
   ram_mb: 512
   sleeps_when_idle: true
   commercial_use: true
+  bandwidth_gb: 100
+  custom_domain: true

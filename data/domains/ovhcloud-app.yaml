@@ -7,11 +7,13 @@ price:
   currency: USD
   period: year
   renewal: 20.09
+card_required: false
 catches:
 - First-year promotion with no stated end date; it renews at $20.09.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
 - https://www.ovhcloud.com/en/domains/whois/
+- https://www.ovhcloud.com/en/terms-and-conditions/payment/
 verified: 2026-12-23
 specs:
   tld: .app

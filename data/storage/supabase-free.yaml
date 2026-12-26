@@ -23,6 +23,8 @@ sources:
 - https://supabase.com/pricing
 - https://supabase.com/docs/guides/storage/s3/compatibility
 verified: 2026-12-26
+not_applicable: [stored_per_gb, download_per_gb]
+not_stated: [card_required]
 specs:
   included_gb: 1
   included_download_gb: 5

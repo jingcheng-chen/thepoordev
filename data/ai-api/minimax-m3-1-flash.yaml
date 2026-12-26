@@ -14,3 +14,4 @@ specs:
   input_per_mtok: 0.15
   output_per_mtok: 0.6
   cached_input_per_mtok: 0.015
+  model_id: MiniMax-M3.1-Flash

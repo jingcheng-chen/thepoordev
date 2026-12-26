@@ -13,6 +13,7 @@ catches:
 sources:
 - https://console.groq.com/docs/models.md
 - https://console.groq.com/docs/rate-limits
+- https://console.groq.com/docs/prompt-caching
 verified: 2026-12-25
 specs:
   model_id: openai/gpt-oss-120b
@@ -21,3 +22,4 @@ specs:
   open_weights: true
   input_per_mtok: 0.33
   output_per_mtok: 0.71
+  cached_input_per_mtok: 0.165

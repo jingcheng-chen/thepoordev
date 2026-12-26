@@ -14,12 +14,15 @@ upgrade:
   amount: 15
   currency: USD
   period: month
+card_required: false
 catches:
 - 100 emails is the limit for the whole month, not per day.
 - You cannot pay for extra emails on the free plan; the next step is Basic at $15 a month for 10,000.
 sources:
 - https://postmarkapp.com/pricing
 verified: 2026-12-26
+not_applicable: [extra_per_1000]
 specs:
   emails_per_month: 100
   log_days: 45
+  emails_per_day: unlimited

@@ -24,6 +24,7 @@ sources:
 - https://firebase.google.com/docs/hosting/usage-quotas-pricing
 - https://firebase.google.com/terms
 verified: 2026-12-26
+not_applicable: [sleeps_when_idle, ram_mb]
 specs:
   runs:
   - static

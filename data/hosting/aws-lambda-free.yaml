@@ -21,8 +21,17 @@ sources:
 - https://aws.amazon.com/lambda/pricing/
 - https://aws.amazon.com/free/serverless
 - https://aws.amazon.com/free/free-tier-faqs/
+- https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+- https://docs.aws.amazon.com/lambda/latest/dg/web-functions-endpoints.html
+- https://aws.amazon.com/blogs/aws/aws-free-tier-data-transfer-expansion-100-gb-from-regions-and-1-tb-from-amazon-cloudfront-per-month/
+- https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
 verified: 2026-12-25
+not_applicable: [storage_gb]
 specs:
   runs:
   - functions
   commercial_use: true
+  ram_mb: 10240
+  custom_domain: false
+  bandwidth_gb: 100
+  sleeps_when_idle: true

@@ -20,6 +20,7 @@ sources:
   - https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm
   - https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingregions.htm
   - https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm
+  - https://www.oracle.com/cloud/storage/block-volumes/faq/
 verified: 2026-12-26
 locations:
   - { country: US, city: Ashburn }
@@ -74,3 +75,4 @@ specs:
   traffic_tb: 10
   port_mbps: 50
   ipv4: included
+  disk_type: nvme

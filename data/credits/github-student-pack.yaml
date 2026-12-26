@@ -16,6 +16,7 @@ sources:
 - https://education.github.com/pack
 - https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student
 verified: 2026-12-23
+not_applicable: [worth]
 specs:
   for: students
   eligibility: Enrolled in a school, college or homeschool program that gives a degree or diploma, and at least 13 years old

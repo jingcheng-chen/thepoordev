@@ -18,10 +18,14 @@ catches:
 - Personal or non-commercial use only.
 - Over a limit, you usually wait 30 days for that feature, and a paused account does not resume on its own.
 - Vercel can shut down Hobby projects without notice.
+- Functions start slowly after a quiet period. Static files are always ready.
 sources:
 - https://vercel.com/docs/plans/hobby
 - https://vercel.com/terms
+- https://vercel.com/docs/functions/limitations
+- https://vercel.com/docs/functions/usage-and-pricing
 verified: 2026-12-25
+not_stated: [card_required, storage_gb]
 specs:
   runs:
   - static
@@ -30,3 +34,5 @@ specs:
   bandwidth_gb: 100
   commercial_use: false
   custom_domain: true
+  ram_mb: 2048
+  sleeps_when_idle: true

@@ -12,6 +12,7 @@ catches:
 sources:
 - https://www.idrive.com/s3-storage-e2/pricing
 verified: 2026-12-26
+not_stated: [card_required]
 specs:
   included_gb: 1000
   included_download_gb: 300

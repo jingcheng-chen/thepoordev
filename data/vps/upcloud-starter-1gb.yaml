@@ -3,6 +3,7 @@ provider: UpCloud
 url: https://upcloud.com/global/solutions/starter-plans/
 summary: A small server for development, self-hosted tools and small sites, with many European locations.
 price: { amount: 3.5, currency: USD, period: month, tax_included: false }
+card_required: false
 catches:
   - Each customer can run at most five servers on the 1 GB Starter plan.
   - Servers are billed even while they are shut down.
@@ -13,7 +14,9 @@ sources:
   - https://upcloud.com/docs/products/cloud-servers/availability/
   - https://upcloud.com/docs/changelog/2026-04-15-starter-premium-servers/
   - https://upcloud.com/docs/products/cloud-servers/configurations/
+  - https://upcloud.com/docs/getting-started/faq/
 verified: 2026-12-26
+not_stated: [disk_type]
 locations:
   - { country: FI, city: Helsinki }
   - { country: SE, city: Stockholm }
@@ -37,3 +40,4 @@ specs:
   disk_gb: 10
   port_mbps: 250
   ipv4: included
+  traffic_tb: unlimited

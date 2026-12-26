@@ -22,6 +22,8 @@ sources:
 - https://northflank.com/docs/v1/application/billing/project-types
 - https://northflank.com/legal/terms
 verified: 2026-12-25
+not_applicable: [bandwidth_gb]
+not_stated: [storage_gb, ram_mb]
 specs:
   runs:
   - node
@@ -29,3 +31,4 @@ specs:
   - docker
   sleeps_when_idle: false
   commercial_use: false
+  custom_domain: true

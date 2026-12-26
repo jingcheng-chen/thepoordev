@@ -7,9 +7,11 @@ price:
   currency: USD
   period: year
   renewal: 11.86
+card_required: false
 catches: []
 sources:
 - https://pricing.registrar.cloudflare.com/
+- https://developers.cloudflare.com/billing/
 verified: 2026-12-25
 specs:
   tld: .net

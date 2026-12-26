@@ -8,12 +8,17 @@ price:
 free_tier:
   type: forever
   limits: Free of charge on the free tier, with rate limits
+card_required: false
 catches:
 - Half price ($0.75 input, $3.75 output) until 2026-12-31. The price shown starts on 2027-01-01.
 - Content sent on the free tier is used to improve Google products; paid-tier content is not.
 sources:
 - https://aistudio.google.com/docs/pricing
+- https://ai.google.dev/gemini-api/docs/billing
 verified: 2026-12-26
 specs:
   input_per_mtok: 1.5
   output_per_mtok: 7.5
+  cached_input_per_mtok: 0.15
+  trains_on_data: true
+  model_id: gemini-3.8-flash

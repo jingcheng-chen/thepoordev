@@ -7,11 +7,13 @@ price:
   currency: USD
   period: year
   renewal: 62.69
+card_required: false
 catches:
 - First-year promotion with no stated end date; it renews at $62.69.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
 - https://www.ovhcloud.com/en/domains/whois/
+- https://www.ovhcloud.com/en/terms-and-conditions/payment/
 verified: 2026-12-23
 specs:
   tld: .io

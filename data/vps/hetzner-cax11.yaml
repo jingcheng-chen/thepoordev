@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 1
   tax_included: false
+card_required: false
 availability: sold-out
 catches:
   - "New servers could not be ordered when this was checked; Hetzner marks the product as currently unavailable."
@@ -15,6 +16,7 @@ catches:
 sources:
   - https://www.hetzner.com/cloud/cost-optimized
   - https://www.hetzner.com/cloud/
+  - https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/
 verified: 2026-12-26
 locations:
   - { country: DE, city: Nuremberg }

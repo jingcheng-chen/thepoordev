@@ -7,11 +7,13 @@ price:
   currency: USD
   period: year
   renewal: 16.49
+card_required: false
 catches:
 - It renews at $16.49, above the first year.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
 - https://www.ovhcloud.com/en/domains/whois/
+- https://www.ovhcloud.com/en/terms-and-conditions/payment/
 verified: 2026-12-23
 specs:
   tld: .com

@@ -21,9 +21,13 @@ sources:
 - https://render.com/docs/free
 - https://render.com/pricing
 - https://render.com/terms
+- https://render.com/pricing.md
 verified: 2026-12-26
+not_applicable: [sleeps_when_idle, ram_mb]
+not_stated: [storage_gb]
 specs:
   runs:
   - static
   commercial_use: true
   bandwidth_gb: 5
+  custom_domain: true

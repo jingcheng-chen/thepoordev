@@ -8,6 +8,7 @@ price:
 catches: []
 sources:
 - https://deepinfra.com/pricing
+- https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
 verified: 2026-12-26
 specs:
   model_id: deepseek-ai/DeepSeek-V4-Flash-0731
@@ -16,3 +17,4 @@ specs:
   input_per_mtok: 0.06
   output_per_mtok: 0.18
   cached_input_per_mtok: 0.015
+  open_weights: true

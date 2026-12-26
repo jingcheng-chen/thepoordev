@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 1
   tax_included: false
+card_required: false
 catches:
   - "The advertised 7.06 EUR price needs a 24-month contract."
   - "Data centres outside the EU cost extra."
@@ -18,6 +19,7 @@ sources:
   - https://help.contabo.com/en/support/solutions/articles/103000269774-what-is-the-location-fee-
   - https://contabo.com/en-us/vps/
   - https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/
+  - https://help.contabo.com/en/support/solutions/articles/103000394299-how-to-order-a-contabo-product
 verified: 2026-12-26
 locations:
   - { country: FR, city: Lauterbourg }

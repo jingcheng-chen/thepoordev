@@ -7,6 +7,7 @@ price:
   currency: USD
   period: month
   commitment_months: 1
+card_required: false
 catches:
   - Traffic is 750 GB per month in Asia, half of what the same plan includes in the US and Europe.
   - Tokyo is listed at the same price but was out of stock when checked.
@@ -14,6 +15,7 @@ catches:
 sources:
   - https://greencloudvps.com/budget-kvm-vps.php
   - https://greencloudvps.com/billing/store/ssd-kvm-vps
+  - https://greencloudvps.com/terms-of-service.php
 verified: 2026-12-26
 locations:
   - { country: SG, city: Singapore }

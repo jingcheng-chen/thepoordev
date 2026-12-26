@@ -17,13 +17,14 @@ upgrade:
 card_required: false
 catches:
 - Services sleep when idle and wake on the next request.
-- Always-on services and custom domains need a paid plan.
+- Always-on services need a paid plan, and so does a custom domain, except one on a static website.
 - The $5 resets every month and does not roll over.
 sources:
 - https://docs.railway.com/pricing/plans
 - https://railway.com/changelog/2026-12-04-free-plan-5-dollars
 - https://railway.com/legal/terms
 verified: 2026-12-25
+not_applicable: [bandwidth_gb]
 specs:
   runs:
   - node

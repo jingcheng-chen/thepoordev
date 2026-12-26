@@ -8,6 +8,7 @@ price:
   period: month
   commitment_months: 12
   tax_included: true
+card_required: false
 catches:
   - "The contract runs for at least 12 months and is billed for 12 months at a time."
   - "Each customer can order only one."
@@ -15,6 +16,7 @@ catches:
 sources:
   - https://www.netcup.com/en/server/vps/vps-pico-g11.5s-iv-12m-nue
   - https://www.netcup.com/en/server/vps-lite
+  - https://www.netcup.com/en/helpcenter/documentation/general/payment-methods
 verified: 2026-12-26
 locations:
   - { country: DE, city: Nuremberg }

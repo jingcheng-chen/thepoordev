@@ -15,6 +15,7 @@ catches:
 sources:
 - https://www.figma.com/education/
 verified: 2026-12-26
+not_applicable: [worth]
 specs:
   for: students
   eligibility: Over 13 and in a high school, university, trade school, bootcamp or online course

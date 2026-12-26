@@ -11,6 +11,7 @@ catches:
 sources:
 - https://api-docs.deepseek.com/quick_start/pricing.md
 - https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+- https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE
 verified: 2026-12-26
 specs:
   model_id: deepseek-flash
@@ -18,3 +19,4 @@ specs:
   input_per_mtok: 0.3
   output_per_mtok: 1.2
   cached_input_per_mtok: 0.006
+  open_weights: true

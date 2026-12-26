@@ -14,5 +14,6 @@ not_applicable: [transfer, whois_privacy]
 sources:
 - https://js.org/
 verified: 2026-12-25
+not_stated: [card_required]
 specs:
   tld: .js.org
