@@ -1,0 +1,29 @@
+name: Linux VPS, 1 slice
+provider: InterServer
+url: https://www.interserver.net/vps/
+summary: A cheap monthly US VPS with 2 GB of RAM and 40 GB of SSD storage.
+price:
+  amount: 3
+  currency: USD
+  period: month
+  commitment_months: 1
+catches:
+  - There is no trial period and no money-back guarantee on VPS plans.
+  - Managed support is only included from 8 slices upwards.
+sources:
+  - https://www.interserver.net/vps/
+verified: 2026-12-26
+locations:
+  - { country: US, city: New York }
+  - { country: US, city: Dallas }
+  - { country: US, city: Los Angeles }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 2
+  disk_gb: 40
+  disk_type: ssd
+  traffic_tb: 2
+  port_mbps: 10000
+  ipv4: included

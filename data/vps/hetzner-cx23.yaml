@@ -1,0 +1,30 @@
+name: CX23
+provider: Hetzner
+url: https://www.hetzner.com/cloud/cost-optimized
+summary: "Small x86 cloud server with 4 GB of RAM and a large traffic allowance, billed by the hour up to a monthly cap."
+price:
+  amount: 5.99
+  currency: EUR
+  period: month
+  commitment_months: 1
+  tax_included: false
+availability: sold-out
+catches:
+  - "New servers could not be ordered when this was checked; Hetzner marks the product as currently unavailable."
+  - "It runs on reused older hardware, so the number of servers is limited."
+sources:
+  - https://www.hetzner.com/cloud/cost-optimized
+  - https://www.hetzner.com/cloud/
+verified: 2026-12-26
+locations:
+  - { country: DE, city: Nuremberg }
+  - { country: FI, city: Helsinki }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 4
+  disk_gb: 40
+  disk_type: nvme
+  traffic_tb: 20
+  ipv4: included

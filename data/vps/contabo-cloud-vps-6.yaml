@@ -1,0 +1,33 @@
+name: Cloud VPS 6
+provider: Contabo
+url: https://contabo.com/en-us/vps/
+summary: "Six CPU cores and 12 GB of RAM for memory-heavy self-hosted services on a small budget."
+price:
+  amount: 8.3
+  currency: EUR
+  period: month
+  commitment_months: 1
+  tax_included: false
+catches:
+  - "The advertised 7.06 EUR price needs a 24-month contract."
+  - "Data centres outside the EU cost extra."
+  - "Traffic is unlimited under a fair usage policy, and Contabo may throttle servers with unusually high usage."
+sources:
+  - https://help.contabo.com/en/support/solutions/articles/103000428079-contabo-cloud-server-pricing-overview
+  - https://docs.contabo.com/docs/servers-hosting/vps/
+  - https://help.contabo.com/en/support/solutions/articles/103000269774-what-is-the-location-fee-
+  - https://contabo.com/en-us/vps/
+  - https://contabo.com/blog/contabo-eu-data-centers-latency-gdpr/
+verified: 2026-12-26
+locations:
+  - { country: FR, city: Lauterbourg }
+specs:
+  vcpu: 6
+  cpu: shared
+  arch: x86
+  ram_gb: 12
+  disk_gb: 200
+  disk_type: ssd
+  traffic_tb: unlimited
+  port_mbps: 300
+  ipv4: included

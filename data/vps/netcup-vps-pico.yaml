@@ -1,0 +1,29 @@
+name: VPS pico G11.5s
+provider: netcup
+url: https://www.netcup.com/en/server/vps/vps-pico-g11.5s-iv-12m-nue
+summary: "Very small server for a bot, a VPN or a low-traffic website."
+price:
+  amount: 2.21
+  currency: EUR
+  period: month
+  commitment_months: 12
+  tax_included: true
+catches:
+  - "The contract runs for at least 12 months and is billed for 12 months at a time."
+  - "Each customer can order only one."
+  - "Speed drops to 100 Mbps while the 24-hour average is above 100 Mbps."
+sources:
+  - https://www.netcup.com/en/server/vps/vps-pico-g11.5s-iv-12m-nue
+  - https://www.netcup.com/en/server/vps-lite
+verified: 2026-12-26
+locations:
+  - { country: DE, city: Nuremberg }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 30
+  disk_type: ssd
+  port_mbps: 1000
+  ipv4: included

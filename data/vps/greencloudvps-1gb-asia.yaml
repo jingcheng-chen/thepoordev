@@ -1,0 +1,30 @@
+name: Budget KVM 1 GB (Asia)
+provider: GreenCloudVPS
+url: https://greencloudvps.com/budget-kvm-vps.php
+summary: A small monthly VPS in Singapore or Hong Kong with a fast port and one IPv4 address.
+price:
+  amount: 6
+  currency: USD
+  period: month
+  commitment_months: 1
+catches:
+  - Traffic is 750 GB per month in Asia, half of what the same plan includes in the US and Europe.
+  - Tokyo is listed at the same price but was out of stock when checked.
+  - Extra RAM, CPU cores and storage cost $3 per month per 1 GB, core or 10 GB, and depend on server capacity.
+sources:
+  - https://greencloudvps.com/budget-kvm-vps.php
+  - https://greencloudvps.com/billing/store/ssd-kvm-vps
+verified: 2026-12-26
+locations:
+  - { country: SG, city: Singapore }
+  - { country: HK, city: Hong Kong }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 15
+  disk_type: ssd
+  traffic_tb: 0.75
+  port_mbps: 10000
+  ipv4: included

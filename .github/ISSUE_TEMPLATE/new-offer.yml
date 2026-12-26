@@ -1,0 +1,49 @@
+name: Suggest an offer
+description: Tell us about something cheap or free. No YAML needed.
+title: 'New offer: '
+labels: [new offer]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [VPS, AI API tokens, AI subscription, Hosting, Database, Domain, Something else]
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes:
+      label: Provider and plan
+      placeholder: Example Cloud, Starter
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: Official pricing page
+      description: The provider's own page, without a referral code.
+      placeholder: https://example.com/pricing
+    validations: { required: true }
+  - type: input
+    id: price
+    attributes:
+      label: Price
+      description: Include the currency, how often you pay, and the renewal price if it differs.
+      placeholder: 3 EUR per month plus VAT, renews at 5 EUR
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: Specs and limits
+      placeholder: 2 vCPU, 4 GB RAM, 40 GB NVMe, 20 TB traffic, in Germany and Finland
+  - type: textarea
+    id: catches
+    attributes:
+      label: Catches
+      description: What would surprise someone after signing up?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send
+      options:
+        - label: The link is not an affiliate or referral link.
+          required: true
+        - label: I work for this provider.

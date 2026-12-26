@@ -1,0 +1,46 @@
+name: Basic 1 GB (Type A)
+provider: Kamatera
+url: https://www.kamatera.com/pricing/
+summary: A small server with 5 TB of traffic, including locations in the Middle East and Asia.
+price: { amount: 4, currency: USD, period: month }
+catches:
+  - Type A servers share a processor thread and Kamatera does not guarantee its performance.
+  - Traffic above 5 TB per month costs $0.01 per GB.
+  - The 30-day free trial requires a credit card, and billing starts when it ends unless the server is terminated.
+  - New York is marked with an unexplained asterisk on the pricing page, so it is not listed here.
+sources:
+  - https://www.kamatera.com/pricing/
+  - https://www.kamatera.com/solutions/vps-hosting/
+  - https://www.kamatera.com/faq/answer/which-cpu-types-are-offered-by-kamatera/
+  - https://www.kamatera.com/faq/answer/which-server-add-ons-incur-additional-costs/
+verified: 2026-12-26
+locations:
+  - { country: US, city: Atlanta }
+  - { country: US, city: Los Angeles }
+  - { country: US, city: Santa Clara }
+  - { country: US, city: Miami }
+  - { country: US, city: Chicago }
+  - { country: US, city: Seattle }
+  - { country: US, city: Dallas }
+  - { country: CA, city: Toronto }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: GB, city: London }
+  - { country: IT, city: Milan }
+  - { country: ES, city: Madrid }
+  - { country: SE, city: Stockholm }
+  - { country: RO, city: Bucharest }
+  - { country: IL, city: Tel Aviv }
+  - { country: HK, city: Hong Kong }
+  - { country: JP, city: Tokyo }
+  - { country: SG, city: Singapore }
+  - { country: AU, city: Sydney }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 20
+  disk_type: nvme
+  traffic_tb: 5
+  ipv4: included

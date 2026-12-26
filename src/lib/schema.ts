@@ -20,12 +20,16 @@ const url = z
   .url({ protocol: /^https$/, error: 'must be a full https:// URL' })
   .refine((v) => !URL.canParse(v) || !isAffiliateUrl(v), 'looks like an affiliate, referral or tracking link; use the plain URL');
 
-const isoDate = z
+// Astro's YAML parser turns bare dates into Date objects; the validator's parser keeps strings.
+const isoDate = z.preprocess(
+  (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v),
+  z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date like 2026-12-26')
   .refine((v) => new Date(`${v}T00:00:00Z`).toJSON()?.startsWith(v) ?? false, 'is not a real date')
   // One day of slack, for contributors in time zones ahead of UTC.
-  .refine((v) => Date.parse(v) <= Date.now() + 86_400_000, 'is in the future');
+  .refine((v) => Date.parse(v) <= Date.now() + 86_400_000, 'is in the future'),
+);
 
 const amount = z.number().nonnegative();
 const positive = z.number().positive();

@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { getAll, isWorthAPage, REPO } from '../lib/categories';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: { name: string; path: string }[];
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { title, description, breadcrumbs = [], jsonLd = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes('thepoor.dev') ? title : `${title} | thepoor.dev`;
+const nav = (await getAll()).filter((c) => isWorthAPage(c.items));
+
+const graph = [...jsonLd];
+if (breadcrumbs.length) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: new URL(b.path, Astro.site).href,
+    })),
+  });
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffd400" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="thepoor.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {graph.map((g) => <script is:inline type="application/ld+json" set:html={JSON.stringify(g).replaceAll('<', '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site band">
+      <a class="logo" href="/">thepoor.dev</a>
+      <nav aria-label="Main">
+        {nav.map((c) => (
+          <a href={`/${c.category}/`} aria-current={Astro.url.pathname.startsWith(`/${c.category}/`) ? 'true' : undefined}>{c.info.title}</a>
+        ))}
+        <a href="/contribute/" aria-current={Astro.url.pathname === '/contribute/' ? 'true' : undefined}>Add an offer</a>
+      </nav>
+    </header>
+    <main id="main">
+      {breadcrumbs.length > 1 && (
+        <nav class="crumbs band" aria-label="Breadcrumb">
+          {breadcrumbs.slice(0, -1).map((b) => <a href={b.path}>← {b.name}</a>)}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site band">
+      <p>
+        Prices come from providers' own pages and can change after we check them. Confirm before you pay.
+        No affiliate links.
+      </p>
+      <p>
+        <a href={REPO}>Source on GitHub</a>
+        <a href="/contribute/">Add or fix an offer</a>
+        <a href="/data.json">Download the data</a>
+      </p>
+      <p>Code under MIT, data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </footer>
+  </body>
+</html>

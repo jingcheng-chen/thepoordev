@@ -1,0 +1,33 @@
+name: Basic Droplet 512 MB
+provider: DigitalOcean
+url: https://www.digitalocean.com/pricing/droplets
+summary: The smallest Droplet, suited to a static site, a bot or a small proxy.
+price: { amount: 4, currency: USD, period: month }
+catches:
+  - Outbound transfer is limited to 500 GiB per month.
+  - 512 MB of memory is too little for many databases and build tools.
+  - The Atlanta, Richmond, Kansas City and Memphis regions do not offer this plan's Regular CPU type.
+sources:
+  - https://www.digitalocean.com/pricing/droplets
+  - https://docs.digitalocean.com/products/droplets/details/availability/
+  - https://docs.digitalocean.com/platform/regional-availability/
+verified: 2026-12-26
+locations:
+  - { country: US, city: New York City }
+  - { country: US, city: San Francisco }
+  - { country: CA, city: Toronto }
+  - { country: GB, city: London }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: SG, city: Singapore }
+  - { country: IN, city: Bangalore }
+  - { country: AU, city: Sydney }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 0.5
+  disk_gb: 10
+  disk_type: ssd
+  traffic_tb: 0.5
+  ipv4: included

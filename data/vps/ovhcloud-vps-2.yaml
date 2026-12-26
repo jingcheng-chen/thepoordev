@@ -1,0 +1,29 @@
+name: VPS-2
+provider: OVHcloud
+url: https://www.ovhcloud.com/en-ie/vps/
+summary: "NVMe server with 8 GB of RAM, unlimited traffic and a weekly backup included."
+price:
+  amount: 7.21
+  currency: EUR
+  period: month
+  tax_included: false
+catches:
+  - "The price is shown as a starting price, and the page does not say which contract length it needs."
+  - "Asia-Pacific locations have a monthly traffic quota, after which the speed drops to 10 Mbps."
+sources:
+  - https://www.ovhcloud.com/en-ie/vps/
+  - https://www.ovhcloud.com/en-ie/vps/vps-france/
+verified: 2026-12-26
+locations:
+  - { country: FR, city: Gravelines }
+  - { country: FR, city: Strasbourg }
+specs:
+  vcpu: 4
+  cpu: shared
+  arch: x86
+  ram_gb: 8
+  disk_gb: 75
+  disk_type: nvme
+  traffic_tb: unlimited
+  port_mbps: 1000
+  ipv4: included

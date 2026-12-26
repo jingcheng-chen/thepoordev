@@ -57,6 +57,8 @@ specs:
   ipv4: included               # included, extra or none
 ```
 
+Two conventions, because few providers state them: write `cpu: shared` unless the provider says dedicated, and `arch: x86` unless it says Arm.
+
 If the price or specs differ by region, make one file per price and list only the matching locations in each.
 
 ```yaml

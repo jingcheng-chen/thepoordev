@@ -1,0 +1,30 @@
+name: CPX02 (Helsinki)
+provider: Hetzner
+url: https://www.hetzner.com/cloud/regular-performance
+summary: "Entry-level x86 cloud server with 1 GB of RAM, billed by the hour up to a monthly cap."
+price:
+  amount: 5.49
+  currency: EUR
+  period: month
+  commitment_months: 1
+  tax_included: false
+availability: limited
+catches:
+  - "The same plan costs 6.49 EUR in Germany and 7.99 EUR in Singapore."
+  - "Hetzner limited new cloud orders during 2026, and its pages disagreed on whether this plan could be ordered when this was checked."
+sources:
+  - https://www.hetzner.com/cloud/regular-performance
+  - https://www.hetzner.com/cloud/
+  - https://status.hetzner.com/incident/0a75c7ae-3377-41dc-aabe-601063724d24
+verified: 2026-12-26
+locations:
+  - { country: FI, city: Helsinki }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 20
+  disk_type: nvme
+  traffic_tb: 20
+  ipv4: included
