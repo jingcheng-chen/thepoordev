@@ -2,7 +2,7 @@
 import type { Item } from '../lib/categories';
 import { COUNTRIES } from '../lib/countries';
 import { longDate } from '../lib/dates';
-import { listedPrice, money, upfront } from '../lib/money';
+import { listedPrice, money, upfront, upgradePrice } from '../lib/money';
 
 interface Props {
   items: Item[];
@@ -94,6 +94,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                       <p>{offer.free_tier.limits}</p>
                     </>
                   )}
+                  {offer.upgrade && <p>Next paid plan: {upgradePrice(offer)}.</p>}
                   {offer.card_required !== undefined && <p>{offer.card_required ? 'A payment card is required.' : 'No payment card is needed.'}</p>}
                   {locations.length > 0 && (
                     <>

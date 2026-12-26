@@ -45,12 +45,6 @@ if (category === 'vps') {
 const count = `${items.length} ${info.noun[1]} from ${providers} providers`;
 const description = `${count}${facet ? ` ${facet.phrase}` : ''}, checked against official pages. ${facts[0] ?? ''}`.trim();
 const hasRam = category === 'vps';
-const sortNote =
-  category === 'domains'
-    ? ' Sorted by the average yearly cost over three years, because first-year prices are often discounts.'
-    : category === 'ai-api'
-      ? ' Sorted by a blend of three input tokens for each output token.'
-      : '';
 const hasUpfront = category !== 'domains' && items.some((i) => upfront(i.offer));
 const hasSoldOut = items.some((i) => i.offer.availability === 'sold-out');
 const broad = pages.filter((p) => p.facet.broad);
@@ -76,7 +70,7 @@ const jsonLd = [
   <section class="intro band">
     <h1>{heading}</h1>
     <p class="lede">{facts.join(' ')}</p>
-    <p class="meta">{count}. Last checked <time datetime={checked}>{longDate(checked)}</time>.{sortNote}</p>
+    <p class="meta">{count}. Last checked <time datetime={checked}>{longDate(checked)}</time>.{info.sortNote && ` ${info.sortNote}`}</p>
   </section>
 
   <section class="band listing">

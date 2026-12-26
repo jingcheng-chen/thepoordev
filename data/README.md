@@ -2,7 +2,7 @@
 
 One YAML file per offer: `data/<category>/<provider>-<plan>.yaml`. The folder is the category and the file name is the id.
 
-Categories: `vps`, `ai-api`, `ai-subscriptions`, `hosting`, `databases`, `domains`.
+Categories: `vps`, `ai-api`, `ai-subscriptions`, `hosting`, `databases`, `storage`, `auth`, `email`, `domains`.
 
 Run `npm run validate` to check your files. The exact rules live in [`src/lib/schema.ts`](../src/lib/schema.ts).
 
@@ -23,6 +23,11 @@ price:
 free_tier:                     # optional: only when it can be used without paying
   type: forever                # forever, trial or credits
   limits: 1 project, 0.5 GB storage
+upgrade:                       # optional: the cheapest paid plan above a free one
+  name: Pro
+  amount: 20                   # leave out only for period: usage
+  currency: USD
+  period: month
 card_required: false           # optional: leave out if you could not confirm it
 availability: sold-out         # optional: limited or sold-out; leave out when anyone can order it
 catches:                       # what would surprise someone later; [] if you found none
@@ -47,7 +52,7 @@ A paid plan with a free tier is best as one file for the free plan (`amount: 0`)
 
 ## When something changes
 
-Any change to `price`, `free_tier` or `specs` needs a new `history` entry, so readers can see what the provider did. Use `kind: correction` when the provider changed nothing and our file was wrong, and `kind: changed` when it is neither clearly better nor worse. Filling in a field that was missing needs no entry, except `price.renewal` and `price.commitment_months`, because leaving those out means there is nothing to declare.
+Any change to `price`, `free_tier`, `upgrade` or `specs` needs a new `history` entry, so readers can see what the provider did. Use `kind: correction` when the provider changed nothing and our file was wrong, and `kind: changed` when it is neither clearly better nor worse. Filling in a field that was missing needs no entry, except `price.renewal` and `price.commitment_months`, because leaving those out means there is nothing to declare.
 
 An offer with `ended` disappears from the site and the checks skip its links and age.
 
@@ -116,6 +121,43 @@ specs:
   sleeps_when_idle: true       # optional
   backups: false               # optional
 ```
+
+```yaml
+# storage (`locations` is optional)
+# Pay-as-you-go: use price.period: usage, even if some of it is free, and list the free part as included.
+specs:
+  included_gb: 10              # optional, or unlimited
+  included_download_gb: 100    # optional, or unlimited; if it grows with what you store, write it for 100 GB
+  stored_per_gb: 0.015         # per GB a month beyond that; required for usage, leave out if you cannot buy more
+  download_per_gb: 0           # per GB beyond that; same rule
+  monthly_minimum: 5           # optional: the least you are billed
+  s3_compatible: true          # optional
+```
+
+Pay-as-you-go storage is compared by the cost of storing 100 GB and downloading 100 GB a month. Put request fees and minimum storage times under `catches`.
+
+```yaml
+# auth
+specs:
+  users_included: 10000        # optional: monthly active users, or unlimited
+  extra_per_user: 0.02         # optional: leave out if you cannot buy more
+  social_login: true           # optional
+  passkeys: true               # optional
+  enterprise_sso: extra        # optional: included, extra or none
+  custom_domain: false         # optional: can the login page use your own domain?
+```
+
+```yaml
+# email
+specs:
+  emails_per_month: 3000       # optional, or unlimited
+  emails_per_day: 100          # optional, or unlimited
+  extra_per_1000: 0.90         # optional: leave out if you cannot buy more
+  sending_domains: 1           # optional, or unlimited
+  log_days: 30                 # optional
+```
+
+For auth and email, an ongoing free allowance is a free plan: write `amount: 0`, `period: month` and the price for extra use. Use `period: usage` only when you pay from the first user or email.
 
 ```yaml
 # domains: one file per registrar and TLD, such as example-dev.yaml.

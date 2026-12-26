@@ -5,7 +5,7 @@
  */
 import { z } from 'astro/zod';
 
-export const CATEGORIES = ['vps', 'ai-api', 'ai-subscriptions', 'hosting', 'databases', 'domains'] as const;
+export const CATEGORIES = ['vps', 'ai-api', 'ai-subscriptions', 'hosting', 'databases', 'storage', 'auth', 'email', 'domains'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 const AFFILIATE_PARAMS = /^(ref|refid|referral|referrer|aff|affid|aff_id|affiliate|affiliate_id|via|partner|irclickid|clickid|coupon|promo|utm_.+)$/i;
@@ -73,6 +73,17 @@ const change = z.strictObject({
   after: text.max(160),
 });
 
+/** The cheapest paid plan above a free one: where paying starts. */
+const upgrade = z
+  .strictObject({
+    name: text.max(80),
+    /** Leave out only when period is "usage". */
+    amount: positive.optional(),
+    currency: z.enum(['USD', 'EUR', 'GBP']),
+    period: z.enum(['month', 'year', 'once', 'usage']),
+  })
+  .refine((u) => u.period === 'usage' || u.amount !== undefined, { path: ['amount'], message: 'is required unless period is "usage"' });
+
 const base = {
   /** Plan or product name, without the provider name. */
   name: text.max(80),
@@ -83,6 +94,7 @@ const base = {
   summary: text.max(200),
   price,
   free_tier: freeTier.optional(),
+  upgrade: upgrade.optional(),
   /** Needed for the free tier or to sign up. Omit if you could not confirm it. */
   card_required: z.boolean().optional(),
   /** Leave out when anyone can order it now. */
@@ -151,6 +163,39 @@ const specs = {
     sleeps_when_idle: z.boolean().optional(),
     backups: z.boolean().optional(),
   }),
+  /** Object storage. Prices are per GB, in price.currency. */
+  storage: z.strictObject({
+    /** Covered by the price, or by the free allowance of a pay-as-you-go offer. */
+    included_gb: limit.optional(),
+    included_download_gb: limit.optional(),
+    /** Beyond what is included, per month. Leave out when you cannot buy more. */
+    stored_per_gb: amount.optional(),
+    download_per_gb: amount.optional(),
+    /** The least a pay-as-you-go account is billed per month. */
+    monthly_minimum: positive.optional(),
+    s3_compatible: z.boolean().optional(),
+  }),
+  auth: z.strictObject({
+    /** Monthly active users covered by the price. */
+    users_included: limit.optional(),
+    /** Per extra monthly active user, in price.currency. Leave out when you cannot buy more. */
+    extra_per_user: positive.optional(),
+    social_login: z.boolean().optional(),
+    passkeys: z.boolean().optional(),
+    /** Enterprise single sign-on (SAML or OIDC). extra = costs more than the listed price. */
+    enterprise_sso: z.enum(['included', 'extra', 'none']).optional(),
+    /** Can the login page run on your own domain on this plan? */
+    custom_domain: z.boolean().optional(),
+  }),
+  /** Transactional email. */
+  email: z.strictObject({
+    emails_per_month: limit.optional(),
+    emails_per_day: limit.optional(),
+    /** Per 1,000 emails beyond what is included, in price.currency. Leave out when you cannot buy more. */
+    extra_per_1000: positive.optional(),
+    sending_domains: limit.optional(),
+    log_days: positive.optional(),
+  }),
   /** One file per registrar and TLD. price.amount is year one and price.renewal is year two. */
   domains: z.strictObject({
     tld: z.string().regex(/^\.[a-z0-9.-]+$/, 'must start with a dot, such as .dev'),
@@ -166,6 +211,14 @@ const priced = <T extends { price: z.infer<typeof price> }>(schema: z.ZodType<T>
     }
   });
 
+/** A pay-as-you-go offer needs its rates, or it would be compared as if it were free. */
+const rated = <T extends { price: z.infer<typeof price>; specs: object }>(fields: string[], schema: z.ZodType<T>) =>
+  priced(schema).superRefine((offer, ctx) => {
+    for (const field of offer.price.period === 'usage' ? fields : []) {
+      if (!(field in offer.specs)) ctx.addIssue({ code: 'custom', path: ['specs', field], message: 'is required when period is "usage"' });
+    }
+  });
+
 export const schemas = {
   vps: priced(
     z.strictObject({ ...base, locations: z.array(location).min(1), specs: specs.vps }),
@@ -178,6 +231,9 @@ export const schemas = {
   databases: priced(
     z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.databases }),
   ),
+  storage: rated(['stored_per_gb', 'download_per_gb'], z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.storage })),
+  auth: rated(['extra_per_user'], z.strictObject({ ...base, specs: specs.auth })),
+  email: rated(['extra_per_1000'], z.strictObject({ ...base, specs: specs.email })),
   domains: priced(
     z.strictObject({ ...base, specs: specs.domains }).refine((o) => o.price.renewal !== undefined, {
       path: ['price', 'renewal'],

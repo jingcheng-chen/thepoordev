@@ -1,5 +1,5 @@
 /**
- * Checks that every changed price, free tier or spec has a new `history` entry.
+ * Checks that every changed price, free tier, upgrade or spec has a new `history` entry.
  * Compares the working files with the point where this branch left <base>. Usage: npm run changes -- <base>
  */
 import { execFileSync } from 'node:child_process';
@@ -14,7 +14,7 @@ if (!base) {
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' });
 
 type Data = Record<string, unknown>;
-const WATCHED = ['price', 'free_tier', 'specs'];
+const WATCHED = ['price', 'free_tier', 'upgrade', 'specs'];
 /** Leaving these out means "nothing to declare", not "unknown", so adding one is a change. */
 const DECLARED = ['price.renewal', 'price.commitment_months'];
 

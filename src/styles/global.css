@@ -35,6 +35,13 @@ header.site { background: var(--label); color: var(--on-label); display: flex; f
 header.site nav { display: flex; flex-wrap: wrap; column-gap: 20px; }
 header.site nav a { padding-block: 10px; text-decoration: none; font-weight: 600; }
 header.site nav a:hover, header.site nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+.menu { position: relative; }
+.menu > summary { display: block; min-height: 0; padding-block: 10px; font-size: inherit; font-weight: 600; color: inherit; }
+.menu > summary::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.menu[open] > summary::after { margin-bottom: -1px; transform: rotate(225deg); }
+.menu > summary:hover, .menu > summary.current { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+.menu ul { position: absolute; z-index: 1; left: -14px; min-width: 190px; padding-block: 6px; background: #fff; color: #17160f; box-shadow: 0 0 0 3px #17160f; }
+.menu li a { display: block; padding-inline: 14px; }
 
 /* Home */
 .hero { background: var(--label); color: var(--on-label); padding-block: clamp(20px, 4vw, 48px) 28px; display: grid; gap: 28px; }
