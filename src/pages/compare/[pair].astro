@@ -46,6 +46,7 @@ const shown = rows.filter(([, values]) => values.some((v) => v?.length && v !== 
   title={`${title}: ${free ? 'free plans' : 'prices'} compared, ${monthYear(checked)}`}
   description={pair.verdict}
   breadcrumbs={[{ name: 'Head to head', path: '/compare/' }, { name: title, path: `/compare/${slug}/` }]}
+  preview
 >
   <section class="intro band">
     <h1>{title}</h1>

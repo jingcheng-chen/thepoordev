@@ -16,9 +16,11 @@ upgrade:
   period: month
 catches:
 - The 100 emails a day limit is what you reach first, for example on a launch day.
+- Emails you receive count towards the limits too, and an email to three people counts as three.
 - You cannot pay for extra emails on the free plan; the next step is Pro at $20 a month.
 sources:
 - https://resend.com/pricing
+- https://resend.com/pricing.md
 verified: 2026-12-26
 not_applicable: [extra_per_1000]
 not_stated: [card_required]

@@ -18,9 +18,11 @@ catches:
 - Projects are paused after 1 week without activity, and login stops with them.
 - Your own domain costs $10 a month and needs the Pro plan.
 - Company SSO (SAML) needs the Pro plan.
+- The built-in email service only sends to your own team, 2 messages an hour; for real users you connect your own email provider.
 - Passkeys are experimental and may still change.
 sources:
 - https://supabase.com/pricing
+- https://supabase.com/docs/guides/auth/auth-smtp
 - https://supabase.com/docs/guides/auth/passkeys
 verified: 2026-12-26
 not_stated: [card_required]

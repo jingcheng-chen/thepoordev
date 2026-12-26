@@ -1,7 +1,7 @@
 name: Gemini 2.5 Flash-Lite
 provider: Google
 url: https://aistudio.google.com/docs/pricing
-summary: Low-cost Gemini model with a free tier and pay-per-token pricing.
+summary: Low-cost older Gemini model, open only to people who already use the 2.5 models.
 price:
   currency: USD
   period: usage
@@ -9,7 +9,9 @@ free_tier:
   type: forever
   limits: Free of charge on the free tier, with rate limits
 card_required: false
+availability: sold-out
 catches:
+- Google limits the 2.5 models to users who have actively used them before. New projects need a newer model.
 - Content sent on the free tier is used to improve Google products; paid-tier content is not.
 sources:
 - https://aistudio.google.com/docs/pricing

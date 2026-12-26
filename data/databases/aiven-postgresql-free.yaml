@@ -19,6 +19,7 @@ catches:
 - Services without activity may be powered off after a notice; you can turn them back on.
 - Aiven may move the service to another cloud or region.
 - Limited to 20 connections.
+- Aiven keeps a single backup, only for disaster recovery.
 sources:
 - https://aiven.io/docs/products/postgresql/concepts/pg-free-tier
 - https://aiven.io/pricing.md

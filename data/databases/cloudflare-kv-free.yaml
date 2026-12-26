@@ -22,7 +22,7 @@ sources:
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/kv/platform/limits/
 - https://www.cloudflare.com/plans/
-verified: 2026-12-25
+verified: 2026-12-26
 not_applicable: [sleeps_when_idle]
 specs:
   engine: kv

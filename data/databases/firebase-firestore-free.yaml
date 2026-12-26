@@ -20,7 +20,7 @@ catches:
 sources:
 - https://firebase.google.com/docs/firestore/pricing
 - https://firebase.google.com/pricing
-verified: 2026-12-25
+verified: 2026-12-26
 not_applicable: [sleeps_when_idle]
 specs:
   engine: other

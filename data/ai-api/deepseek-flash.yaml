@@ -6,7 +6,7 @@ price:
   currency: USD
   period: usage
 catches:
-- 'The price shown is the peak rate. Off-peak is half: any time except 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday.'
+- 'The price shown is the peak rate. Off-peak is half: any time except 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday. Chinese public holidays are off-peak all day.'
 - DeepSeek stores personal data in China.
 sources:
 - https://api-docs.deepseek.com/quick_start/pricing.md

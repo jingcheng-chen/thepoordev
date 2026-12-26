@@ -40,7 +40,7 @@ if (category === 'vps') {
     if (pay && flexible) facts.push(`Without paying ahead, it is ${name(flexible)} at ${flexible.headline.price} a month.`);
   }
   if (value) facts.push(`${name(value)} gives the most memory for the money, at ${money(Math.round(value.unitPrice! * 100) / 100)} per GB of RAM.`);
-  if (free.length) facts.push(`${new Intl.ListFormat('en').format(free.map(name))} ${free.length > 1 ? 'are' : 'is'} free, with limits.`);
+  if (free.length) facts.push(`${free.length} ${free.length > 1 ? 'are' : 'is'} free, with limits.`);
 } else if (category === 'credits') {
   if (items[0]) facts.push(`The largest is ${name(items[0])}, with up to ${items[0].headline.price}.`);
   facts.push('Programs that need an investor or a referral are left out.');
@@ -73,7 +73,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={`${heading}, ${monthYear(checked)}`} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
+<Base title={`${heading}, ${monthYear(checked)}`} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd} preview>
   <section class="intro band">
     <h1>{heading}</h1>
     <p class="lede">{facts.join(' ')}</p>
@@ -83,6 +83,7 @@ const jsonLd = [
   <section class="band listing">
     <noscript><style>.filters { display: none; }</style></noscript>
     <form class="filters" aria-label="Sort and filter" autocomplete="off">
+      <button type="button" class="filters-toggle" aria-expanded="false">Sort and filter</button>
       <label>Search
         <input type="search" name="q" data-test="search" />
       </label>

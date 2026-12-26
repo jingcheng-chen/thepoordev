@@ -28,6 +28,7 @@ const total = `${money(monthly, currency)} a month`;
   title={stack.title}
   description={`${total} in total: ${counted.map((p) => name(p.item)).join(', ')}. With the first limit you will hit and what comes after.`}
   breadcrumbs={[{ name: 'Stacks', path: '/stacks/' }, { name: stack.title, path: `/stacks/${id}/` }]}
+  preview
 >
   <section class="intro band">
     <h1>{stack.title}</h1>

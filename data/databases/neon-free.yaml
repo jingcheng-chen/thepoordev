@@ -16,7 +16,7 @@ upgrade:
 card_required: false
 catches:
 - Scales to zero after 5 minutes idle, and you cannot turn that off.
-- When compute hours run out, the database is suspended and connections drop; data is kept.
+- When the compute hours or the 5 GB of egress per project run out, the database is suspended until the next month and connections drop; data is kept.
 - Restore history is only 6 hours.
 sources:
 - https://neon.com/faqs/free-plan-limits-and-quotas

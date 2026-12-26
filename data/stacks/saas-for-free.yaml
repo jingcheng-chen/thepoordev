@@ -17,7 +17,7 @@ parts:
     offer: auth/clerk-hobby
     why: The sign-in screens are ready to use, on your own domain, and the user limit is far away for a new product.
     first_limit: Features rather than users. Two-factor login, passkeys and removing the Clerk logo need the paid plan.
-    alternatives: [auth/workos-authkit, auth/kinde-free]
+    alternatives: [auth/kinde-free]
   - need: Email
     offer: email/resend-free
     why: It sends sign-up mails and receipts, with a month of logs to see what went wrong.

@@ -17,6 +17,8 @@ upgrade:
 card_required: false
 catches:
 - Throughput and connections are capped; Aiven says it is not aimed at production.
+- Services without activity may be powered off; you can turn them back on.
+- Aiven keeps a single backup, only for disaster recovery.
 sources:
 - https://aiven.io/free-tier
 - https://aiven.io/pricing.md
