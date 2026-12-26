@@ -121,7 +121,7 @@ Start with about 12 pairs people search for, such as Neon and Supabase, Vercel a
 
 A scheduled Claude task every Monday, after `freshness.yml` updates its issue:
 
-1. Re-check the 15 oldest offers (`npm run stale 0`), anything in the freshness issue, and AI prices older than 30 days, since those change fastest. Fifteen a week keeps about 190 offers inside the 90-day limit; raise it as the list grows.
+1. Re-check the oldest tenth of the offers, and at least 20 (`npm run stale 0`), anything in the freshness issue, and AI prices older than 30 days, since those change fastest. A tenth a week gets through the whole list in about 10 weeks, inside the 90-day limit, however long it grows.
 2. Refresh `data/fx.yaml` when it is over 30 days old.
 3. Open one PR with new `verified` dates and `history` entries. If a page cannot be read, leave its date alone and say so.
 4. Review community PRs against their sources.
