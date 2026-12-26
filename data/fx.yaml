@@ -1,0 +1,8 @@
+# Units of each currency per 1 euro. Only used to sort and compare in USD; listed prices are never converted.
+# Daily parities from Banque de France.
+source: https://www.banque-france.fr/en/statistics/rates-and-prices/exchange-rates-daily-parities-2026-12-24
+date: 2026-12-24
+per_eur:
+  EUR: 1
+  USD: 1.0695
+  GBP: 0.8372
