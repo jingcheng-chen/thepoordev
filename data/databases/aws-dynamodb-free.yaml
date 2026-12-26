@@ -8,7 +8,7 @@ price:
   period: month
 free_tier:
   type: forever
-  limits: 25 GB, 25 read and 25 write capacity units, 1 GB egress per month
+  limits: 25 GB, 25 read and 25 write capacity units, 100 GB egress per month shared by all AWS services
 upgrade:
   name: Pay as you go
   currency: USD
@@ -20,8 +20,14 @@ catches:
 sources:
 - https://aws.amazon.com/dynamodb/pricing/
 - https://aws.amazon.com/free/free-tier-faqs/
+- https://aws.amazon.com/blogs/aws/aws-free-tier-data-transfer-expansion-100-gb-from-regions-and-1-tb-from-amazon-cloudfront-per-month/
 - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
 verified: 2026-12-26
+history:
+- date: 2026-12-26
+  kind: correction
+  before: 1 GB egress per month
+  after: 100 GB egress per month, shared by all AWS services
 not_applicable: [sleeps_when_idle, max_databases]
 specs:
   engine: other

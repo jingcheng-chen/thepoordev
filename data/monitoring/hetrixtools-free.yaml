@@ -16,6 +16,7 @@ upgrade:
   period: month
 catches:
 - Each check runs from only 3 or 4 locations.
+- You have to log in every 90 days to keep the free plan.
 - Own domains for status pages are limited to 3.
 sources:
 - https://hetrixtools.com/betterstack-alternative/
