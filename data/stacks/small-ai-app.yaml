@@ -1,0 +1,26 @@
+title: Run a small AI app for under $3 a month
+summary: For a chatbot or a summarizer with about 10,000 AI requests a month, on your own domain.
+commercial: false
+budget: { amount: 3, currency: USD }
+parts:
+  - need: App
+    offer: hosting/cloudflare-workers-free
+    why: Waiting for the AI model does not count toward its CPU limit, so the free plan fits an app that mostly passes text along.
+    first_limit: 100,000 requests a day. After that, calls fail until midnight UTC.
+  - need: AI model
+    offer: ai-api/deepinfra-qwen4-35b-a3b
+    why: It is one of the cheapest models we list, and its long context leaves room for documents.
+    first_limit: None built in, so an abused app can run up a bill. Limit how much each visitor can use.
+    mtok: { input: 10, output: 3 }
+    assumes: 10,000 requests a month, each with 1,000 tokens in and 300 out
+    alternatives: [ai-api/openai-gpt-6-luna, ai-api/deepseek-flash]
+  - need: Database
+    offer: databases/cloudflare-d1-free
+    why: It stores chats and usage counts, in the same account as the app.
+    first_limit: 100,000 rows written a day, or 500 MB in one database.
+    alternatives: [databases/turso-free]
+  - need: Domain
+    offer: domains/cloudflare-com
+    why: The price is the same in the first year and at renewal.
+    first_limit: None. You pay once a year.
+    alternatives: [domains/spaceship-com]

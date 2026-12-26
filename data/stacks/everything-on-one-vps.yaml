@@ -1,0 +1,27 @@
+title: Host everything on one VPS for under €5 a month
+summary: For several small apps and their databases on one server that you look after yourself.
+commercial: false
+budget: { amount: 5, currency: EUR }
+parts:
+  - need: Server
+    offer: vps/ovhcloud-vps-1
+    why: 4 GB of memory is enough for several small apps and a Postgres database, and nothing goes to sleep.
+    first_limit: Memory. When it fills up, apps start to crash, so move the largest one to its own server.
+    alternatives: [vps/ovhcloud-vps-1-us, vps/webdock-essential]
+  - need: Backups elsewhere
+    offer: storage/cloudflare-r2
+    why: Keep a copy outside the server's own provider. The first 10 GB are free.
+    first_limit: 10 GB. After that you pay for each extra GB.
+    estimate: 0
+    assumes: Up to 10 GB of backups
+    alternatives: [storage/backblaze-b2]
+  - need: Email from your apps
+    offer: email/resend-free
+    why: You do not have to run a mail server, and it covers three domains.
+    first_limit: 100 emails a day.
+    alternatives: [email/brevo-free, email/ahasend-free]
+  - need: Domain
+    offer: domains/cloudflare-com
+    why: One domain covers every app, each on its own subdomain.
+    first_limit: None. You pay once a year.
+    alternatives: [domains/spaceship-com]

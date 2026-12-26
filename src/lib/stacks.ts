@@ -7,9 +7,11 @@ type Currency = Stack['budget']['currency'];
 export type FindOffer = (ref: string) => Offer | undefined;
 
 /** What a part costs per month once any first-period discount is over. */
-export function monthlyCost(part: Part, { price }: Offer, currency: Currency): number {
+export function monthlyCost(part: Part, { price, specs }: Offer, currency: Currency): number {
   const listed = price.renewal ?? price.amount ?? 0;
-  const monthly = part.estimate ?? (price.period === 'year' ? listed / 12 : price.period === 'month' ? listed : 0);
+  const tokens =
+    part.mtok && 'input_per_mtok' in specs ? part.mtok.input * specs.input_per_mtok + part.mtok.output * specs.output_per_mtok : undefined;
+  const monthly = tokens ?? part.estimate ?? (price.period === 'year' ? listed / 12 : price.period === 'month' ? listed : 0);
   return convert(monthly, price.currency, currency);
 }
 
@@ -45,9 +47,10 @@ export function stackProblems(stack: Stack, find: FindOffer): string[] {
         problems.push(`${ref} is not confirmed to allow commercial use, and the stack says commercial: true`);
       }
     }
-    if (find(part.offer)?.price.period === 'usage' && part.estimate === undefined) {
-      problems.push(`${part.offer} is pay-as-you-go, so it needs estimate and assumes`);
+    if (find(part.offer)?.price.period === 'usage' && part.estimate === undefined && part.mtok === undefined) {
+      problems.push(`${part.offer} is pay-as-you-go, so it needs assumes and either estimate or, for AI models, mtok`);
     }
+    if (part.mtok && !part.offer.startsWith('ai-api/')) problems.push(`${part.offer} is not an AI model, so use estimate instead of mtok`);
   }
   if (complete) {
     const { monthly } = totals(stack, find);

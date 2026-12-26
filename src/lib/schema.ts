@@ -269,14 +269,17 @@ export const stackSchema = z.strictObject({
           first_limit: text.max(240),
           /** Monthly cost in the offer's currency, when it is not simply the listed price. */
           estimate: amount.optional(),
-          /** The use that the estimate is based on. */
+          /** For AI models instead of estimate: million tokens a month, priced at the model's own rates. */
+          mtok: z.strictObject({ input: amount, output: amount }).optional(),
+          /** The use that the estimate or the tokens are based on. */
           assumes: text.max(160).optional(),
           /** Shown with its price, but not counted in the total. */
           optional: z.boolean().optional(),
           /** Other offers that fit here too. */
           alternatives: z.array(offerRef).min(1).max(4).optional(),
         })
-        .refine((p) => (p.estimate === undefined) === (p.assumes === undefined), { path: ['assumes'], message: 'goes together with estimate' }),
+        .refine((p) => p.estimate === undefined || p.mtok === undefined, { path: ['mtok'], message: 'cannot be combined with estimate' })
+        .refine((p) => (p.estimate ?? p.mtok) === undefined === (p.assumes === undefined), { path: ['assumes'], message: 'goes together with estimate or mtok' }),
     )
     .min(2),
 });

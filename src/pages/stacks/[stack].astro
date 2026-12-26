@@ -17,6 +17,11 @@ const link = ({ category, id }: Item) => `/${category}/#${id}`;
 const counted = parts.filter((p) => !p.part.optional);
 const extras = parts.filter((p) => p.part.optional);
 const converted = parts.some((p) => p.item.offer.price.amount && p.item.offer.price.currency !== currency);
+const beforeTax = counted.some((p) => p.item.offer.price.tax_included === false);
+const price = ({ offer, headline, cells, category }: Item) =>
+  offer.price.period === 'usage'
+    ? `${headline.price} ${headline.unit}${category === 'ai-api' ? `, ${cells[0]![1]} output` : ''}`
+    : [listedPrice(offer), offer.price.period === 'month' && upfront(offer)].filter(Boolean).join('; ');
 const total = `${money(monthly, currency)} a month`;
 ---
 <Base
@@ -45,7 +50,7 @@ const total = `${money(monthly, currency)} a month`;
         ))}
       </tbody>
       <tfoot>
-        <tr class="total"><th scope="row">Total a month</th><td>{money(monthly, currency)}</td></tr>
+        <tr class="total"><th scope="row">Total a month {beforeTax && <span>Before VAT</span>}</th><td>{money(monthly, currency)}</td></tr>
         <tr><th scope="row">Due on day one</th><td>{money(dayOne, currency)}</td></tr>
         {extras.map(({ part, item }) => (
           <tr><th scope="row">Optional: {part.need.toLowerCase()} <span>{name(item)}</span></th><td>+{money(Math.round(monthlyCost(part, item.offer, currency) * 100) / 100, currency)}</td></tr>
@@ -59,7 +64,7 @@ const total = `${money(monthly, currency)} a month`;
           <h2>{part.need}: <a href={link(item)}>{name(item)}</a></h2>
           <p>{part.why}</p>
           <dl>
-            {item.offer.price.amount !== 0 && <><dt>Price</dt><dd>{[listedPrice(item.offer), item.offer.price.period === 'month' && upfront(item.offer)].filter(Boolean).join('; ')}</dd></>}
+            {item.offer.price.amount !== 0 && <><dt>Price</dt><dd>{price(item)}</dd></>}
             {part.assumes && <><dt>Cost assumes</dt><dd>{part.assumes}</dd></>}
             <dt>First limit</dt><dd>{part.first_limit}</dd>
             {item.offer.upgrade && <><dt>Paying starts at</dt><dd>{upgradePrice(item.offer)}</dd></>}
