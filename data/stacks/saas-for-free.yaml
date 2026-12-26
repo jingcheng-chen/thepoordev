@@ -1,0 +1,37 @@
+title: Run a SaaS for $0, plus a domain
+summary: For launching a small product to your first customers. Payment fees come on top, and only when you sell something.
+commercial: true
+budget: { amount: 1, currency: USD }
+parts:
+  - need: App
+    offer: hosting/cloudflare-workers-free
+    why: It allows commercial use, has no bandwidth charges and does not go to sleep.
+    first_limit: 10 ms of CPU time per request. Heavy work, such as creating PDFs, needs the paid plan.
+    alternatives: [hosting/netlify-free]
+  - need: Database
+    offer: databases/cloudflare-d1-free
+    why: It sits next to the app and is not paused when nobody uses it for a week.
+    first_limit: 100,000 rows written a day, or 500 MB in one database.
+    alternatives: [databases/neon-free]
+  - need: Login
+    offer: auth/clerk-hobby
+    why: The sign-in screens are ready to use, on your own domain, and the user limit is far away for a new product.
+    first_limit: Features rather than users. Two-factor login, passkeys and removing the Clerk logo need the paid plan.
+    alternatives: [auth/workos-authkit, auth/kinde-free]
+  - need: Email
+    offer: email/resend-free
+    why: It sends sign-up mails and receipts, with a month of logs to see what went wrong.
+    first_limit: 100 emails a day, which a good launch day can reach.
+    alternatives: [email/brevo-free]
+  - need: File uploads
+    offer: storage/cloudflare-r2
+    why: Downloads are free, so a popular file does not cost you anything.
+    first_limit: 10 GB. After that you pay for each extra GB.
+    estimate: 0
+    assumes: Up to 10 GB of files
+    alternatives: [storage/tigris]
+  - need: Domain
+    offer: domains/cloudflare-com
+    why: You need your own domain to send email to customers, and the price stays the same at renewal.
+    first_limit: None. You pay once a year.
+    alternatives: [domains/spaceship-com]
