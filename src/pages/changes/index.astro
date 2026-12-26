@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categoryInfo, REPO } from '../../lib/categories';
+import { getChanges } from '../../lib/changes';
+import { longDate } from '../../lib/dates';
+
+const changes = await getChanges();
+const days = [...new Set(changes.map((c) => c.date))];
+---
+<Base
+  title="What changed: developer prices and free tiers"
+  description="Price rises, price cuts, shrinking free tiers and offers that ended, across the cheap and free developer services we track."
+  breadcrumbs={[{ name: 'What changed', path: '/changes/' }]}
+>
+  <section class="intro band">
+    <h1>What changed</h1>
+    <p class="lede">Price rises, price cuts and free tiers that grew or shrank, across every offer we track.</p>
+    <p class="meta">We started recording changes on 26 December 2026. <a href="/changes/rss.xml">Follow with RSS</a></p>
+  </section>
+  <section class="band changelog">
+    {days.map((day) => (
+      <div>
+        <h2><time datetime={day}>{longDate(day)}</time></h2>
+        <ul>
+          {changes.filter((c) => c.date === day).map((c) => (
+            <li id={c.key}>
+              <b class={c.worse ? 'worse' : undefined}>{c.label}</b>
+              <div>
+                <p>{c.ended ? c.name : <a href={`/${c.category}/#${c.id}`}>{c.name}</a>} <span>{categoryInfo(c.category).title}</span></p>
+                <p>{c.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    {changes.length === 0 && <p>Nothing has changed since then. The first change will show up here and in the feed.</p>}
+  </section>
+  <section class="band ask">
+    <h2>Seen a change we missed?</h2>
+    <p><a href={`${REPO}/issues/new/choose`}>Report it</a>, with a link to the provider's page.</p>
+  </section>
+</Base>

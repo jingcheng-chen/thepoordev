@@ -112,6 +112,15 @@ nav.facets { padding-block: clamp(24px, 4vw, 44px); display: grid; gap: 14px; }
 .facets [aria-current] { font-weight: 700; text-decoration: none; }
 .ask { background: var(--tint); padding-block: clamp(28px, 4vw, 48px); display: grid; gap: 10px; }
 
+/* What changed */
+.changelog { display: grid; gap: 32px; padding-block: 12px clamp(28px, 4vw, 48px); }
+.changelog h2 { font-size: 22px; margin-bottom: 8px; }
+.changelog li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 20px; padding-block: 14px; border-top: 1px solid var(--line); }
+.changelog li:target { background: var(--tint); }
+.changelog .worse { color: var(--red); }
+.changelog a { font-weight: 700; }
+.changelog span { margin-left: 8px; font-size: 14px; color: var(--soft); }
+
 /* Contribute */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .prose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; padding-block: 24px 56px; }
@@ -136,6 +145,7 @@ footer.site p:nth-child(2) { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   output { margin-left: 0; }
 }
 @media (max-width: 520px) {
+  .changelog li { grid-template-columns: minmax(0, 1fr); }
   .offers .plan { flex-basis: 100%; }
   .price { width: auto; display: flex; align-items: center; gap: 10px; }
   .shelf a { grid-template-rows: none; }
