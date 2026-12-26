@@ -17,6 +17,7 @@ upgrade:
 catches:
 - Pages Functions share 100,000 requests per day with Workers; only static requests are unlimited.
 - Single files are capped at 25 MiB, and a site at 20,000 files.
+- You may not collect credit card details on a site that uses Cloudflare's free services, so take payments on your payment provider's own checkout page.
 sources:
 - https://developers.cloudflare.com/pages/functions/pricing/
 - https://developers.cloudflare.com/pages/platform/limits/

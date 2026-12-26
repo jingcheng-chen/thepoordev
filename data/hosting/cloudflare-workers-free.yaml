@@ -17,6 +17,7 @@ upgrade:
 catches:
 - 10 ms of CPU time per request is tight for CPU-heavy work.
 - 'The quota is daily: after 100,000 requests, calls fail until midnight UTC.'
+- You may not collect credit card details on a site that uses Cloudflare's free services, so take payments on your payment provider's own checkout page.
 sources:
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/workers/platform/limits/
