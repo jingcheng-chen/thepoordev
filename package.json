@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "validate": "node scripts/validate.ts",
     "check": "npm run validate && astro check",
+    "changes": "node scripts/changes.ts",
     "links": "node scripts/links.ts",
     "stale": "node scripts/stale.ts"
   },

@@ -200,10 +200,10 @@ export const isWorthAPage = (items: Item[]) =>
 
 export const categoryInfo = (category: Category) => definitions[category];
 
-/** All offers in a category, cheapest first, with sold-out ones last. */
+/** All current offers in a category, cheapest first, with sold-out ones last. */
 export async function getItems(category: Category): Promise<Item[]> {
   const def = definitions[category] as unknown as Definition<Category>;
-  const entries = await getCollection(category);
+  const entries = (await getCollection(category)).filter(({ data }) => !data.ended);
   return entries
     .map(({ id, data }) => {
       const offer = data as Offer;

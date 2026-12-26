@@ -63,6 +63,16 @@ const freeTier = z.strictObject({
   limits: text.max(300),
 });
 
+/** One change after the offer was first listed. An offer that is gone uses `ended` instead. */
+const change = z.strictObject({
+  /** The day it changed or, if the provider does not say, the day we noticed. */
+  date: isoDate,
+  /** changed = neither clearly better nor worse; correction = our file was wrong, the offer did not change. */
+  kind: z.enum(['price-up', 'price-down', 'limits-cut', 'limits-raised', 'changed', 'correction']),
+  before: text.max(160),
+  after: text.max(160),
+});
+
 const base = {
   /** Plan or product name, without the provider name. */
   name: text.max(80),
@@ -83,6 +93,10 @@ const base = {
   sources: z.array(url).min(1),
   /** The day a person or agent last checked every number here against the sources. */
   verified: isoDate,
+  /** What changed since the offer was listed. `npm run changes` fails when an entry is missing. */
+  history: z.array(change).min(1).optional(),
+  /** The day the offer stopped existing. It is then left out of the site, but the file stays. */
+  ended: isoDate.optional(),
 };
 
 const specs = {
@@ -172,4 +186,5 @@ export const schemas = {
   ),
 };
 
+export type Change = z.infer<typeof change>;
 export type Offer<C extends Category = Category> = z.infer<(typeof schemas)[C]>;
