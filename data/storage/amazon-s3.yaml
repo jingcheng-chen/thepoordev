@@ -18,6 +18,7 @@ locations:
 - country: US
   city: N. Virginia
 specs:
+  included_gb: 0
   included_download_gb: 100
   stored_per_gb: 0.023
   download_per_gb: 0.09

@@ -28,8 +28,10 @@ upgrade:                       # optional: the cheapest paid plan above a free o
   amount: 20                   # leave out only for period: usage
   currency: USD
   period: month
-card_required: false           # optional: leave out if you could not confirm it
+card_required: false           # optional
 availability: sold-out         # optional: limited or sold-out; leave out when anyone can order it
+not_stated: [port_mbps]        # optional: fields the provider's own pages do not answer, see below
+not_applicable: [traffic_tb]   # optional: fields that make no sense for this offer, see below
 catches:                       # what would surprise someone later; [] if you found none
   - Sleeps after 15 minutes without traffic.
 sources:                       # official pages where every number can be checked
@@ -48,7 +50,28 @@ specs: {}                      # depends on the category, see below
 
 A paid plan with a free tier is best as one file for the free plan (`amount: 0`), plus a second file for the paid plan if that is also cheap enough to list.
 
-**Leave out what you cannot confirm.** A missing optional field shows as "unknown"; a guess is worse.
+## Missing values
+
+**Never guess.** Leave the field out, and say why if you know:
+
+| Why there is no value | What to write | What the site shows |
+|---|---|---|
+| Nobody has looked it up yet | Leave it out | Not checked yet |
+| You read the provider's pricing, docs and terms, and they do not say | Leave it out and add its name to `not_stated` | Not stated |
+| The question makes no sense for this offer | Leave it out and add its name to `not_applicable` | – |
+
+```yaml
+card_required: false
+not_stated: [backups]
+not_applicable: [sleeps_when_idle]
+specs:
+  engine: sqlite
+```
+
+- Both lists take any optional field under `specs` except `model_by` and `monthly_minimum`, plus `card_required`, `tax_included` and, where it is optional, `locations`. Write the name alone, without `specs.`.
+- A price for extra use, such as `extra_per_user`, is `not_applicable` when you cannot buy more on that plan.
+- No limit at all is `unlimited`, and nothing included is `0` or `none` where the field allows it. Those are values, not gaps.
+- When you find the value later, fill it in and take the name off the list. That needs no `history` entry.
 
 ## When something changes
 
@@ -125,11 +148,11 @@ specs:
 ```yaml
 # storage (`locations` is optional)
 # Pay-as-you-go: use price.period: usage, even if some of it is free, and list the free part as included.
-# If nothing is included, leave those fields out: the site then shows "None". If a minimum charge covers some use, list that as included.
+# If nothing is included, write 0. If a minimum charge covers some use, list that as included.
 specs:
-  included_gb: 10              # optional, or unlimited
-  included_download_gb: 100    # optional, or unlimited; if it grows with what you store, write it for 100 GB
-  stored_per_gb: 0.015         # per GB a month beyond that; required for usage, leave out if you cannot buy more
+  included_gb: 10              # optional, 0 or unlimited
+  included_download_gb: 100    # optional, 0 or unlimited; if it grows with what you store, write it for 100 GB
+  stored_per_gb: 0.015         # per GB a month beyond that; required for usage, not_applicable if you cannot buy more
   download_per_gb: 0           # per GB beyond that; same rule
   monthly_minimum: 5           # optional: the least you are billed
   s3_compatible: true          # optional
@@ -141,7 +164,7 @@ Pay-as-you-go storage is compared by the cost of storing 100 GB and downloading 
 # auth
 specs:
   users_included: 10000        # optional: monthly active users, or unlimited
-  extra_per_user: 0.02         # optional: leave out if you cannot buy more
+  extra_per_user: 0.02         # optional: not_applicable if you cannot buy more
   social_login: true           # optional
   passkeys: true               # optional
   enterprise_sso: extra        # optional: included, extra or none
@@ -153,7 +176,7 @@ specs:
 specs:
   emails_per_month: 3000       # optional, or unlimited
   emails_per_day: 100          # optional, or unlimited
-  extra_per_1000: 0.90         # optional: leave out if you cannot buy more
+  extra_per_1000: 0.90         # optional: not_applicable if you cannot buy more
   sending_domains: 1           # optional, or unlimited
   log_days: 30                 # optional
 ```
@@ -165,13 +188,13 @@ For auth, email and CI, an ongoing free allowance is a free plan: write `amount:
 specs:
   machine: 2 vCPU Linux        # what the minutes and the rate below are for
   minutes_per_month: 2000      # optional, or unlimited; convert credits to minutes on that machine
-  extra_per_minute: 0.006      # optional: leave out if you cannot buy more on this plan
+  extra_per_minute: 0.006      # optional: not_applicable if you cannot buy more on this plan
   os: [linux, windows, macos]  # what you can build on with this plan
   concurrent_jobs: 20          # optional, or unlimited
 ```
 
 ```yaml
-# monitoring
+# monitoring: leave out the fields for what it does not watch, without listing them
 specs:
   watches: [uptime, cron]      # uptime, cron, errors, logs, metrics
   monitors: 50                 # optional, or unlimited: uptime and cron monitors
@@ -188,8 +211,8 @@ specs:
 specs:
   for: startups                # students or startups
   eligibility: Under 5 years old and new to the provider
-  worth: 1000                  # optional: the most you can get without an investor
-  months: 12                   # optional: how long it lasts
+  worth: 1000                  # optional: the most you can get without an investor; not_applicable if it is not a sum of money
+  months: 12                   # optional: how long it lasts; not_applicable if it does not end
   renewable: false             # optional: can you get it again while you qualify?
 ```
 

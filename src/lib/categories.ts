@@ -40,11 +40,24 @@ interface Definition<C extends Category> {
 }
 
 const amountOf = (value: number | 'unlimited' | undefined) => (value === 'unlimited' ? Infinity : (value ?? 0));
-const quantity = (value: number | 'unlimited' | undefined) =>
-  value === undefined ? 'Unknown' : value === 'unlimited' ? 'Unlimited' : value.toLocaleString('en-US');
-const yesNo = (value: boolean | undefined) => (value === undefined ? 'Unknown' : value ? 'Yes' : 'No');
-const size = (gb: number) => (gb >= 1000 ? `${gb / 1000} TB` : gb < 0.1 ? `${gb * 1000} MB` : `${gb} GB`);
-const orUnknown = (value: string | undefined) => value ?? 'Unknown';
+const quantity = (value: number | 'unlimited') => (value === 'unlimited' ? 'Unlimited' : value.toLocaleString('en-US'));
+const yesNo = (value: boolean) => (value ? 'Yes' : 'No');
+const size = (gb: number | 'unlimited') =>
+  gb === 'unlimited' ? 'Unlimited' : gb === 0 ? 'None' : gb >= 1000 ? `${gb / 1000} TB` : gb < 0.1 ? `${gb * 1000} MB` : `${gb} GB`;
+
+export const NOT_STATED = 'Not stated';
+export const NOT_APPLICABLE = '–';
+export const NOT_CHECKED = 'Not checked yet';
+
+/** What to show for a field without a value. */
+export const gap = (offer: Offer, field: string) =>
+  offer.not_applicable?.includes(field) ? NOT_APPLICABLE : offer.not_stated?.includes(field) ? NOT_STATED : NOT_CHECKED;
+
+/** Formats a spec, or says why there is none. */
+function spec<S extends object, K extends keyof S & string>(offer: Offer & { specs: S }, field: K, format: (value: NonNullable<S[K]>) => string): string {
+  const value = offer.specs[field];
+  return value === undefined || value === null ? gap(offer, field) : format(value);
+}
 const slugify = (value: string) =>
   value.toLowerCase().normalize('NFKD').replaceAll('.', '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -101,13 +114,16 @@ const definitions: { [C in Category]: Definition<C> } = {
     compare: usdPerMonth,
     headline: monthly,
     unitPrice: { label: 'per GB of RAM', value: (o) => usdPerMonth(o) / o.specs.ram_gb },
-    cells: ({ specs: s }) => [
-      ['RAM', size(s.ram_gb)],
-      ['CPU', `${s.vcpu} ${s.arch === 'arm' ? 'Arm ' : ''}vCPU${s.cpu === 'dedicated' ? ', dedicated' : ''}`],
-      ['Disk', `${size(s.disk_gb)}${s.disk_type ? ` ${s.disk_type === 'nvme' ? 'NVMe' : s.disk_type.toUpperCase()}` : ''}`],
-      ['Traffic', s.traffic_tb === undefined ? 'Unknown' : s.traffic_tb === 'unlimited' ? 'Unlimited' : size(s.traffic_tb * 1000)],
-      ['IPv4', { included: 'Included', extra: 'Costs extra', none: 'None' }[s.ipv4]],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['RAM', size(s.ram_gb)],
+        ['CPU', `${s.vcpu} ${s.arch === 'arm' ? 'Arm ' : ''}vCPU${s.cpu === 'dedicated' ? ', dedicated' : ''}`],
+        ['Disk', `${size(s.disk_gb)}${s.disk_type ? ` ${s.disk_type === 'nvme' ? 'NVMe' : s.disk_type.toUpperCase()}` : ''}`],
+        ['Traffic', spec(o, 'traffic_tb', (tb) => size(tb === 'unlimited' ? tb : tb * 1000))],
+        ['IPv4', { included: 'Included', extra: 'Costs extra', none: 'None' }[s.ipv4]],
+      ];
+    },
   },
   'ai-api': {
     group: 'AI',
@@ -124,13 +140,16 @@ const definitions: { [C in Category]: Definition<C> } = {
       o.specs.input_per_mtok + o.specs.output_per_mtok === 0
         ? { price: 'Free', unit: '' }
         : { price: money(o.specs.input_per_mtok, o.price.currency), unit: 'per 1M input tokens' },
-    cells: ({ specs: s, price }) => [
-      ['Output, 1M', money(s.output_per_mtok, price.currency)],
-      ['Cached, 1M', s.cached_input_per_mtok === undefined ? 'Unknown' : money(s.cached_input_per_mtok, price.currency)],
-      ['Context', s.context_tokens ? `${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(s.context_tokens)} tokens` : 'Unknown'],
-      ['Open weights', yesNo(s.open_weights)],
-      ['Trains on data', yesNo(s.trains_on_data)],
-    ],
+    cells: (o) => {
+      const { specs: s, price } = o;
+      return [
+        ['Output, 1M', money(s.output_per_mtok, price.currency)],
+        ['Cached, 1M', spec(o, 'cached_input_per_mtok', (v) => money(v, price.currency))],
+        ['Context', spec(o, 'context_tokens', (v) => `${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(v)} tokens`)],
+        ['Open weights', spec(o, 'open_weights', yesNo)],
+        ['Trains on data', spec(o, 'trains_on_data', yesNo)],
+      ];
+    },
   },
   'ai-subscriptions': {
     group: 'AI',
@@ -145,11 +164,14 @@ const definitions: { [C in Category]: Definition<C> } = {
         .map((k) => ({ slug: k, label: KINDS[k], phrase: k === 'coding' ? 'for coding' : 'for chat' })),
     compare: usdPerMonth,
     headline: monthly,
-    cells: ({ specs: s }) => [
-      ['Used for', KINDS[s.kind]],
-      ['Allowance', s.usage],
-      ['Trains on data', yesNo(s.trains_on_data)],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['Used for', KINDS[s.kind]],
+        ['Allowance', s.usage],
+        ['Trains on data', spec(o, 'trains_on_data', yesNo)],
+      ];
+    },
   },
   hosting: {
     group: 'Hosting',
@@ -162,12 +184,15 @@ const definitions: { [C in Category]: Definition<C> } = {
       o.specs.runs.map((r) => ({ slug: slugify(RUNTIMES[r]), label: RUNTIMES[r], phrase: `for ${r === 'static' || r === 'functions' ? RUNTIMES[r].toLowerCase() : RUNTIMES[r]}` })),
     compare: usdPerMonth,
     headline: monthly,
-    cells: ({ specs: s }) => [
-      ['Runs', s.runs.map((r) => RUNTIMES[r]).join(', ')],
-      ['Bandwidth', s.bandwidth_gb === undefined ? 'Unknown' : s.bandwidth_gb === 'unlimited' ? 'Unlimited' : size(s.bandwidth_gb)],
-      ['Sleeps when idle', yesNo(s.sleeps_when_idle)],
-      ['Commercial use', yesNo(s.commercial_use)],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['Runs', s.runs.map((r) => RUNTIMES[r]).join(', ')],
+        ['Bandwidth', spec(o, 'bandwidth_gb', size)],
+        ['Sleeps when idle', spec(o, 'sleeps_when_idle', yesNo)],
+        ['Commercial use', spec(o, 'commercial_use', yesNo)],
+      ];
+    },
   },
   databases: {
     group: 'Backend',
@@ -180,12 +205,15 @@ const definitions: { [C in Category]: Definition<C> } = {
       engine === 'other' ? [] : [{ slug: slugify(ENGINES[engine]), label: ENGINES[engine], phrase: `for ${ENGINES[engine]}` }],
     compare: usdPerMonth,
     headline: monthly,
-    cells: ({ specs: s }) => [
-      ['Engine', ENGINES[s.engine]],
-      ['Storage', orUnknown(s.storage_gb === undefined ? undefined : size(s.storage_gb))],
-      ['Sleeps when idle', yesNo(s.sleeps_when_idle)],
-      ['Backups', yesNo(s.backups)],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['Engine', ENGINES[s.engine]],
+        ['Storage', spec(o, 'storage_gb', size)],
+        ['Sleeps when idle', spec(o, 'sleeps_when_idle', yesNo)],
+        ['Backups', spec(o, 'backups', yesNo)],
+      ];
+    },
   },
   storage: {
     group: 'Backend',
@@ -199,13 +227,16 @@ const definitions: { [C in Category]: Definition<C> } = {
     tie: (o) => amountOf(o.specs.included_gb),
     sortNote: 'Sorted by the monthly cost of storing 100 GB and downloading 100 GB. Request fees are not counted. Free plans with less space come first.',
     headline: (o) => (o.price.period === 'usage' ? { price: money(Math.round(storageCost(o) * 100) / 100), unit: 'a month for 100 GB' } : monthly(o)),
-    cells: ({ specs: s, price }) => [
-      ['Storage included', s.included_gb === undefined ? (price.period === 'usage' ? 'None' : 'Unknown') : s.included_gb === 'unlimited' ? 'Unlimited' : size(s.included_gb)],
-      ['Extra storage', s.stored_per_gb === undefined ? 'Not listed' : `${money(s.stored_per_gb, price.currency)} per GB`],
-      ['Downloads included', s.included_download_gb === undefined ? (price.period === 'usage' ? 'None' : 'Unknown') : s.included_download_gb === 'unlimited' ? 'Unlimited' : size(s.included_download_gb)],
-      ['Extra downloads', s.download_per_gb === undefined ? 'Not listed' : s.download_per_gb === 0 ? 'Free' : `${money(s.download_per_gb, price.currency)} per GB`],
-      ['S3-compatible', yesNo(s.s3_compatible)],
-    ],
+    cells: (o) => {
+      const { price } = o;
+      return [
+        ['Storage included', spec(o, 'included_gb', size)],
+        ['Extra storage', spec(o, 'stored_per_gb', (v) => `${money(v, price.currency)} per GB`)],
+        ['Downloads included', spec(o, 'included_download_gb', size)],
+        ['Extra downloads', spec(o, 'download_per_gb', (v) => (v === 0 ? 'Free' : `${money(v, price.currency)} per GB`))],
+        ['S3-compatible', spec(o, 's3_compatible', yesNo)],
+      ];
+    },
   },
   auth: {
     group: 'Backend',
@@ -219,14 +250,17 @@ const definitions: { [C in Category]: Definition<C> } = {
     tie: (o) => amountOf(o.specs.users_included),
     sortNote: 'Sorted by price, then by users included. Pay-as-you-go offers are placed by the cost of 10,000 users a month.',
     headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_user!, o.price.currency)), unit: 'per user a month' } : monthly(o)),
-    cells: ({ specs: s, price }) => [
-      ['Monthly users', quantity(s.users_included)],
-      ['Extra user', s.extra_per_user === undefined ? 'Not listed' : money(s.extra_per_user, price.currency)],
-      ['Social login', yesNo(s.social_login)],
-      ['Passkeys', yesNo(s.passkeys)],
-      ['Enterprise SSO', s.enterprise_sso ? { included: 'Included', extra: 'Costs extra', none: 'No' }[s.enterprise_sso] : 'Unknown'],
-      ['Own domain', yesNo(s.custom_domain)],
-    ],
+    cells: (o) => {
+      const { price } = o;
+      return [
+        ['Monthly users', spec(o, 'users_included', quantity)],
+        ['Extra user', spec(o, 'extra_per_user', (v) => money(v, price.currency))],
+        ['Social login', spec(o, 'social_login', yesNo)],
+        ['Passkeys', spec(o, 'passkeys', yesNo)],
+        ['Enterprise SSO', spec(o, 'enterprise_sso', (v) => ({ included: 'Included', extra: 'Costs extra', none: 'No' })[v])],
+        ['Own domain', spec(o, 'custom_domain', yesNo)],
+      ];
+    },
   },
   email: {
     group: 'Backend',
@@ -240,13 +274,16 @@ const definitions: { [C in Category]: Definition<C> } = {
     tie: (o) => amountOf(o.specs.emails_per_month),
     sortNote: 'Sorted by price, then by emails included. Pay-as-you-go offers are placed by the cost of 10,000 emails a month.',
     headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_1000!, o.price.currency)), unit: 'per 1,000 emails' } : monthly(o)),
-    cells: ({ specs: s, price }) => [
-      ['Emails a month', quantity(s.emails_per_month)],
-      ['Emails a day', quantity(s.emails_per_day)],
-      ['Extra 1,000', s.extra_per_1000 === undefined ? 'Not listed' : money(s.extra_per_1000, price.currency)],
-      ['Domains', quantity(s.sending_domains)],
-      ['Logs kept', s.log_days === undefined ? 'Unknown' : `${s.log_days} ${s.log_days === 1 ? 'day' : 'days'}`],
-    ],
+    cells: (o) => {
+      const { price } = o;
+      return [
+        ['Emails a month', spec(o, 'emails_per_month', quantity)],
+        ['Emails a day', spec(o, 'emails_per_day', quantity)],
+        ['Extra 1,000', spec(o, 'extra_per_1000', (v) => money(v, price.currency))],
+        ['Domains', spec(o, 'sending_domains', quantity)],
+        ['Logs kept', spec(o, 'log_days', (v) => `${v} ${v === 1 ? 'day' : 'days'}`)],
+      ];
+    },
   },
   ci: {
     group: 'Tools',
@@ -260,13 +297,16 @@ const definitions: { [C in Category]: Definition<C> } = {
     tie: (o) => amountOf(o.specs.minutes_per_month),
     sortNote: 'Sorted by price, then by minutes included. Minutes are for the machine shown; larger ones use them up faster.',
     headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_minute!, o.price.currency)), unit: 'per minute' } : monthly(o)),
-    cells: ({ specs: s, price }) => [
-      ['Minutes a month', quantity(s.minutes_per_month)],
-      ['Machine', s.machine],
-      ['Extra minute', s.extra_per_minute === undefined ? 'Not listed' : money(s.extra_per_minute, price.currency)],
-      ['Jobs at once', quantity(s.concurrent_jobs)],
-      ['Builds on', s.os.map((o) => SYSTEMS[o]).join(', ')],
-    ],
+    cells: (o) => {
+      const { specs: s, price } = o;
+      return [
+        ['Minutes a month', spec(o, 'minutes_per_month', quantity)],
+        ['Machine', s.machine],
+        ['Extra minute', spec(o, 'extra_per_minute', (v) => money(v, price.currency))],
+        ['Jobs at once', spec(o, 'concurrent_jobs', quantity)],
+        ['Builds on', s.os.map((o) => SYSTEMS[o]).join(', ')],
+      ];
+    },
   },
   monitoring: {
     group: 'Tools',
@@ -279,14 +319,17 @@ const definitions: { [C in Category]: Definition<C> } = {
     compare: usdPerMonth,
     sortNote: 'Sorted by price. Plans with the same price are in alphabetical order, because they watch different things.',
     headline: monthly,
-    cells: ({ specs: s }) => [
-      ['Watches', s.watches.map((w) => WATCHES[w]).join(', ')],
-      ['Monitors', s.watches.includes('uptime') || s.watches.includes('cron') ? quantity(s.monitors) : 'None'],
-      ['Checks every', !s.watches.includes('uptime') ? 'No checks' : s.interval_minutes === undefined ? 'Unknown' : `${s.interval_minutes} min`],
-      ['Errors a month', s.watches.includes('errors') ? quantity(s.errors_per_month) : 'None'],
-      ['Logs a month', !s.watches.includes('logs') ? 'None' : s.logs_gb === undefined ? 'Unknown' : s.logs_gb === 'unlimited' ? 'Unlimited' : size(s.logs_gb)],
-      ['History', s.retention_days === undefined ? 'Unknown' : `${s.retention_days} days`],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['Watches', s.watches.map((w) => WATCHES[w]).join(', ')],
+        ['Monitors', s.watches.includes('uptime') || s.watches.includes('cron') ? spec(o, 'monitors', quantity) : NOT_APPLICABLE],
+        ['Checks every', s.watches.includes('uptime') ? spec(o, 'interval_minutes', (v) => `${v} min`) : NOT_APPLICABLE],
+        ['Errors a month', s.watches.includes('errors') ? spec(o, 'errors_per_month', quantity) : NOT_APPLICABLE],
+        ['Logs a month', s.watches.includes('logs') ? spec(o, 'logs_gb', size) : NOT_APPLICABLE],
+        ['History', spec(o, 'retention_days', (v) => `${v} days`)],
+      ];
+    },
   },
   credits: {
     group: 'Credits',
@@ -302,12 +345,15 @@ const definitions: { [C in Category]: Definition<C> } = {
       s.worth ? { price: money(s.worth, price.currency), unit: 'in credits, at most' }
       : s.for === 'students' ? { price: 'Free', unit: 'for students' }
       : { price: 'Credits', unit: 'amount varies' },
-    cells: ({ specs: s }) => [
-      ['For', s.for === 'students' ? 'Students' : 'Startups'],
-      ['Who qualifies', s.eligibility],
-      ['Lasts', s.months === undefined ? 'Unknown' : `${s.months} months`],
-      ['Renewable', yesNo(s.renewable)],
-    ],
+    cells: (o) => {
+      const { specs: s } = o;
+      return [
+        ['For', s.for === 'students' ? 'Students' : 'Startups'],
+        ['Who qualifies', s.eligibility],
+        ['Lasts', spec(o, 'months', (v) => `${v} months`)],
+        ['Renewable', spec(o, 'renewable', yesNo)],
+      ];
+    },
   },
   domains: {
     group: 'Hosting',
@@ -321,12 +367,15 @@ const definitions: { [C in Category]: Definition<C> } = {
     // Renewal decides the real cost, so compare the average year over three years.
     compare: ({ price: p }) => toUsd(((p.amount ?? 0) + 2 * (p.renewal ?? p.amount ?? 0)) / 3, p.currency),
     headline: ({ price: p }) => (p.amount || p.renewal ? { price: money(p.amount ?? 0, p.currency), unit: 'first year' } : { price: 'Free', unit: '' }),
-    cells: ({ specs: s, price }) => [
-      ['Ending', s.tld],
-      ['Renewal', `${money(price.renewal ?? 0, price.currency)} a year`],
-      ['Transfer', s.transfer === undefined ? 'Unknown' : money(s.transfer, price.currency)],
-      ['WHOIS privacy', s.whois_privacy ? { free: 'Free', extra: 'Costs extra', none: 'None' }[s.whois_privacy] : 'Unknown'],
-    ],
+    cells: (o) => {
+      const { specs: s, price } = o;
+      return [
+        ['Ending', s.tld],
+        ['Renewal', `${money(price.renewal ?? 0, price.currency)} a year`],
+        ['Transfer', spec(o, 'transfer', (v) => money(v, price.currency))],
+        ['WHOIS privacy', spec(o, 'whois_privacy', (v) => ({ free: 'Free', extra: 'Costs extra', none: 'None' })[v])],
+      ];
+    },
   },
 };
 
