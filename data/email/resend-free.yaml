@@ -1,0 +1,27 @@
+name: Free
+provider: Resend
+url: https://resend.com/pricing
+summary: Email API for developers, with several domains and a month of logs on the free plan.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 3,000 emails per month, at most 100 per day, 3 domains
+upgrade:
+  name: Pro
+  amount: 20
+  currency: USD
+  period: month
+catches:
+- The 100 emails a day limit is what you reach first, for example on a launch day.
+- You cannot pay for extra emails on the free plan; the next step is Pro at $20 a month.
+sources:
+- https://resend.com/pricing
+verified: 2026-12-26
+specs:
+  emails_per_month: 3000
+  emails_per_day: 100
+  sending_domains: 3
+  log_days: 30

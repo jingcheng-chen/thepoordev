@@ -1,0 +1,17 @@
+name: Email Sending with Workers Paid
+provider: Cloudflare
+url: https://developers.cloudflare.com/email-service/platform/pricing/
+summary: Email sending included in the $5 Workers plan, good if you already pay for it.
+price:
+  amount: 5
+  currency: USD
+  period: month
+catches:
+- On the free Workers plan you can only send to addresses you verified yourself, not to your users.
+- Emails that bounce count toward the 3,000 included.
+sources:
+- https://developers.cloudflare.com/email-service/platform/pricing/
+verified: 2026-12-26
+specs:
+  emails_per_month: 3000
+  extra_per_1000: 0.35

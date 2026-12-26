@@ -1,0 +1,25 @@
+name: Free
+provider: Postmark
+url: https://postmarkapp.com/pricing
+summary: Transactional email with long log history; the free plan is only enough for testing.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 100 emails per month
+upgrade:
+  name: Basic
+  amount: 15
+  currency: USD
+  period: month
+catches:
+- 100 emails is the limit for the whole month, not per day.
+- You cannot pay for extra emails on the free plan; the next step is Basic at $15 a month for 10,000.
+sources:
+- https://postmarkapp.com/pricing
+verified: 2026-12-26
+specs:
+  emails_per_month: 100
+  log_days: 45

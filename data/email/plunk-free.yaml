@@ -1,0 +1,23 @@
+name: Free
+provider: Plunk
+url: https://www.useplunk.com/pricing
+summary: Open-source email platform for transactional and marketing email.
+price:
+  amount: 0
+  currency: EUR
+  period: month
+free_tier:
+  type: forever
+  limits: 1,000 emails per month, unlimited contacts
+upgrade:
+  name: Pay as you grow, €0.001 per email
+  currency: EUR
+  period: usage
+card_required: false
+catches:
+- Every email carries a Plunk badge until you pay.
+sources:
+- https://www.useplunk.com/pricing
+verified: 2026-12-26
+specs:
+  emails_per_month: 1000

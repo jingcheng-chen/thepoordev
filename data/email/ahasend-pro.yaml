@@ -1,0 +1,20 @@
+name: Pro
+provider: AhaSend
+url: https://ahasend.com/pricing
+summary: A cheap step up for a growing app, with 25,000 emails and unlimited domains.
+price:
+  amount: 9
+  currency: EUR
+  period: month
+  tax_included: false
+catches:
+- VAT is added to the listed price.
+- Logs are kept for 14 days at most.
+sources:
+- https://ahasend.com/pricing
+verified: 2026-12-26
+specs:
+  emails_per_month: 25000
+  extra_per_1000: 0.45
+  sending_domains: unlimited
+  log_days: 14

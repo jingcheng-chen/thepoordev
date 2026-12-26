@@ -1,0 +1,28 @@
+name: Free
+provider: Brevo
+url: https://www.brevo.com/pricing/
+summary: Transactional and marketing email in one account, with a high free allowance.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 300 emails per day, about 9,000 per month
+upgrade:
+  name: Starter
+  amount: 9
+  currency: USD
+  period: month
+card_required: false
+catches:
+- The limit is per day, so the 9,000 a month only works if you send evenly.
+- Brevo has to approve your account before you can send.
+- Starter begins at 5,000 emails a month, fewer than the free plan can send in total.
+sources:
+- https://www.brevo.com/pricing/
+- https://www.brevo.com/products/transactional-email/
+verified: 2026-12-26
+specs:
+  emails_per_month: 9000
+  emails_per_day: 300

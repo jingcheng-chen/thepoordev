@@ -1,0 +1,28 @@
+name: Free
+provider: Mailgun
+url: https://www.mailgun.com/pricing/
+summary: Email API with sending and inbound routing for one domain.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 3,000 emails per month, at most 100 per day, 1 domain
+upgrade:
+  name: Basic
+  amount: 15
+  currency: USD
+  period: month
+catches:
+- Logs are kept for 1 day, so you have little time to find out why an email did not arrive.
+- At most 100 emails a day.
+- Only 1 user per account.
+sources:
+- https://www.mailgun.com/pricing/
+verified: 2026-12-26
+specs:
+  emails_per_month: 3000
+  emails_per_day: 100
+  sending_domains: 1
+  log_days: 1

@@ -1,0 +1,21 @@
+name: Hobby
+provider: MailerSend
+url: https://www.mailersend.com/pricing
+summary: Low monthly price for one domain with a few thousand emails.
+price:
+  amount: 7
+  currency: USD
+  period: month
+card_required: true
+catches:
+- Activity is kept for only 24 hours, the same as on the free plan.
+- Only 1 sending domain, and 1,000 API requests a day.
+sources:
+- https://www.mailersend.com/pricing
+- https://www.mailersend.com/help/plans-features-and-limits
+verified: 2026-12-26
+specs:
+  emails_per_month: 5000
+  extra_per_1000: 1.50
+  sending_domains: 1
+  log_days: 1
