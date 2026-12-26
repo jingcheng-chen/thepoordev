@@ -1,0 +1,27 @@
+name: Free
+provider: AhaSend
+url: https://ahasend.com/pricing
+summary: Transactional email priced in euros, with three domains on the free plan.
+price:
+  amount: 0
+  currency: EUR
+  period: month
+free_tier:
+  type: forever
+  limits: 1,000 emails per month, 3 domains
+upgrade:
+  name: Pro
+  amount: 9
+  currency: EUR
+  period: month
+card_required: false
+catches:
+- Extra emails can only be bought on the paid plans.
+- Logs are kept for 7 days at most.
+sources:
+- https://ahasend.com/pricing
+verified: 2026-12-26
+specs:
+  emails_per_month: 1000
+  sending_domains: 3
+  log_days: 7

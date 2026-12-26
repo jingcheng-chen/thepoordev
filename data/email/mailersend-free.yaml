@@ -1,0 +1,30 @@
+name: Free
+provider: MailerSend
+url: https://www.mailersend.com/pricing
+summary: Email API for one domain at very low volume.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 500 emails per month, at most 100 per day, 1 domain
+upgrade:
+  name: Hobby
+  amount: 7
+  currency: USD
+  period: month
+card_required: true
+catches:
+- MailerSend asks for card details even on the free plan, to prevent abuse.
+- Sending pauses at the monthly limit until the next period.
+- Activity is kept for 24 hours.
+sources:
+- https://www.mailersend.com/pricing
+- https://www.mailersend.com/help/plans-features-and-limits
+verified: 2026-12-26
+specs:
+  emails_per_month: 500
+  emails_per_day: 100
+  sending_domains: 1
+  log_days: 1

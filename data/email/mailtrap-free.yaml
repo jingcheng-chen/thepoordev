@@ -1,0 +1,28 @@
+name: Email API Free
+provider: Mailtrap
+url: https://mailtrap.io/pricing/?tab=email-api
+summary: Email API and SMTP with a slightly larger free allowance than most.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 4,000 emails per month, at most 150 per day, 1 domain
+upgrade:
+  name: Basic
+  amount: 15
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Sending stops when you reach the monthly limit.
+- Logs are kept for 3 days.
+sources:
+- https://mailtrap.io/pricing.md
+verified: 2026-12-26
+specs:
+  emails_per_month: 4000
+  emails_per_day: 150
+  sending_domains: 1
+  log_days: 3

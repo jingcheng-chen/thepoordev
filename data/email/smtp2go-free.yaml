@@ -1,0 +1,30 @@
+name: Free
+provider: SMTP2GO
+url: https://www.smtp2go.com/pricing/
+summary: SMTP relay and API for small volumes across a few domains.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1,000 emails per month, at most 200 per day, 5 domains or sender addresses
+upgrade:
+  name: Starter
+  amount: 10
+  currency: USD
+  period: month
+card_required: false
+catches:
+- Until you verify your domain you can send only 25 emails an hour.
+- Emails over the monthly limit are rejected; those over the daily limit wait in a queue.
+- Reports go back 5 days.
+sources:
+- https://www.smtp2go.com/pricing/
+- https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan
+verified: 2026-12-26
+specs:
+  emails_per_month: 1000
+  emails_per_day: 200
+  sending_domains: 5
+  log_days: 5

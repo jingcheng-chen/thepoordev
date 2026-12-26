@@ -1,0 +1,19 @@
+name: SES à la carte
+provider: AWS
+url: https://aws.amazon.com/ses/pricing/
+summary: Pay-as-you-go email with no monthly fee, for apps that can live without a polished dashboard.
+price:
+  currency: USD
+  period: usage
+catches:
+- New accounts start in a sandbox that only sends to addresses you verified, 200 a day, until AWS approves you.
+- Attachments cost $0.12 per GB on top.
+- There is no lasting free allowance; new AWS customers get credits that expire within 12 months.
+sources:
+- https://aws.amazon.com/ses/pricing/
+- https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html
+- https://docs.aws.amazon.com/ses/latest/dg/quotas.html
+verified: 2026-12-26
+specs:
+  extra_per_1000: 0.10
+  sending_domains: 10000
