@@ -42,14 +42,14 @@ Git shows that a number changed, but not whether the provider changed it or we f
 ```yaml
 history:
   - date: 2027-01-10
-    kind: price-up      # price-up, price-down, limits-cut, limits-raised, ended or correction
+    kind: price-up      # price-up, price-down, limits-cut, limits-raised, changed or correction
     before: $5 a month
     after: $7 a month
 ended: 2027-01-10       # the offer is gone; keep the file instead of deleting it
 ```
 
 - Leave ended offers out of listings, counts, `npm run stale` and `npm run links`.
-- Add `npm run changes -- <base>`: it fails when `price`, `free_tier` or `specs` differ from the base commit and there is no new `history` entry. Filling in a field that was missing is allowed. Run it on pull requests in `check.yml`; the `links` job already fetches full git history.
+- Add `npm run changes -- <base>`: it fails when `price`, `free_tier` or `specs` differ from the base commit and there is no new `history` entry. Filling in a field that was missing is allowed. Run it on pull requests in `check.yml`; its second job already fetches full git history.
 
 **Done when** a test PR that changes a price fails without an entry and passes with one, and an offer with `ended` disappears from its category page.
 
@@ -111,7 +111,7 @@ parts:
 
 ### 8. "What changed" page and RSS
 
-Build `/changes/` and `/changes/rss.xml` from `history`, newest first, leaving out corrections. Show the same entries in each offer's details. History starts now, so link the page from the menu only once it has 5 entries.
+Build `/changes/` and `/changes/rss.xml` from `history` and `ended`, newest first, leaving out corrections. Show the same entries in each offer's details. History starts now, so link the page from the menu only once it has 5 entries.
 
 **Done when** a sample entry shows on the page, in the offer and in a valid feed, and a correction shows in none of them.
 

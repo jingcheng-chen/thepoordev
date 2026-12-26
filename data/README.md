@@ -30,6 +30,12 @@ catches:                       # what would surprise someone later; [] if you fo
 sources:                       # official pages where every number can be checked
   - https://example.com/pricing
 verified: 2026-12-26           # the day you checked the numbers
+history:                       # only when something changed after the offer was listed
+  - date: 2027-01-10           # the day it changed or, if unknown, the day you noticed
+    kind: price-up             # price-up, price-down, limits-cut, limits-raised, changed or correction
+    before: $5 a month
+    after: $7 a month
+ended: 2027-03-01              # only when the offer is gone; keep the file instead of deleting it
 specs: {}                      # depends on the category, see below
 ```
 
@@ -38,6 +44,12 @@ specs: {}                      # depends on the category, see below
 A paid plan with a free tier is best as one file for the free plan (`amount: 0`), plus a second file for the paid plan if that is also cheap enough to list.
 
 **Leave out what you cannot confirm.** A missing optional field shows as "unknown"; a guess is worse.
+
+## When something changes
+
+Any change to `price`, `free_tier` or `specs` needs a new `history` entry, so readers can see what the provider did. Use `kind: correction` when the provider changed nothing and our file was wrong, and `kind: changed` when it is neither clearly better nor worse. Filling in a field that was missing needs no entry, except `price.renewal` and `price.commitment_months`, because leaving those out means there is nothing to declare.
+
+An offer with `ended` disappears from the site and the checks skip its links and age.
 
 ## Specs by category
 

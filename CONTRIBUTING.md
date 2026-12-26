@@ -21,6 +21,14 @@ npm run validate
 npm run dev        # http://localhost:4321
 ```
 
+## Update an offer
+
+- **The price or a limit changed:** edit the numbers and add a `history` entry with the old and new value.
+- **Our file was wrong:** do the same with `kind: correction`.
+- **The offer is gone:** set `ended` to the day it stopped. Keep the file.
+
+`npm run changes -- main` tells you if an entry is missing.
+
 ## What gets accepted
 
 - It is cheap or free compared with the alternatives, and an ordinary developer can sign up for it.

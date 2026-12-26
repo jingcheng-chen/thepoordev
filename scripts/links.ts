@@ -12,7 +12,8 @@ const files = process.argv.length > 2 ? args : globSync('data/*/*.yaml');
 
 const usedIn = new Map<string, string[]>();
 for (const file of files) {
-  const offer = parse(readFileSync(file, 'utf8')) as { url: string; sources: string[] };
+  const offer = parse(readFileSync(file, 'utf8')) as { url: string; sources: string[]; ended?: string };
+  if (offer.ended) continue;
   for (const url of new Set([offer.url, ...offer.sources])) usedIn.set(url, [...(usedIn.get(url) ?? []), file]);
 }
 

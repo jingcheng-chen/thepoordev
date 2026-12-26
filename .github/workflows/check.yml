@@ -27,8 +27,8 @@ jobs:
       - run: npx astro check
       - run: npm run build
 
-  links:
-    name: Links in changed offers
+  offers:
+    name: Changed offers
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -40,6 +40,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Check that changes are written down
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: npm run changes -- "$BASE"
       - name: Check links
         env:
           BASE: ${{ github.event.pull_request.base.sha }}

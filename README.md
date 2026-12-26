@@ -18,6 +18,7 @@ Each offer is one YAML file in [`data/`](data). [Astro](https://astro.build) tur
 | `npm run validate` | Check the data files |
 | `npm run check` | Check the data and the types |
 | `npm run build` | Build the site into `dist/` |
+| `npm run changes -- main` | Check that changed prices and limits are written down in `history` |
 | `npm run links` | Test every link in the data |
 | `npm run stale` | List offers not checked for 90 days |
 
