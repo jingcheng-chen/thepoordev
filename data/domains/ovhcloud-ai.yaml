@@ -9,7 +9,7 @@ price:
   renewal: 130.79
   commitment_months: 24
 catches:
-- You register and renew for at least two years at a time.
+- 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'Only the first year costs $77.39. The second is counted here at the renewal price of $130.79, because OVHcloud does not show a two-year total.'
 - 'A transfer is listed at $143.56 for the first year. The second is counted at the renewal price.'
 sources:

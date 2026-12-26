@@ -9,7 +9,7 @@ price:
   renewal: 99.99
   commitment_months: 24
 catches:
-- 'You register and renew for at least two years at a time.'
+- 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
 - 'The lower $94.99 price needs the Discount Program.'
 - 'A transfer is not guaranteed to extend the domain.'
 not_stated: [whois_privacy]
