@@ -35,7 +35,7 @@ npm run dev        # http://localhost:4321
 - Every number can be confirmed on an official page listed under `sources`. Reviews and comparison sites do not count.
 - The catches are honest: renewal price, up-front payment, card required, sleeps when idle, hard limits.
 - No affiliate, referral, coupon or tracking links.
-- Leave out a field you cannot confirm. "Unknown" is better than a guess.
+- Never guess. Leave out a field you cannot confirm, and [say why](data/README.md#missing-values) if you know.
 - Your own company's offer is welcome under the same rules. Say in the pull request that you work there.
 
 A category or region page is published once it has at least 4 offers from 3 providers.

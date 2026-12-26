@@ -34,6 +34,7 @@ const isoDate = z.preprocess(
 const amount = z.number().nonnegative();
 const positive = z.number().positive();
 const limit = z.union([positive, z.literal('unlimited')]);
+const allowance = z.union([amount, z.literal('unlimited')]);
 const text = z.string().trim().min(1);
 
 const location = z.strictObject({
@@ -101,6 +102,10 @@ const base = {
   availability: z.enum(['limited', 'sold-out']).optional(),
   /** What would surprise someone after signing up. Write at least one, or [] if you looked and found none. */
   catches: z.array(text.max(240)).max(6),
+  /** Fields left out because the provider's own pages do not say. A field that is left out and not listed has not been looked up. */
+  not_stated: z.array(text).min(1).optional(),
+  /** Fields left out because they make no sense for this offer, such as the price of extra use when you cannot buy more. */
+  not_applicable: z.array(text).min(1).optional(),
   /** Official pages where the price and specs can be checked. */
   sources: z.array(url).min(1),
   /** The day a person or agent last checked every number here against the sources. */
@@ -169,10 +174,10 @@ const specs = {
   }),
   /** Object storage. Prices are per GB, in price.currency. */
   storage: z.strictObject({
-    /** Covered by the price, or by the free allowance of a pay-as-you-go offer. */
-    included_gb: limit.optional(),
-    included_download_gb: limit.optional(),
-    /** Beyond what is included, per month. Leave out when you cannot buy more. */
+    /** Covered by the price, or by the free allowance of a pay-as-you-go offer. 0 when nothing is. */
+    included_gb: allowance.optional(),
+    included_download_gb: allowance.optional(),
+    /** Beyond what is included, per month. Not applicable when you cannot buy more. */
     stored_per_gb: amount.optional(),
     download_per_gb: amount.optional(),
     /** The least a pay-as-you-go account is billed per month. */
@@ -182,7 +187,7 @@ const specs = {
   auth: z.strictObject({
     /** Monthly active users covered by the price. */
     users_included: limit.optional(),
-    /** Per extra monthly active user, in price.currency. Leave out when you cannot buy more. */
+    /** Per extra monthly active user, in price.currency. Not applicable when you cannot buy more. */
     extra_per_user: positive.optional(),
     social_login: z.boolean().optional(),
     passkeys: z.boolean().optional(),
@@ -195,7 +200,7 @@ const specs = {
   email: z.strictObject({
     emails_per_month: limit.optional(),
     emails_per_day: limit.optional(),
-    /** Per 1,000 emails beyond what is included, in price.currency. Leave out when you cannot buy more. */
+    /** Per 1,000 emails beyond what is included, in price.currency. Not applicable when you cannot buy more. */
     extra_per_1000: positive.optional(),
     sending_domains: limit.optional(),
     log_days: positive.optional(),
@@ -205,7 +210,7 @@ const specs = {
     /** The machine that the minutes and the rate below are for, such as "2 vCPU Linux". */
     machine: text.max(40),
     minutes_per_month: limit.optional(),
-    /** Beyond what is included, in price.currency. Leave out when you cannot buy more on this plan. */
+    /** Beyond what is included, in price.currency. Not applicable when you cannot buy more on this plan. */
     extra_per_minute: positive.optional(),
     /** Systems you can build on with this plan, even if they use up the minutes faster. */
     os: z.array(z.enum(['linux', 'windows', 'macos'])).min(1),
@@ -227,9 +232,9 @@ const specs = {
     for: z.enum(['students', 'startups']),
     /** Who can get it, in one line. */
     eligibility: text.max(200),
-    /** The most you can get without an investor, in price.currency. Leave out when it is not a sum of money or not published. */
+    /** The most you can get without an investor, in price.currency. Not applicable when it is not a sum of money. */
     worth: positive.optional(),
-    /** How long the credit or the free plan lasts. */
+    /** How long the credit or the free plan lasts. Not applicable when it does not end. */
     months: positive.optional(),
     /** Can you get it again while you still qualify? */
     renewable: z.boolean().optional(),
@@ -242,45 +247,77 @@ const specs = {
   }),
 } as const;
 
-const priced = <T extends { price: z.infer<typeof price> }>(schema: z.ZodType<T>) =>
+/** Leaving these out means "nothing to declare", so they are never missing. */
+const DECLARED = ['model_by', 'monthly_minimum'];
+const OPTIONAL_LOCATIONS: Category[] = ['hosting', 'databases', 'storage'];
+
+/** Fields that may be listed under not_stated or not_applicable. */
+export const gapFields = (category: Category): string[] => [
+  ...Object.entries(specs[category].shape).filter(([name, field]) => field.safeParse(undefined).success && !DECLARED.includes(name)).map(([name]) => name),
+  'card_required',
+  'tax_included',
+  ...(OPTIONAL_LOCATIONS.includes(category) ? ['locations'] : []),
+];
+
+interface Common {
+  price: z.infer<typeof price>;
+  specs: object;
+  not_stated?: string[] | undefined;
+  not_applicable?: string[] | undefined;
+}
+
+/** Checks that hold in every category. */
+const checked = <T extends Common>(category: Category, schema: z.ZodType<T>) =>
   schema.superRefine((offer, ctx) => {
     if (offer.price.period !== 'usage' && offer.price.amount === undefined) {
       ctx.addIssue({ code: 'custom', path: ['price', 'amount'], message: 'is required unless period is "usage"' });
     }
+    const allowed = gapFields(category);
+    const filled: object = { ...offer, ...offer.price, ...offer.specs };
+    const seen = new Set<string>();
+    for (const list of ['not_stated', 'not_applicable'] as const) {
+      for (const field of offer[list] ?? []) {
+        const fail = (message: string) => ctx.addIssue({ code: 'custom', path: [list], message: `${field} ${message}` });
+        if (!allowed.includes(field)) fail(`cannot be listed here; use one of: ${allowed.join(', ')}`);
+        else if (field in filled) fail('has a value, so remove it from the list or remove the value');
+        if (seen.has(field)) fail('is listed twice');
+        seen.add(field);
+      }
+    }
   });
 
 /** A pay-as-you-go offer needs its rates, or it would be compared as if it were free. */
-const rated = <T extends { price: z.infer<typeof price>; specs: object }>(fields: string[], schema: z.ZodType<T>) =>
-  priced(schema).superRefine((offer, ctx) => {
+const rated = <T extends Common>(category: Category, fields: string[], schema: z.ZodType<T>) =>
+  checked(category, schema).superRefine((offer, ctx) => {
     for (const field of offer.price.period === 'usage' ? fields : []) {
       if (!(field in offer.specs)) ctx.addIssue({ code: 'custom', path: ['specs', field], message: 'is required when period is "usage"' });
     }
   });
 
 export const schemas = {
-  vps: priced(
+  vps: checked('vps',
     z.strictObject({ ...base, locations: z.array(location).min(1), specs: specs.vps }),
   ),
-  'ai-api': priced(z.strictObject({ ...base, specs: specs['ai-api'] })),
-  'ai-subscriptions': priced(z.strictObject({ ...base, specs: specs['ai-subscriptions'] })),
-  hosting: priced(
+  'ai-api': checked('ai-api', z.strictObject({ ...base, specs: specs['ai-api'] })),
+  'ai-subscriptions': checked('ai-subscriptions', z.strictObject({ ...base, specs: specs['ai-subscriptions'] })),
+  hosting: checked('hosting',
     z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.hosting }),
   ),
-  databases: priced(
+  databases: checked('databases',
     z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.databases }),
   ),
-  storage: rated(['stored_per_gb', 'download_per_gb'], z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.storage })),
-  auth: rated(['extra_per_user'], z.strictObject({ ...base, specs: specs.auth })),
-  email: rated(['extra_per_1000'], z.strictObject({ ...base, specs: specs.email })),
-  ci: rated(['extra_per_minute'], z.strictObject({ ...base, specs: specs.ci })),
-  monitoring: priced(z.strictObject({ ...base, specs: specs.monitoring })),
-  credits: priced(
+  storage: rated('storage', ['stored_per_gb', 'download_per_gb'], z.strictObject({ ...base, locations: z.array(location).optional(), specs: specs.storage })),
+  auth: rated('auth', ['extra_per_user'], z.strictObject({ ...base, specs: specs.auth })),
+  email: rated('email', ['extra_per_1000'], z.strictObject({ ...base, specs: specs.email })),
+  ci: rated('ci', ['extra_per_minute'], z.strictObject({ ...base, specs: specs.ci })),
+  monitoring: checked('monitoring', z.strictObject({ ...base, specs: specs.monitoring })),
+  credits: checked('credits',
     z
       .strictObject({ ...base, specs: specs.credits })
       .refine((o) => o.price.amount === 0, { path: ['price', 'amount'], message: 'must be 0 for credits' })
       .refine((o) => o.free_tier !== undefined, { path: ['free_tier'], message: 'is required for credits: say what you get' }),
   ),
-  domains: priced(
+  domains: checked('domains',
     z.strictObject({ ...base, specs: specs.domains }).refine((o) => o.price.renewal !== undefined, {
       path: ['price', 'renewal'],
       message: 'is required for domains, even when it equals the first year',

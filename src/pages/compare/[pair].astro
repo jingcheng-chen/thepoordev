@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ComparisonLinks from '../../components/ComparisonLinks.astro';
-import { categoryInfo, getAll, lastVerified, REPO, type Item } from '../../lib/categories';
+import { categoryInfo, gap, getAll, NOT_APPLICABLE, NOT_CHECKED, lastVerified, REPO, type Item } from '../../lib/categories';
 import { changesTo } from '../../lib/changes';
 import { comparisonLinks, comparisonProblems, comparisonSlug, readComparisons } from '../../lib/comparisons';
 import { longDate, monthYear } from '../../lib/dates';
@@ -35,12 +35,12 @@ const rows: [label: string, values: (string | string[] | undefined)[]][] = [
   ['Free limits', sides.map((s) => s.offer.free_tier?.limits)],
   ...sides[0]!.cells.map(([label], i): (typeof rows)[number] => [label, sides.map((s) => s.cells[i]![1])]),
   ['Next paid plan', sides.map((s) => upgradePrice(s.offer))],
-  ['Payment card', sides.map(({ offer: { card_required: card } }) => (card === undefined ? undefined : card ? 'Required' : 'Not needed'))],
+  ['Payment card', sides.map(({ offer, offer: { card_required: card } }) => (card === undefined ? gap(offer, 'card_required') : card ? 'Required' : 'Not needed'))],
   ['Catches', sides.map((s) => s.offer.catches)],
   ['What changed', sides.map((s) => changesTo(category, s.id, s.offer).map((c) => `${longDate(c.date)}: ${c.label.toLowerCase()}. ${c.text}.`))],
   ['Checked', sides.map((s) => longDate(s.offer.verified))],
 ];
-const shown = rows.filter(([, values]) => values.some((v) => v?.length));
+const shown = rows.filter(([, values]) => values.some((v) => v?.length && v !== NOT_CHECKED && v !== NOT_APPLICABLE));
 ---
 <Base
   title={`${title}: ${free ? 'free plans' : 'prices'} compared, ${monthYear(checked)}`}
@@ -61,7 +61,7 @@ const shown = rows.filter(([, values]) => values.some((v) => v?.length));
         {shown.map(([label, values]) => (
           <tr>
             <th scope="row">{label}</th>
-            {values.map((v) => <td>{Array.isArray(v) ? (v.length > 0 ? <ul>{v.map((x) => <li>{x}</li>)}</ul> : 'None found') : (v ?? 'Not stated')}</td>)}
+            {values.map((v) => <td>{Array.isArray(v) ? (v.length > 0 ? <ul>{v.map((x) => <li>{x}</li>)}</ul> : 'None found') : (v ?? NOT_APPLICABLE)}</td>)}
           </tr>
         ))}
         <tr>

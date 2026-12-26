@@ -15,6 +15,8 @@ sources:
 - https://storj.dev/dcs/api/s3/s3-compatible-gateway
 verified: 2026-12-26
 specs:
+  included_gb: 0
+  included_download_gb: 0
   stored_per_gb: 0.007
   download_per_gb: 0.007
   monthly_minimum: 5
