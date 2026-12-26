@@ -16,16 +16,16 @@ Written 2026-12-26 against `main` at `748f0cd` (143 offers, 6 categories). Each 
 | 8 | "What changed" page and RSS | 1 | 2 to 7 |
 | 9 | The other stacks | 3 to 7 | 10 |
 | 10 | Head-to-head pages | 6 | 9 |
-| Weekly | Price re-check (a scheduled task, not a PR) | 1, decision A | everything |
+| Weekly | Price re-check (a scheduled task, not a PR) | 1 | everything |
 | 11 | Later: CI minutes and monitoring | 9 | 12 |
-| 12 | Later: student and startup credits | 9, decision B | 11 |
+| 12 | Later: student and startup credits | 9 | 11 |
 
 Steps 1 and 2 go first because they change the shared files (`schema.ts`, `categories.ts`). After that, the offer steps only touch their own folder in `data/`.
 
-## Decisions for Chen
+## Who decides
 
-- **A. Who merges?** Recommended: Claude merges PRs that only change files in `data/` once checks pass, including the weekly re-check. Chen approves site changes and community PRs. Until this is decided, Chen merges everything.
-- **B. Do student and startup credits belong here?** Today's rule is that "an ordinary developer can sign up". Recommended: list student offers and startup programs with open applications, on their own page, and leave out those that need an investor or a referral. Not needed until step 12.
+- **Merging:** Chen decided on 2026-12-26 that Claude owns the project and merges PRs without waiting for a review. Merge only when every check passes. Check community PRs against their sources first.
+- **Student and startup credits (step 12):** today's rule is that "an ordinary developer can sign up". The default is to list student offers and startup programs with open applications, and leave out those that need an investor or a referral.
 
 ## Every step is done when
 
@@ -136,7 +136,7 @@ A scheduled Claude task every Monday, after `freshness.yml` updates its issue:
 1. Re-check the 15 oldest offers (`npm run stale 0`), anything in the freshness issue, and AI prices older than 30 days, since those change fastest. Fifteen a week keeps about 190 offers inside the 90-day limit; raise it as the list grows.
 2. Refresh `data/fx.yaml` when it is over 30 days old.
 3. Open one PR with new `verified` dates and `history` entries. If a page cannot be read, leave its date alone and say so.
-4. Review community PRs against their sources and report to Chen.
+4. Review community PRs against their sources.
 
 **Done when** the first run has produced a PR that passes the checks.
 
