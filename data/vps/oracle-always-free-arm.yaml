@@ -1,0 +1,73 @@
+name: Always Free Arm (Ampere A1)
+provider: Oracle Cloud
+url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+summary: A free Arm server with 12 GB of memory, large enough for several small apps or containers.
+price: { amount: 0, currency: USD, period: month }
+free_tier:
+  type: forever
+  limits: 1,500 OCPU hours and 9,000 GB hours per month (2 OCPUs and 12 GB of memory), 200 GB of block storage and 10 TB of outbound transfer
+card_required: true
+availability: limited
+catches:
+  - Creating a server can fail with an "out of host capacity" error when the home region has no free capacity.
+  - Oracle may reclaim an idle server. For a server to count as idle, CPU use at the 95th percentile must be below 20% for 7 days, along with low network and memory use.
+  - Free servers only run in the home region, which cannot be changed after sign-up.
+  - The 200 GB of storage is shared by all servers in the account, including the free AMD ones.
+  - Most users need a credit card and a mobile phone number to sign up.
+sources:
+  - https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+  - https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm
+  - https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingregions.htm
+  - https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm
+verified: 2026-12-26
+locations:
+  - { country: US, city: Ashburn }
+  - { country: US, city: Chicago }
+  - { country: US, city: Phoenix }
+  - { country: US, city: San Jose }
+  - { country: CA, city: Montreal }
+  - { country: CA, city: Toronto }
+  - { country: MX, city: Queretaro }
+  - { country: MX, city: Monterrey }
+  - { country: BR, city: São Paulo }
+  - { country: BR, city: Vinhedo }
+  - { country: CL, city: Santiago }
+  - { country: CL, city: Valparaiso }
+  - { country: GB, city: London }
+  - { country: GB, city: Newport }
+  - { country: FR, city: Paris }
+  - { country: FR, city: Marseille }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: IT, city: Milan }
+  - { country: IT, city: Turin }
+  - { country: ES, city: Madrid }
+  - { country: SE, city: Stockholm }
+  - { country: CH, city: Zurich }
+  - { country: IL, city: Jerusalem }
+  - { country: SA, city: Riyadh }
+  - { country: SA, city: Jeddah }
+  - { country: AE, city: Abu Dhabi }
+  - { country: AE, city: Dubai }
+  - { country: ZA, city: Johannesburg }
+  - { country: IN, city: Mumbai }
+  - { country: IN, city: Hyderabad }
+  - { country: SG, city: Singapore }
+  - { country: ID, city: Batam }
+  - { country: MY, city: Kulai }
+  - { country: JP, city: Tokyo }
+  - { country: JP, city: Osaka }
+  - { country: KR, city: Seoul }
+  - { country: AU, city: Sydney }
+  - { country: AU, city: Melbourne }
+  - { country: CO, city: Bogota }
+  - { country: RS, city: Jovanovac }
+  - { country: MA, city: Casablanca }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: arm
+  ram_gb: 12
+  disk_gb: 200
+  traffic_tb: 10
+  ipv4: included

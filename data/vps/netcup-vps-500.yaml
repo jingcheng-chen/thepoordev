@@ -1,0 +1,32 @@
+name: VPS 500 G12.5
+provider: netcup
+url: https://www.netcup.com/en/server/vps/vps-500-g12-iv-12m
+summary: "General-purpose x86 server with 4 GB of RAM for people who can commit for two years."
+price:
+  amount: 7.03
+  currency: EUR
+  period: month
+  commitment_months: 24
+  tax_included: true
+catches:
+  - "The contract runs for at least 24 months and is billed for 24 months at a time."
+  - "A month-to-month contract costs 2.47 EUR more per month."
+  - "At this price netcup picks the European country; choosing a specific site costs 1.04 EUR more per month."
+  - "Speed drops to 200 Mbps while average traffic over 24 hours is above 2 TB."
+sources:
+  - https://www.netcup.com/en/server/vps/vps-500-g12-iv-12m
+  - https://www.netcup.com/en/server/vps/vps-250-g11s-iv
+verified: 2026-12-26
+locations:
+  - { country: DE }
+  - { country: AT }
+  - { country: NL }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 4
+  disk_gb: 64
+  disk_type: ssd
+  port_mbps: 2500
+  ipv4: included

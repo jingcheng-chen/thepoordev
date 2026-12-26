@@ -1,0 +1,30 @@
+name: CAX11
+provider: Hetzner
+url: https://www.hetzner.com/cloud/cost-optimized
+summary: "Small Arm cloud server with 4 GB of RAM and a large traffic allowance, billed by the hour up to a monthly cap."
+price:
+  amount: 6.49
+  currency: EUR
+  period: month
+  commitment_months: 1
+  tax_included: false
+availability: sold-out
+catches:
+  - "New servers could not be ordered when this was checked; Hetzner marks the product as currently unavailable."
+  - "It uses an Arm processor, so software must be available for arm64."
+sources:
+  - https://www.hetzner.com/cloud/cost-optimized
+  - https://www.hetzner.com/cloud/
+verified: 2026-12-26
+locations:
+  - { country: DE, city: Nuremberg }
+  - { country: FI, city: Helsinki }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: arm
+  ram_gb: 4
+  disk_gb: 40
+  disk_type: nvme
+  traffic_tb: 20
+  ipv4: included

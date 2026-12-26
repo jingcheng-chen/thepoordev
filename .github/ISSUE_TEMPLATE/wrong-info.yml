@@ -1,0 +1,21 @@
+name: Report wrong or old information
+description: A price changed, a plan is gone, or a catch is missing.
+title: 'Wrong info: '
+labels: [wrong info]
+body:
+  - type: input
+    id: offer
+    attributes:
+      label: Which offer?
+      placeholder: Example Cloud, Starter
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what is right?
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Official page that shows it
+      placeholder: https://example.com/pricing

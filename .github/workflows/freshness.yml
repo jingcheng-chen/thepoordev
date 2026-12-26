@@ -1,0 +1,46 @@
+name: Freshness
+
+# Every Monday: test all links, list offers not checked for 90 days, and keep one open issue up to date.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build the report
+        env:
+          REPORT_FILE: report.md
+        run: |
+          touch report.md
+          npm run stale
+          npm run links || true
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Offers to check again
+        run: |
+          number=$(gh issue list --state open --label freshness --json number --jq '.[0].number // empty')
+          if [ ! -s report.md ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "Everything is up to date."; fi
+            exit 0
+          fi
+          gh label create freshness --color ffd400 --description "Offers to check again" --force
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --label freshness --body-file report.md
+          fi

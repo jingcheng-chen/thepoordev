@@ -1,0 +1,15 @@
+---
+import Listing from '../../components/Listing.astro';
+import { facetPages, getAll } from '../../lib/categories';
+
+export async function getStaticPaths() {
+  return (await getAll()).flatMap(({ category, items: allItems }) =>
+    facetPages(allItems).map(({ facet, items }) => ({
+      params: { category, facet: facet.slug },
+      props: { category, facet, items, allItems },
+    })),
+  );
+}
+const { category, facet, items, allItems } = Astro.props;
+---
+<Listing category={category} facet={facet} items={items} allItems={allItems} />

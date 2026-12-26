@@ -1,0 +1,9 @@
+// Cloudflare Workers static assets: no server code, only the files in dist/.
+{
+  "name": "thepoordev",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

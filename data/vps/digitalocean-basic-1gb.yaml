@@ -1,0 +1,32 @@
+name: Basic Droplet 1 GB
+provider: DigitalOcean
+url: https://www.digitalocean.com/pricing/droplets
+summary: A small general-purpose server for one light web app or API.
+price: { amount: 6, currency: USD, period: month }
+catches:
+  - Outbound transfer is limited to 1,000 GiB per month.
+  - The Atlanta, Richmond, Kansas City and Memphis regions do not offer this plan's Regular CPU type.
+sources:
+  - https://www.digitalocean.com/pricing/droplets
+  - https://docs.digitalocean.com/products/droplets/details/availability/
+  - https://docs.digitalocean.com/platform/regional-availability/
+verified: 2026-12-26
+locations:
+  - { country: US, city: New York City }
+  - { country: US, city: San Francisco }
+  - { country: CA, city: Toronto }
+  - { country: GB, city: London }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: SG, city: Singapore }
+  - { country: IN, city: Bangalore }
+  - { country: AU, city: Sydney }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 25
+  disk_type: ssd
+  traffic_tb: 1
+  ipv4: included

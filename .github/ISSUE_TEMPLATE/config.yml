@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add it yourself with a pull request
+    url: https://github.com/jingcheng-chen/thepoordev/blob/main/CONTRIBUTING.md
+    about: One small file per offer. Usually the fastest way.

@@ -1,0 +1,47 @@
+name: Nanode 1 GB
+provider: Akamai (Linode)
+url: https://www.akamai.com/cloud/pricing/cpu
+summary: A small general-purpose server with 1 TB of traffic and many locations.
+price: { amount: 5, currency: USD, period: month }
+catches:
+  - Outbound traffic above the allowance costs $0.005 per GB.
+  - Jakarta and São Paulo have different prices, so they are not listed here.
+  - Washington, D.C. does not accept new customers, and Paris, Madrid and Melbourne have limited availability, so they are not listed here.
+sources:
+  - https://www.akamai.com/cloud/pricing/cpu
+  - https://www.akamai.com/why-akamai/global-infrastructure/availability
+  - https://techdocs.akamai.com/cloud-computing/docs/how-to-choose-a-data-center
+  - https://techdocs.akamai.com/cloud-computing/docs/shared-cpu-compute-instances
+  - https://techdocs.akamai.com/cloud-computing/docs/create-a-compute-instance
+verified: 2026-12-26
+locations:
+  - { country: US, city: Atlanta }
+  - { country: US, city: Chicago }
+  - { country: US, city: Dallas }
+  - { country: US, city: Fremont }
+  - { country: US, city: Los Angeles }
+  - { country: US, city: Miami }
+  - { country: US, city: Newark }
+  - { country: US, city: Seattle }
+  - { country: CA, city: Toronto }
+  - { country: SE, city: Stockholm }
+  - { country: NL, city: Amsterdam }
+  - { country: IT, city: Milan }
+  - { country: GB, city: London }
+  - { country: DE, city: Frankfurt }
+  - { country: SG, city: Singapore }
+  - { country: JP, city: Osaka }
+  - { country: JP, city: Tokyo }
+  - { country: IN, city: Chennai }
+  - { country: IN, city: Mumbai }
+  - { country: AU, city: Sydney }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 25
+  disk_type: ssd
+  traffic_tb: 1
+  port_mbps: 1000
+  ipv4: included

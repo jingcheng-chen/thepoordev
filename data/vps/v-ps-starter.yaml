@@ -1,0 +1,39 @@
+name: Cloud KVM Starter
+provider: V.PS
+url: https://v.ps/products/cloud-kvm-vps/
+summary: A small monthly VPS with the same price in Hong Kong, Japan, Sydney and several European cities.
+price:
+  amount: 6.95
+  currency: EUR
+  period: month
+  commitment_months: 1
+catches:
+  - The same plan costs €8.95 per month in San Jose, and it is not offered in Singapore.
+  - Storage is NVMe in Tokyo, Osaka, Hong Kong, Amsterdam and Frankfurt, but SSD in Sydney, London, Düsseldorf and Warsaw.
+  - If you use up the monthly traffic, the VPS is suspended until the end of the month unless you buy more bandwidth.
+sources:
+  - https://v.ps/faq/
+  - https://v.ps/products/cloud-kvm-vps/
+  - https://v.ps/locations/hong-kong/
+  - https://v.ps/locations/tokyo/
+verified: 2026-12-26
+locations:
+  - { country: HK, city: Hong Kong }
+  - { country: JP, city: Tokyo }
+  - { country: JP, city: Osaka }
+  - { country: AU, city: Sydney }
+  - { country: NL, city: Amsterdam }
+  - { country: DE, city: Frankfurt }
+  - { country: DE, city: Düsseldorf }
+  - { country: GB, city: London }
+  - { country: PL, city: Warsaw }
+  - { country: EE, city: Tallinn }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 20
+  traffic_tb: 1
+  port_mbps: 1000
+  ipv4: included

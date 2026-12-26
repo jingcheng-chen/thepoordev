@@ -1,0 +1,39 @@
+name: Starter 1 GB
+provider: UpCloud
+url: https://upcloud.com/global/solutions/starter-plans/
+summary: A small server for development, self-hosted tools and small sites, with many European locations.
+price: { amount: 3.5, currency: USD, period: month, tax_included: false }
+catches:
+  - Each customer can run at most five servers on the 1 GB Starter plan.
+  - Servers are billed even while they are shut down.
+  - Outbound traffic has no charge, but a Fair Transfer Policy applies.
+  - Starter plans run on previous-generation hardware.
+sources:
+  - https://upcloud.com/global/solutions/starter-plans/
+  - https://upcloud.com/docs/products/cloud-servers/availability/
+  - https://upcloud.com/docs/changelog/2026-04-15-starter-premium-servers/
+  - https://upcloud.com/docs/products/cloud-servers/configurations/
+verified: 2026-12-26
+locations:
+  - { country: FI, city: Helsinki }
+  - { country: SE, city: Stockholm }
+  - { country: DK, city: Copenhagen }
+  - { country: "NO", city: Stavanger }
+  - { country: DE, city: Frankfurt }
+  - { country: NL, city: Amsterdam }
+  - { country: PL, city: Warsaw }
+  - { country: ES, city: Madrid }
+  - { country: GB, city: London }
+  - { country: US, city: New York }
+  - { country: US, city: Chicago }
+  - { country: US, city: San Jose }
+  - { country: SG, city: Singapore }
+  - { country: AU, city: Sydney }
+specs:
+  vcpu: 1
+  cpu: shared
+  arch: x86
+  ram_gb: 1
+  disk_gb: 10
+  port_mbps: 250
+  ipv4: included

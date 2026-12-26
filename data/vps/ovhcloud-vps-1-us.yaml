@@ -1,0 +1,27 @@
+name: VPS-1 (US)
+provider: OVHcloud
+url: https://us.ovhcloud.com/vps/
+summary: "NVMe server in the United States with 4 GB of RAM, unlimited traffic and a weekly backup included."
+price:
+  amount: 4.54
+  currency: USD
+  period: month
+catches:
+  - "The price is shown as a starting price, and the page does not say which contract length it needs."
+  - "The page does not say whether tax is included."
+sources:
+  - https://us.ovhcloud.com/vps/
+  - https://www.ovhcloud.com/en/vps/vps-usa/
+verified: 2026-12-26
+locations:
+  - { country: US }
+specs:
+  vcpu: 2
+  cpu: shared
+  arch: x86
+  ram_gb: 4
+  disk_gb: 40
+  disk_type: nvme
+  traffic_tb: unlimited
+  port_mbps: 500
+  ipv4: included
