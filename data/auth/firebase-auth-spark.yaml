@@ -1,0 +1,31 @@
+name: Authentication on Spark
+provider: Firebase
+url: https://firebase.google.com/pricing
+summary: Free login for mobile and web apps already using Firebase.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 50,000 monthly active users, at most 3,000 a day; 50 users with SAML or OIDC
+upgrade:
+  name: Blaze
+  currency: USD
+  period: usage
+catches:
+- At most 3,000 users a day can sign in, which you may reach long before 50,000 a month.
+- Only 5 sign-in links by email and 150 password resets a day.
+- Login by text message needs the pay-as-you-go Blaze plan.
+- Two-factor login and SAML need the upgrade to Identity Platform.
+sources:
+- https://firebase.google.com/pricing
+- https://firebase.google.com/docs/auth/limits
+- https://firebase.google.com/docs/auth
+- https://firebase.google.com/docs/auth/web/google-signin
+verified: 2026-12-26
+specs:
+  users_included: 50000
+  social_login: true
+  enterprise_sso: included
+  custom_domain: true

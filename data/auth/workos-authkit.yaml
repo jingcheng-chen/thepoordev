@@ -1,0 +1,25 @@
+name: AuthKit
+provider: WorkOS
+url: https://workos.com/pricing
+summary: Login that stays free to a million users, paid for by companies that need SSO.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 million monthly active users
+catches:
+- Each company SSO connection costs $125; the price drops from the 16th on.
+- Your own domain costs $99 a month.
+- Beyond 1 million users you pay $2,500 a month for each extra million, not per user.
+sources:
+- https://workos.com/pricing
+- https://workos.com/authkit
+verified: 2026-12-26
+specs:
+  users_included: 1000000
+  social_login: true
+  passkeys: true
+  enterprise_sso: extra
+  custom_domain: false

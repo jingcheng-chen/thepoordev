@@ -1,0 +1,29 @@
+name: Free Forever
+provider: Descope
+url: https://www.descope.com/pricing
+summary: Login built from drag-and-drop flows, with three company SSO connections for free.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 7,500 monthly active users, 10 tenants, 3 company SSO connections
+upgrade:
+  name: Pro
+  amount: 249
+  currency: USD
+  period: month
+catches:
+- The next plan starts at $249 a month, billed yearly.
+- You cannot pay for extra users; past the limit you get a grace period, then login may be cut off.
+- Using your own domain needs the Pro plan.
+sources:
+- https://www.descope.com/pricing
+verified: 2026-12-26
+specs:
+  users_included: 7500
+  social_login: true
+  passkeys: true
+  enterprise_sso: included
+  custom_domain: false

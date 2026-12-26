@@ -1,0 +1,23 @@
+name: Auth on the Pro plan
+provider: Supabase
+url: https://supabase.com/pricing
+summary: Login, Postgres and file storage in one bill, with a low price per extra user.
+price:
+  amount: 25
+  currency: USD
+  period: month
+catches:
+- Your own domain costs another $10 a month.
+- Company SSO covers 50 users a month; each one after that costs $0.015.
+- Two-factor login by text message costs $75 a month extra.
+- Passkeys are experimental and may still change.
+sources:
+- https://supabase.com/pricing
+- https://supabase.com/docs/guides/auth/passkeys
+verified: 2026-12-26
+specs:
+  users_included: 100000
+  extra_per_user: 0.00325
+  social_login: true
+  enterprise_sso: included
+  custom_domain: false

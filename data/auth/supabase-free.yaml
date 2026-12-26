@@ -1,0 +1,30 @@
+name: Auth on the Free plan
+provider: Supabase
+url: https://supabase.com/pricing
+summary: Login that lives next to your Postgres data, for apps already built on Supabase.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 50,000 monthly active users, 2 active projects
+upgrade:
+  name: Pro
+  amount: 25
+  currency: USD
+  period: month
+catches:
+- Projects are paused after 1 week without activity, and login stops with them.
+- Your own domain costs $10 a month and needs the Pro plan.
+- Company SSO (SAML) needs the Pro plan.
+- Passkeys are experimental and may still change.
+sources:
+- https://supabase.com/pricing
+- https://supabase.com/docs/guides/auth/passkeys
+verified: 2026-12-26
+specs:
+  users_included: 50000
+  social_login: true
+  enterprise_sso: none
+  custom_domain: false
