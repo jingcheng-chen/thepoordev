@@ -10,5 +10,8 @@ export const collections = {
   'ai-subscriptions': defineCollection({ loader: from('ai-subscriptions'), schema: schemas['ai-subscriptions'] }),
   hosting: defineCollection({ loader: from('hosting'), schema: schemas.hosting }),
   databases: defineCollection({ loader: from('databases'), schema: schemas.databases }),
+  storage: defineCollection({ loader: from('storage'), schema: schemas.storage }),
+  auth: defineCollection({ loader: from('auth'), schema: schemas.auth }),
+  email: defineCollection({ loader: from('email'), schema: schemas.email }),
   domains: defineCollection({ loader: from('domains'), schema: schemas.domains }),
 };

@@ -33,6 +33,12 @@ export function listedPrice({ price }: Offer): string {
   return `${money(price.amount, price.currency)} ${PERIOD[price.period]}${tax}`;
 }
 
+/** Where paying starts, such as "Pro, $20 per month". */
+export function upgradePrice({ upgrade }: Offer): string | undefined {
+  if (!upgrade) return undefined;
+  return `${upgrade.name}, ${upgrade.amount === undefined ? 'pay as you go' : `${money(upgrade.amount, upgrade.currency)} ${PERIOD[upgrade.period]}`}`;
+}
+
 /** Cost in USD per month, spread over the paid term, so yearly and monthly plans can be compared. */
 export function usdPerMonth({ price }: Offer): number {
   const usd = toUsd(price.amount ?? 0, price.currency);

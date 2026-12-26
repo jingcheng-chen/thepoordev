@@ -1,6 +1,6 @@
 # thepoor.dev
 
-Cheap and free services for developers, compared by real price: VPS by region, AI tokens and subscriptions, hosting, databases and domains.
+Cheap and free services for developers, compared by real price: VPS by region, AI tokens and subscriptions, hosting, databases, object storage, auth, email and domains.
 
 - Every price comes from the provider's own page, with a link and the date it was checked.
 - Every offer lists its catches.

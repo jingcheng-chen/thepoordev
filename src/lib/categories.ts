@@ -13,7 +13,11 @@ export interface Facet {
   broad?: boolean;
 }
 
+/** The menu shows one drop-down per group, in this order. */
+export const GROUPS = ['Hosting', 'Backend', 'AI'] as const;
+
 interface Definition<C extends Category> {
+  group: (typeof GROUPS)[number];
   title: string;
   /** Heading for the page; facet phrases are appended to it. */
   heading: string;
@@ -24,6 +28,10 @@ interface Definition<C extends Category> {
   facets: (offer: Offer<C>) => Facet[];
   /** Number to sort by, in USD. */
   compare: (offer: Offer<C>) => number;
+  /** Order for offers with the same price, largest first. */
+  tie?: (offer: Offer<C>) => number;
+  /** Says what the order is based on, when that is not simply the price. */
+  sortNote?: string;
   /** The large price and its unit. */
   headline: (offer: Offer<C>) => { price: string; unit: string };
   /** Unit price, as on a supermarket shelf label. */
@@ -31,6 +39,9 @@ interface Definition<C extends Category> {
   cells: (offer: Offer<C>) => [label: string, value: string][];
 }
 
+const amountOf = (value: number | 'unlimited' | undefined) => (value === 'unlimited' ? Infinity : (value ?? 0));
+const quantity = (value: number | 'unlimited' | undefined) =>
+  value === undefined ? 'Unknown' : value === 'unlimited' ? 'Unlimited' : value.toLocaleString('en-US');
 const yesNo = (value: boolean | undefined) => (value === undefined ? 'Unknown' : value ? 'Yes' : 'No');
 const size = (gb: number) => (gb >= 1000 ? `${gb / 1000} TB` : gb < 0.1 ? `${gb * 1000} MB` : `${gb} GB`);
 const orUnknown = (value: string | undefined) => value ?? 'Unknown';
@@ -60,6 +71,14 @@ const monthly = (offer: Offer) => ({
   unit: offer.price.amount === 0 ? '' : 'a month',
 });
 
+/** What a month costs when you store 100 GB and download 100 GB. A plan that cannot grow costs its listed price. */
+function storageCost(offer: Offer<'storage'>): number {
+  const { specs: s, price } = offer;
+  const extra = (included: number | 'unlimited' | undefined, rate = 0) => Math.max(0, 100 - amountOf(included)) * rate;
+  const usage = extra(s.included_gb, s.stored_per_gb) + extra(s.included_download_gb, s.download_per_gb);
+  return usdPerMonth(offer) + toUsd(Math.max(usage, s.monthly_minimum ?? 0), price.currency);
+}
+
 const RUNTIMES = {
   static: 'Static sites', node: 'Node.js', python: 'Python', docker: 'Docker', functions: 'Functions', php: 'PHP',
 } as const;
@@ -70,6 +89,7 @@ const KINDS = { assistant: 'Chat assistant', coding: 'Coding', both: 'Chat and c
 
 const definitions: { [C in Category]: Definition<C> } = {
   vps: {
+    group: 'Hosting',
     title: 'VPS',
     heading: 'Cheapest VPS',
     noun: ['VPS plan', 'VPS plans'],
@@ -88,12 +108,14 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   'ai-api': {
+    group: 'AI',
     title: 'AI API tokens',
     heading: 'Cheapest AI API tokens',
     noun: ['AI model price', 'AI model prices'],
     blurb: 'Model prices per million tokens, input and output.',
     facetLabel: 'Provider',
     facets: (o) => [{ slug: slugify(o.provider), label: o.provider, phrase: `from ${o.provider}` }],
+    sortNote: 'Sorted by a blend of three input tokens for each output token.',
     // Three input tokens for each output token is a common blend for comparing models.
     compare: (o) => toUsd((3 * o.specs.input_per_mtok + o.specs.output_per_mtok) / 4, o.price.currency),
     headline: (o) =>
@@ -109,6 +131,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   'ai-subscriptions': {
+    group: 'AI',
     title: 'AI subscriptions',
     heading: 'Cheapest AI subscriptions',
     noun: ['AI subscription', 'AI subscriptions'],
@@ -127,6 +150,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   hosting: {
+    group: 'Hosting',
     title: 'Hosting',
     heading: 'Free and cheap hosting',
     noun: ['hosting plan', 'hosting plans'],
@@ -144,6 +168,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   databases: {
+    group: 'Backend',
     title: 'Databases',
     heading: 'Free and cheap databases',
     noun: ['database plan', 'database plans'],
@@ -160,13 +185,76 @@ const definitions: { [C in Category]: Definition<C> } = {
       ['Backups', yesNo(s.backups)],
     ],
   },
+  storage: {
+    group: 'Backend',
+    title: 'Object storage',
+    heading: 'Free and cheap object storage',
+    noun: ['storage offer', 'storage offers'],
+    blurb: 'File and backup storage, with download costs included in the comparison.',
+    facetLabel: 'Region',
+    facets: locationFacets,
+    compare: storageCost,
+    tie: (o) => amountOf(o.specs.included_gb),
+    sortNote: 'Sorted by the monthly cost of storing 100 GB and downloading 100 GB. Request fees are not counted. Free plans with less space come first.',
+    headline: (o) => (o.price.period === 'usage' ? { price: money(Math.round(storageCost(o) * 100) / 100), unit: 'a month for 100 GB' } : monthly(o)),
+    cells: ({ specs: s, price }) => [
+      ['Storage included', s.included_gb === undefined ? 'Unknown' : s.included_gb === 'unlimited' ? 'Unlimited' : size(s.included_gb)],
+      ['Extra storage', s.stored_per_gb === undefined ? 'Not listed' : `${money(s.stored_per_gb, price.currency)} per GB`],
+      ['Downloads included', s.included_download_gb === undefined ? 'Unknown' : s.included_download_gb === 'unlimited' ? 'Unlimited' : size(s.included_download_gb)],
+      ['Extra downloads', s.download_per_gb === undefined ? 'Not listed' : s.download_per_gb === 0 ? 'Free' : `${money(s.download_per_gb, price.currency)} per GB`],
+      ['S3-compatible', yesNo(s.s3_compatible)],
+    ],
+  },
+  auth: {
+    group: 'Backend',
+    title: 'Auth',
+    heading: 'Free and cheap auth',
+    noun: ['auth plan', 'auth plans'],
+    blurb: 'Sign-up and login services, by how many monthly active users they include.',
+    facetLabel: 'Type',
+    facets: () => [],
+    compare: (o) => (o.price.period === 'usage' ? toUsd(10_000 * o.specs.extra_per_user!, o.price.currency) : usdPerMonth(o)),
+    tie: (o) => amountOf(o.specs.users_included),
+    sortNote: 'Sorted by price, then by users included. Pay-as-you-go offers are placed by the cost of 10,000 users a month.',
+    headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_user!, o.price.currency)), unit: 'per user a month' } : monthly(o)),
+    cells: ({ specs: s, price }) => [
+      ['Monthly users', quantity(s.users_included)],
+      ['Extra user', s.extra_per_user === undefined ? 'Not listed' : money(s.extra_per_user, price.currency)],
+      ['Social login', yesNo(s.social_login)],
+      ['Passkeys', yesNo(s.passkeys)],
+      ['Enterprise SSO', s.enterprise_sso ? { included: 'Included', extra: 'Costs extra', none: 'No' }[s.enterprise_sso] : 'Unknown'],
+      ['Own domain', yesNo(s.custom_domain)],
+    ],
+  },
+  email: {
+    group: 'Backend',
+    title: 'Email',
+    heading: 'Free and cheap transactional email',
+    noun: ['email plan', 'email plans'],
+    blurb: 'Sending sign-up, receipt and password emails from your app.',
+    facetLabel: 'Type',
+    facets: () => [],
+    compare: (o) => (o.price.period === 'usage' ? toUsd(10 * o.specs.extra_per_1000!, o.price.currency) : usdPerMonth(o)),
+    tie: (o) => amountOf(o.specs.emails_per_month),
+    sortNote: 'Sorted by price, then by emails included. Pay-as-you-go offers are placed by the cost of 10,000 emails a month.',
+    headline: (o) => (o.price.period === 'usage' ? { price: money(toUsd(o.specs.extra_per_1000!, o.price.currency)), unit: 'per 1,000 emails' } : monthly(o)),
+    cells: ({ specs: s, price }) => [
+      ['Emails a month', quantity(s.emails_per_month)],
+      ['Emails a day', quantity(s.emails_per_day)],
+      ['Extra 1,000', s.extra_per_1000 === undefined ? 'Not listed' : money(s.extra_per_1000, price.currency)],
+      ['Domains', quantity(s.sending_domains)],
+      ['Logs kept', s.log_days === undefined ? 'Unknown' : `${s.log_days} ${s.log_days === 1 ? 'day' : 'days'}`],
+    ],
+  },
   domains: {
+    group: 'Hosting',
     title: 'Domains',
     heading: 'Cheapest domain registrars',
     noun: ['domain price', 'domain prices'],
     blurb: 'First-year and renewal prices, by ending.',
     facetLabel: 'Ending',
     facets: ({ specs: { tld } }) => [{ slug: slugify(tld), label: tld, phrase: `for ${tld}` }],
+    sortNote: 'Sorted by the average yearly cost over three years, because first-year prices are often discounts.',
     // Renewal decides the real cost, so compare the average year over three years.
     compare: ({ price: p }) => toUsd(((p.amount ?? 0) + 2 * (p.renewal ?? p.amount ?? 0)) / 3, p.currency),
     headline: ({ price: p }) => (p.amount || p.renewal ? { price: money(p.amount ?? 0, p.currency), unit: 'first year' } : { price: 'Free', unit: '' }),
@@ -185,6 +273,7 @@ export interface Item {
   category: Category;
   offer: Offer;
   sort: number;
+  tie: number;
   headline: { price: string; unit: string };
   unitPrice?: number;
   cells: [string, string][];
@@ -212,6 +301,7 @@ export async function getItems(category: Category): Promise<Item[]> {
         category,
         offer,
         sort: def.compare(offer),
+        tie: def.tie?.(offer) ?? 0,
         headline: def.headline(offer),
         unitPrice: def.unitPrice?.value(offer),
         cells: def.cells(offer),
@@ -222,6 +312,7 @@ export async function getItems(category: Category): Promise<Item[]> {
       (a, b) =>
         Number(a.offer.availability === 'sold-out') - Number(b.offer.availability === 'sold-out') ||
         a.sort - b.sort ||
+        b.tie - a.tie ||
         a.id.localeCompare(b.id),
     );
 }
