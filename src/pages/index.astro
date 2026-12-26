@@ -54,7 +54,7 @@ const total = all.reduce((n, c) => n + c.items.length, 0);
             <span class="big">{item.headline.price}{item.headline.unit && <small>{item.headline.unit}</small>}</span>
             <span class="who">{item.offer.provider} {item.offer.name}</span>
             <span class="unit">
-              <span>{item.sort ? `${money(Math.round(item.unitPrice! * 100) / 100)} per GB of RAM` : (item.cells[1]![1])}</span>
+              <span>{item.sort ? `${money(Math.round(item.unitPrice! * 100) / 100)} per GB of RAM` : (item.cells.find((c) => c.key === 'vcpu')!.text)}</span>
               <span>{item.sort ? (upfront(item.offer) ?? listedPrice(item.offer)) : 'Limits apply'}</span>
             </span>
           </a>

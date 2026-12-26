@@ -33,7 +33,7 @@ const rows: [label: string, values: (string | string[] | undefined)[]][] = [
   ['Paid up front', sides.map((s) => upfront(s.offer))],
   ['Renews at', sides.map(({ offer: { price } }) => (price.renewal === undefined || price.renewal === price.amount ? undefined : money(price.renewal, price.currency)))],
   ['Free limits', sides.map((s) => s.offer.free_tier?.limits)],
-  ...sides[0]!.cells.map(([label], i): (typeof rows)[number] => [label, sides.map((s) => s.cells[i]![1])]),
+  ...sides[0]!.cells.flatMap(({ label, place }, i): typeof rows => (place === 'none' ? [] : [[label, sides.map((s) => s.cells[i]!.text)]])),
   ['Next paid plan', sides.map((s) => upgradePrice(s.offer))],
   ['Payment card', sides.map(({ offer, offer: { card_required: card } }) => (card === undefined ? gap(offer, 'card_required') : card ? 'Required' : 'Not needed'))],
   ['Catches', sides.map((s) => s.offer.catches)],

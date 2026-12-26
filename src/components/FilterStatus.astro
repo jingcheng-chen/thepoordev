@@ -1,0 +1,9 @@
+---
+/** How many rows are shown, and how many are left out because we lack a value. Filled in by scripts/filters.ts. */
+const { count } = Astro.props as { count: number };
+---
+<div class="status">
+  <output>{count} shown</output>
+  <span data-gaps hidden><span></span> <button type="button"></button></span>
+  <button type="button" data-clear hidden>Clear all</button>
+</div>

@@ -2,9 +2,12 @@
 /** A category page, or one of its facet pages such as /vps/germany/. */
 import Base from '../layouts/Base.astro';
 import ComparisonLinks from './ComparisonLinks.astro';
+import FilterStatus from './FilterStatus.astro';
+import FilterSelect from './FilterSelect.astro';
 import OfferTable from './OfferTable.astro';
 import { comparisonLinks } from '../lib/comparisons';
 import { categoryInfo, facetPages, lastVerified, REPO, type Facet, type Item } from '../lib/categories';
+import { controlsFor } from '../lib/controls';
 import { longDate, monthYear } from '../lib/dates';
 import { fx, listedPrice, money, upfront } from '../lib/money';
 import type { Category } from '../lib/schema';
@@ -42,16 +45,14 @@ if (category === 'vps') {
   if (items[0]) facts.push(`The largest is ${name(items[0])}, with up to ${items[0].headline.price}.`);
   facts.push('Programs that need an investor or a referral are left out.');
 } else {
-  if (paid[0] && category === 'domains') facts.push(`The cheapest paid option over five years is ${name(paid[0])} at ${paid[0].cells.find(([label]) => label.endsWith('total'))![1]}.`);
+  if (paid[0] && category === 'domains') facts.push(`The cheapest paid option over five years is ${name(paid[0])} at ${paid[0].cells.find((c) => c.key === 'price')!.text}.`);
   else if (paid[0]) facts.push(`The cheapest paid option is ${name(paid[0])} at ${paid[0].headline.price} ${paid[0].headline.unit}.`);
   if (free.length) facts.push(free.length === items.length ? `All ${items.length} are free, with limits.` : `${free.length} of ${items.length} ${free.length === 1 ? 'costs' : 'cost'} nothing.`);
 }
 
 const count = `${items.length} ${info.noun[1]} from ${providers} providers`;
 const description = `${count}${facet ? ` ${facet.phrase}` : ''}, checked against official pages. ${facts[0] ?? ''}`.trim();
-const hasRam = category === 'vps';
-const hasUpfront = category !== 'domains' && items.some((i) => upfront(i.offer));
-const hasSoldOut = items.some((i) => i.offer.availability === 'sold-out');
+const { sorts, selects, checks } = controlsFor(category, items);
 const broad = pages.filter((p) => p.facet.broad);
 const narrow = pages.filter((p) => !p.facet.broad);
 const filterable = facet ? [] : pages;
@@ -76,14 +77,18 @@ const jsonLd = [
   <section class="intro band">
     <h1>{heading}</h1>
     <p class="lede">{facts.join(' ')}</p>
-    <p class="meta">{count}. Last checked <time datetime={checked}>{longDate(checked)}</time>.{info.sortNote && ` ${info.sortNote}`}</p>
+    <p class="meta">{count}. Last checked <time datetime={checked}>{longDate(checked)}</time>.{info.sortNote && <span data-sort-note> {info.sortNote}</span>}</p>
   </section>
 
   <section class="band listing">
-    <form id="filters" class="filters" hidden>
+    <noscript><style>.filters { display: none; }</style></noscript>
+    <form class="filters" aria-label="Sort and filter" autocomplete="off">
+      <label>Search
+        <input type="search" name="q" data-test="search" />
+      </label>
       {filterable.length > 0 && (
         <label>{info.facetLabel}
-          <select id="facet" name="facet">
+          <select name="area" data-test="has">
             <option value="">All</option>
             {broad.length > 0 && <optgroup label="Areas">{broad.map((p) => <option value={p.facet.slug}>{p.facet.label}</option>)}</optgroup>}
             {broad.length > 0
@@ -92,29 +97,30 @@ const jsonLd = [
           </select>
         </label>
       )}
-      {hasRam && (
-        <label>Memory
-          <select id="ram" name="ram">
-            <option value="0">Any</option>
-            {[1, 2, 4, 8].map((n) => <option value={n}>{n} GB or more</option>)}
-          </select>
-        </label>
-      )}
-      {hasRam && (
+      {selects.slice(0, 2).map((c) => <FilterSelect control={c} />)}
+      <div class="sort">
         <label>Sort by
-          <select id="sort" name="sort">
-            <option value="price">Price</option>
-            <option value="unit">Price per GB of RAM</option>
-            <option value="ram">Most memory</option>
+          <select name="sort">
+            {sorts.map((s) => <option value={s.key} data-dir={s.dir} data-asc={s.asc} data-desc={s.desc}>{s.label}</option>)}
           </select>
         </label>
+        <button type="button" data-direction>{sorts[0]!.asc}</button>
+      </div>
+      {selects.length + checks.length > 2 && (
+        <details class="more-filters">
+          <summary>More filters<span></span></summary>
+          <div>
+            {selects.slice(2).map((c) => <FilterSelect control={c} />)}
+            {checks.map((c) => (
+              <label class="check"><input type="checkbox" name={c.key} value={c.options[0]!.value} data-test="is" data-na={c.na ? '' : undefined} /> {c.label}</label>
+            ))}
+          </div>
+        </details>
       )}
-      {hasUpfront && <label class="check"><input type="checkbox" id="noupfront" /> Pay monthly</label>}
-      {hasSoldOut && <label class="check"><input type="checkbox" id="instock" /> Hide sold out</label>}
-      <output id="count" for="facet ram noupfront instock">{items.length} shown</output>
+      <FilterStatus count={items.length} />
     </form>
-    <OfferTable items={items} caption={heading} unitLabel={info.unitPrice?.label} />
-    <p id="empty" class="empty" hidden>Nothing matches these filters. <button type="button" id="reset">Clear filters</button></p>
+    <OfferTable items={items} caption={heading} unitLabel={info.unitPrice?.label} sortable={sorts.map((s) => s.key)} tagKey={info.tagKey} />
+    <p id="empty" class="empty" hidden>Nothing matches these filters.</p>
     <p class="note">
       {['domains', 'ai-api', 'credits'].includes(category)
         ? 'Amounts are shown in the provider’s own currency.'
@@ -148,47 +154,13 @@ const jsonLd = [
 </Base>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  import { setUpFilters } from '../scripts/filters';
+
   const table = document.querySelector<HTMLTableElement>('table.offers')!;
-  const rows = [...table.tBodies];
-  const original = [...rows];
-  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
-  const count = el<HTMLOutputElement>('count')!;
-  const num = (row: HTMLElement, key: string) => Number(row.dataset[key] ?? 0);
-
-  function apply() {
-    const facet = el<HTMLSelectElement>('facet')?.value ?? '';
-    const ram = Number(el<HTMLSelectElement>('ram')?.value ?? 0);
-    const sort = el<HTMLSelectElement>('sort')?.value ?? 'price';
-    const monthly = el<HTMLInputElement>('noupfront')?.checked ?? false;
-    const inStock = el<HTMLInputElement>('instock')?.checked ?? false;
-    let shown = 0;
-    for (const row of rows) {
-      const visible =
-        (!facet || row.dataset.facets!.split(' ').includes(facet)) &&
-        (!ram || num(row, 'ram') >= ram) &&
-        (!monthly || !('upfront' in row.dataset)) &&
-        (!inStock || !('soldout' in row.dataset));
-      row.hidden = !visible;
-      if (visible) shown++;
-    }
-    const order = [...original];
-    const soldOut = (row: HTMLElement) => Number('soldout' in row.dataset);
-    if (sort !== 'price') {
-      order.sort((a, b) => soldOut(a) - soldOut(b) || (sort === 'ram' ? num(b, 'ram') - num(a, 'ram') : num(a, 'unit') - num(b, 'unit')));
-    }
-    table.append(...order);
-    table.hidden = shown === 0;
-    count.textContent = `${shown} shown`;
-    el('empty')!.hidden = shown > 0;
-  }
-
-  form.hidden = !form.querySelector('select, input');
-  form.addEventListener('input', apply);
-  form.addEventListener('submit', (e) => e.preventDefault());
-  el('reset')!.addEventListener('click', () => { form.reset(); apply(); });
-  // Browsers can restore form values on reload or back.
-  apply();
+  setUpFilters(document.querySelector<HTMLFormElement>('.filters')!, [...table.tBodies], (visible) => {
+    table.hidden = visible === 0;
+    document.getElementById('empty')!.hidden = visible > 0;
+  });
 
   // Flag old checks at view time, so a page that has not been rebuilt still tells the truth.
   for (const time of table.querySelectorAll('time')) {
