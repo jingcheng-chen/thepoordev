@@ -1,0 +1,17 @@
+name: Mistral Large 4
+provider: Mistral
+url: https://docs.mistral.ai/inference/pricing
+summary: Flagship Mistral model, billed per token.
+price:
+  currency: USD
+  period: usage
+catches:
+- 'No free API tier: calls fail until you add credits or a plan that includes API usage.'
+sources:
+- https://docs.mistral.ai/inference/pricing.md
+- https://docs.mistral.ai/admin/billing-usage/usage-limits
+verified: 2026-12-25
+specs:
+  input_per_mtok: 0.7
+  output_per_mtok: 2.1
+  cached_input_per_mtok: 0.07

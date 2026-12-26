@@ -1,0 +1,18 @@
+name: .dev domain
+provider: Porkbun
+url: https://porkbun.com/tld/dev
+summary: .dev registration at Porkbun.
+price:
+  amount: 8.75
+  currency: USD
+  period: year
+  renewal: 12.87
+catches:
+- First-year sale price; it renews at $12.87.
+sources:
+- https://porkbun.com/tld/dev
+verified: 2026-12-26
+specs:
+  tld: .dev
+  transfer: 12.87
+  whois_privacy: free

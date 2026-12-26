@@ -1,0 +1,17 @@
+name: .app domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .app registration at OVHcloud.
+price:
+  amount: 9.84
+  currency: USD
+  period: year
+  renewal: 20.09
+catches:
+- First-year promotion with no stated end date; it renews at $20.09.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .app
+  transfer: 20.09

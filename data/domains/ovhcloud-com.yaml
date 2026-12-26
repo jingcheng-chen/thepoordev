@@ -1,0 +1,17 @@
+name: .com domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .com registration at OVHcloud.
+price:
+  amount: 9.99
+  currency: USD
+  period: year
+  renewal: 16.49
+catches:
+- It renews at $16.49, above the first year.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .com
+  transfer: 9.99

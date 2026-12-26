@@ -1,0 +1,19 @@
+name: Antigravity Free
+provider: Google
+url: https://antigravity.google/docs/plans/
+summary: Google's Antigravity coding tool with a weekly quota and unlimited Tab completions.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Unlimited Tab completions, agent quota refreshed weekly
+catches:
+- The quota is described only in words, without a number.
+sources:
+- https://antigravity.google/docs/plans/
+verified: 2026-12-25
+specs:
+  kind: coding
+  usage: Unlimited Tab completions and a quota refreshed weekly, no published number

@@ -1,0 +1,25 @@
+name: Free
+provider: Netlify
+url: https://www.netlify.com/pricing
+summary: Static sites and functions, all paid from one pool of 300 credits.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 300 credits per month; 15 per production deploy, 20 per GB of bandwidth
+catches:
+- 300 credits equal 15 GB of bandwidth or 20 production deploys, not both.
+- When credits run out, every site on the account is paused.
+- You cannot buy extra credits on Free.
+sources:
+- https://www.netlify.com/pricing.md
+- https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/
+- https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/
+verified: 2026-12-09
+specs:
+  runs:
+  - static
+  - functions
+  custom_domain: true

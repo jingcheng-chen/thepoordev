@@ -1,0 +1,20 @@
+name: DeepSeek Flash
+provider: DeepSeek
+url: https://api-docs.deepseek.com/quick_start/pricing
+summary: Low-cost model with a 1M-token context and half-price off-peak rates.
+price:
+  currency: USD
+  period: usage
+catches:
+- 'The price shown is the peak rate. Off-peak is half: any time except 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday.'
+- DeepSeek stores personal data in China.
+sources:
+- https://api-docs.deepseek.com/quick_start/pricing.md
+- https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+verified: 2026-12-26
+specs:
+  model_id: deepseek-flash
+  context_tokens: 1000000
+  input_per_mtok: 0.3
+  output_per_mtok: 1.2
+  cached_input_per_mtok: 0.006

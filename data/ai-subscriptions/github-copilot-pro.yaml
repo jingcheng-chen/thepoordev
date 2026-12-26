@@ -1,0 +1,19 @@
+name: Copilot Pro
+provider: GitHub
+url: https://github.com/features/copilot/plans
+summary: Unlimited code completions plus a monthly pool of AI credits for chat and agents.
+price:
+  amount: 10
+  currency: USD
+  period: month
+catches:
+- A third of the monthly credits is a separate flex allotment.
+- GitHub may train AI models on your interaction data unless you opt out.
+sources:
+- https://github.com/features/copilot/plans
+- https://docs.github.com/en/copilot/get-started/plans
+verified: 2026-12-22
+specs:
+  kind: coding
+  usage: Unlimited completions, 1,500 AI credits per month (1,000 base + 500 flex)
+  trains_on_data: true

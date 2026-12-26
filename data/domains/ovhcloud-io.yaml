@@ -1,0 +1,17 @@
+name: .io domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .io registration at OVHcloud.
+price:
+  amount: 35.82
+  currency: USD
+  period: year
+  renewal: 62.69
+catches:
+- First-year promotion with no stated end date; it renews at $62.69.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .io
+  transfer: 50.69

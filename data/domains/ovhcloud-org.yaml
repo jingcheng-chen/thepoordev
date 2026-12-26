@@ -1,0 +1,17 @@
+name: .org domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .org registration at OVHcloud.
+price:
+  amount: 12.99
+  currency: USD
+  period: year
+  renewal: 14.49
+catches:
+- It renews at $14.49, above the first year.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .org
+  transfer: 10.49

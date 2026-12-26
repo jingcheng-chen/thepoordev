@@ -1,0 +1,20 @@
+name: Mistral Pro
+provider: Mistral
+url: https://mistral.ai/pricing/
+summary: Mistral's assistant and the Vibe coding agent, with some API usage included.
+price:
+  amount: 14.99
+  currency: USD
+  period: month
+  tax_included: false
+catches:
+- Your data can be used for model training unless you opt out, on paid plans too.
+- Usage is subject to unspecified fair-use limits.
+sources:
+- https://mistral.ai/pricing/
+- https://docs.mistral.ai/admin/billing-usage/usage-limits
+verified: 2026-12-25
+specs:
+  kind: both
+  usage: Fair-use limits, no published number
+  trains_on_data: true

@@ -1,0 +1,17 @@
+name: .ai domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .ai registration at OVHcloud.
+price:
+  amount: 77.39
+  currency: USD
+  period: year
+  renewal: 130.79
+catches:
+- It renews at $130.79, above the first year.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .ai
+  transfer: 143.56

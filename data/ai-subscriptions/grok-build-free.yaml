@@ -1,0 +1,20 @@
+name: Grok Build Free
+provider: Grok
+url: https://docs.grok.com/build/agents-window/models-and-pricing
+summary: Agentic coding tool with limited free usage.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Limited agent and chat usage
+catches:
+- No third-party models on this plan.
+sources:
+- https://docs.grok.com/build/agents-window/models-and-pricing
+- https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md
+verified: 2026-12-26
+specs:
+  kind: both
+  usage: Limited agent and chat usage, no published number

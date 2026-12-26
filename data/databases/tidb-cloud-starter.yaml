@@ -1,0 +1,21 @@
+name: Cloud Starter
+provider: TiDB
+url: https://www.pingcap.com/tidb-cloud-starter-pricing-details/
+summary: MySQL-compatible serverless database.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 5 instances, each with 5 GiB row storage and 50 million request units per month
+catches:
+- A free instance is throttled once its monthly quota is used up.
+- A sixth instance needs a credit card and a spending limit.
+sources:
+- https://www.pingcap.com/tidb-cloud-starter-pricing-details/
+verified: 2026-12-26
+specs:
+  engine: mysql
+  storage_gb: 5
+  max_databases: 5

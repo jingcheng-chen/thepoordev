@@ -1,0 +1,18 @@
+name: OpenCode Go
+provider: OpenCode
+url: https://opencode.ai/docs/console/go/
+summary: One low-cost subscription for a changing set of coding models.
+price:
+  amount: 10
+  currency: USD
+  period: month
+catches:
+- Per-model limits are shown only in the console after sign-in.
+- The model list may change.
+- Free Contributor models train on your prompts.
+sources:
+- https://opencode.ai/docs/console/go/
+verified: 2026-12-26
+specs:
+  kind: coding
+  usage: 5-hour limit is 20% and weekly limit 50% of a monthly allowance that varies by model

@@ -1,0 +1,22 @@
+name: Workers KV Free
+provider: Cloudflare
+url: https://developers.cloudflare.com/kv/
+summary: Key-value store for read-heavy data on Cloudflare Workers.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 GB, 100,000 reads and 1,000 writes per day
+catches:
+- Only 1,000 writes per day, and one write per second to the same key.
+- Operations fail once a daily limit is reached.
+sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/kv/platform/limits/
+verified: 2026-12-25
+specs:
+  engine: kv
+  storage_gb: 1
+  max_databases: 1000

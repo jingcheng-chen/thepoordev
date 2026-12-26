@@ -1,0 +1,21 @@
+name: Free models
+provider: OpenRouter
+url: https://openrouter.ai/pricing
+summary: Gateway to 25+ free models from several providers behind one API.
+price:
+  currency: USD
+  period: usage
+free_tier:
+  type: forever
+  limits: 20 requests per minute, 50 requests per day
+catches:
+- Only 50 requests per day until you have bought at least $10 of credits, then 1,000.
+- Failed attempts count toward the daily cap.
+- A negative balance blocks free models too.
+- Buying credits for paid models costs a 5.5% fee.
+sources:
+- https://openrouter.ai/pricing
+verified: 2026-12-25
+specs:
+  input_per_mtok: 0
+  output_per_mtok: 0

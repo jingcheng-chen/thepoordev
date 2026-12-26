@@ -1,0 +1,21 @@
+name: Static Sites
+provider: Render
+url: https://render.com/docs/free
+summary: Free static sites inside a Render workspace.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: Counts against the workspace's monthly bandwidth and build minutes
+card_required: false
+catches:
+- With a payment method on file, bandwidth and build overage is billed automatically; without one, sites are suspended.
+- Bandwidth and build minutes are shared with every other service in the workspace.
+sources:
+- https://render.com/docs/free
+verified: 2026-12-26
+specs:
+  runs:
+  - static

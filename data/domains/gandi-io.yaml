@@ -1,0 +1,18 @@
+name: .io domain
+provider: Gandi
+url: https://www.gandi.net/en-US/domain
+summary: .io registration at Gandi.
+price:
+  amount: 31.99
+  currency: USD
+  period: year
+  renewal: 74.99
+  tax_included: false
+catches:
+- It renews at $74.99, far above the first-year price.
+sources:
+- https://www.gandi.net/en-US/domain
+verified: 2026-12-25
+specs:
+  tld: .io
+  transfer: 54.0

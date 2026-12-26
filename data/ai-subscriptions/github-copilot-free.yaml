@@ -1,0 +1,23 @@
+name: Copilot Free
+provider: GitHub
+url: https://github.com/features/copilot/plans
+summary: Code completions in the editor at no cost, with limited chat and agent use.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2,000 completions per month
+card_required: false
+catches:
+- The chat and agent allowance is described only as limited, without a number.
+- GitHub may train AI models on your interaction data unless you opt out.
+sources:
+- https://github.com/features/copilot/plans
+- https://docs.github.com/en/copilot/get-started/plans
+verified: 2026-12-22
+specs:
+  kind: coding
+  usage: 2,000 completions per month, limited chat and agent use
+  trains_on_data: true

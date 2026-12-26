@@ -1,0 +1,19 @@
+name: .org domain
+provider: Namecheap
+url: https://www.namecheap.com/domains/
+summary: .org registration at Namecheap.
+price:
+  amount: 8.48
+  currency: USD
+  period: year
+  renewal: 18.98
+catches:
+- First-year sale price; it renews at $18.98.
+- A $0.20 ICANN fee per year is added at checkout.
+sources:
+- https://www.namecheap.com/domains/
+verified: 2026-12-25
+specs:
+  tld: .org
+  transfer: 12.28
+  whois_privacy: free

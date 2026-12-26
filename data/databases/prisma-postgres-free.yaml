@@ -1,0 +1,23 @@
+name: Postgres Free
+provider: Prisma
+url: https://www.prisma.io/pricing
+summary: Hosted Postgres metered by operations instead of compute time.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 2 GB, 200,000 operations per month, 50 databases
+card_required: false
+catches:
+- Queries stop once the 200,000 operations are used, until the next month or an upgrade.
+- No daily backups, only 12 hours of point-in-time recovery.
+sources:
+- https://www.prisma.io/pricing
+verified: 2026-12-26
+specs:
+  engine: postgres
+  storage_gb: 2
+  max_databases: 50
+  backups: false

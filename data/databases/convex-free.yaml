@@ -1,0 +1,20 @@
+name: Free
+provider: Convex
+url: https://www.convex.dev/pricing
+summary: Reactive document database with server functions built in.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 0.5 GB, 1 million function calls, 1 GB database I/O and 1 GB egress per month
+catches:
+- Writes may fail once a limit is reached.
+- Database I/O and egress are each capped at 1 GB per month.
+sources:
+- https://docs.convex.dev/production/state/limits
+verified: 2026-12-25
+specs:
+  engine: other
+  storage_gb: 0.5

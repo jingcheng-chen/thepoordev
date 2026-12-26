@@ -1,0 +1,18 @@
+name: .com domain
+provider: Gandi
+url: https://www.gandi.net/en-US/domain
+summary: .com registration at Gandi.
+price:
+  amount: 11.71
+  currency: USD
+  period: year
+  renewal: 38.38
+  tax_included: false
+catches:
+- It renews at $38.38, far above the first-year price.
+sources:
+- https://www.gandi.net/en-US/domain
+verified: 2026-12-25
+specs:
+  tld: .com
+  transfer: 11.71

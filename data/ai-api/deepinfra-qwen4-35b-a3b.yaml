@@ -1,0 +1,18 @@
+name: Qwen4 35B A3B
+provider: DeepInfra
+url: https://deepinfra.com/pricing
+summary: Qwen4 35B A3B served by DeepInfra, billed per token.
+price:
+  currency: USD
+  period: usage
+catches: []
+sources:
+- https://deepinfra.com/pricing
+verified: 2026-12-26
+specs:
+  model_id: Qwen/Qwen4-35B-A3B
+  model_by: Alibaba
+  context_tokens: 1024000
+  input_per_mtok: 0.06
+  output_per_mtok: 0.36
+  cached_input_per_mtok: 0.003

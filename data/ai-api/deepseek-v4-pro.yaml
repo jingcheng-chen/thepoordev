@@ -1,0 +1,20 @@
+name: DeepSeek V4 Pro
+provider: DeepSeek
+url: https://api-docs.deepseek.com/quick_start/pricing
+summary: Larger DeepSeek model with a 1M-token context and half-price off-peak rates.
+price:
+  currency: USD
+  period: usage
+catches:
+- 'The price shown is the peak rate. Off-peak is half: any time except 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday.'
+- DeepSeek stores personal data in China.
+sources:
+- https://api-docs.deepseek.com/quick_start/pricing.md
+- https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+verified: 2026-12-26
+specs:
+  model_id: deepseek-v4-pro
+  context_tokens: 1000000
+  input_per_mtok: 1.32
+  output_per_mtok: 3.96
+  cached_input_per_mtok: 0.044

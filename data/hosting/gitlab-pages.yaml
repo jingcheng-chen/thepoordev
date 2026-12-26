@@ -1,0 +1,21 @@
+name: Pages
+provider: GitLab
+url: https://docs.gitlab.com/user/project/pages/
+summary: Static sites built by GitLab CI and served from a repository.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 GB per site on GitLab.com
+catches:
+- Sites are built by GitLab CI, so builds use your compute minutes.
+- No server-side code.
+sources:
+- https://docs.gitlab.com/user/project/pages/
+verified: 2026-12-25
+specs:
+  runs:
+  - static
+  storage_gb: 1

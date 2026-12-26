@@ -1,0 +1,20 @@
+name: Workers Paid
+provider: Cloudflare
+url: https://developers.cloudflare.com/workers/platform/pricing/
+summary: Serverless functions with 10 million requests per month included.
+price:
+  amount: 5
+  currency: USD
+  period: month
+catches:
+- '$5 is a minimum: usage beyond 10 million requests or 30 million CPU ms is billed on top.'
+sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/workers/platform/limits/
+verified: 2026-12-25
+specs:
+  runs:
+  - functions
+  bandwidth_gb: unlimited
+  ram_mb: 128
+  custom_domain: true

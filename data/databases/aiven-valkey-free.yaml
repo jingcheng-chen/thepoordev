@@ -1,0 +1,19 @@
+name: Valkey Free
+provider: Aiven
+url: https://aiven.io/free-valkey-database
+summary: Managed Valkey, the open source Redis-compatible store.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 1 GB RAM
+card_required: false
+catches:
+- Throughput and connections are capped; Aiven says it is not aimed at production.
+sources:
+- https://aiven.io/free-tier
+verified: 2026-12-26
+specs:
+  engine: redis

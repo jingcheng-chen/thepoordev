@@ -1,0 +1,27 @@
+name: Free Web Service
+provider: Render
+url: https://render.com/docs/free
+summary: Runs a Node.js, Python or Docker web app that can tolerate cold starts.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 750 instance hours per workspace per month
+card_required: false
+catches:
+- Sleeps after 15 minutes without traffic; the next request takes about a minute.
+- 750 hours cover one always-on service; several share the same pool.
+- No persistent disk, and Render advises against production use.
+- With a payment method on file, bandwidth and build overage is billed.
+sources:
+- https://render.com/docs/free
+verified: 2026-12-26
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  sleeps_when_idle: true
+  custom_domain: true

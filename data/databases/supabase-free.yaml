@@ -1,0 +1,25 @@
+name: Free
+provider: Supabase
+url: https://supabase.com/pricing
+summary: Hosted Postgres with auth, storage and APIs built in.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 500 MB per project, 2 active projects, 5 GB egress, 50,000 monthly active users
+catches:
+- Projects are paused after 1 week without activity.
+- No automatic backups.
+- The next plan starts at $25 per month.
+sources:
+- https://supabase.com/pricing
+- https://supabase.com/kb/faqs/platform/free-project-pausing
+verified: 2026-12-25
+specs:
+  engine: postgres
+  storage_gb: 0.5
+  max_databases: 2
+  sleeps_when_idle: true
+  backups: false

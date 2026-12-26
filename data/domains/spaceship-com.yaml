@@ -1,0 +1,18 @@
+name: .com domain
+provider: Spaceship
+url: https://www.spaceship.com/domains/gtld/com/
+summary: .com registration at Spaceship.
+price:
+  amount: 9.48
+  currency: USD
+  period: year
+  renewal: 10.68
+catches:
+- A $0.20 ICANN fee per year is added at checkout.
+sources:
+- https://www.spaceship.com/domains/gtld/com/
+verified: 2026-12-26
+specs:
+  tld: .com
+  transfer: 10.18
+  whois_privacy: free

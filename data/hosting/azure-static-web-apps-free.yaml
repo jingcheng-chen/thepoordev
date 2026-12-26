@@ -1,0 +1,24 @@
+name: Static Web Apps Free
+provider: Microsoft Azure
+url: https://learn.microsoft.com/en-us/azure/static-web-apps/
+summary: Static sites with managed Azure Functions APIs.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 10 apps, 100 GB bandwidth per month, 250 MB per environment, 2 custom domains per app
+catches:
+- Bandwidth is per subscription, not per app, and cannot be extended on Free.
+- Microsoft labels this plan as for personal projects and gives it no SLA.
+sources:
+- https://learn.microsoft.com/en-us/azure/static-web-apps/plans
+- https://learn.microsoft.com/en-us/azure/static-web-apps/quotas
+verified: 2026-11-30
+specs:
+  runs:
+  - static
+  - functions
+  bandwidth_gb: 100
+  custom_domain: true

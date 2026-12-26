@@ -1,0 +1,21 @@
+name: Atlas Free (M0)
+provider: MongoDB
+url: https://www.mongodb.com/pricing
+summary: Managed MongoDB cluster for learning and prototypes.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: 512 MB storage, up to 100 operations per second
+catches:
+- No backups and no uptime SLA.
+- The next tier, Flex, costs $8 to $30 per month.
+sources:
+- https://www.mongodb.com/pricing.md
+verified: 2026-12-25
+specs:
+  engine: mongodb
+  storage_gb: 0.5
+  backups: false

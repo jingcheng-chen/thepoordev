@@ -1,0 +1,17 @@
+name: .xyz domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .xyz registration at OVHcloud.
+price:
+  amount: 1.98
+  currency: USD
+  period: year
+  renewal: 15.79
+catches:
+- It renews at $15.79, above the first year.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .xyz
+  transfer: 15.49

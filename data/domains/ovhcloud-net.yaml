@@ -1,0 +1,17 @@
+name: .net domain
+provider: OVHcloud
+url: https://www.ovhcloud.com/en/domains/tld/
+summary: .net registration at OVHcloud.
+price:
+  amount: 12.19
+  currency: USD
+  period: year
+  renewal: 16.89
+catches:
+- It renews at $16.89, above the first year.
+sources:
+- https://www.ovhcloud.com/en/domains/tld/
+verified: 2026-12-23
+specs:
+  tld: .net
+  transfer: 15.59

@@ -1,0 +1,25 @@
+name: Free
+provider: Railway
+url: https://docs.railway.com/pricing/plans
+summary: Runs small apps on $5 of usage per month without a card.
+price:
+  amount: 0
+  currency: USD
+  period: month
+free_tier:
+  type: forever
+  limits: $5 of usage per month; 1 vCPU, 0.5 GB RAM and a 0.5 GB volume per service
+card_required: false
+catches:
+- The $5 covers all usage, so a service that is always on can use it up before the month ends.
+- Volume data is deleted 30 days after the plan expires.
+sources:
+- https://docs.railway.com/pricing/plans
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  storage_gb: 0.5
+  ram_mb: 512

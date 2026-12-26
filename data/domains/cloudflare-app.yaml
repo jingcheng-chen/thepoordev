@@ -1,0 +1,18 @@
+name: .app domain
+provider: Cloudflare
+url: https://pricing.registrar.cloudflare.com/
+summary: .app registration at Cloudflare.
+price:
+  amount: 8.2
+  currency: USD
+  period: year
+  renewal: 14.2
+catches:
+- First-year sale price; the price list gives no end date.
+sources:
+- https://pricing.registrar.cloudflare.com/
+verified: 2026-12-25
+specs:
+  tld: .app
+  transfer: 14.2
+  whois_privacy: free

@@ -1,0 +1,23 @@
+name: gpt-oss-120b
+provider: Groq
+url: https://console.groq.com/docs/models
+summary: OpenAI's open-weight gpt-oss-120b on Groq, with a rate-limited free plan.
+price:
+  currency: USD
+  period: usage
+free_tier:
+  type: forever
+  limits: 10 requests per minute, 100 requests and 200,000 tokens per day, per model
+catches:
+- The free plan allows only 100 requests per day per model.
+sources:
+- https://console.groq.com/docs/models.md
+- https://console.groq.com/docs/rate-limits
+verified: 2026-12-25
+specs:
+  model_id: openai/gpt-oss-120b
+  model_by: OpenAI
+  context_tokens: 131072
+  open_weights: true
+  input_per_mtok: 0.33
+  output_per_mtok: 0.71

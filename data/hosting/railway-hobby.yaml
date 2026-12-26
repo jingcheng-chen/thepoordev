@@ -1,0 +1,21 @@
+name: Hobby
+provider: Railway
+url: https://docs.railway.com/pricing/plans
+summary: Usage-based app hosting with a low monthly minimum.
+price:
+  amount: 5
+  currency: USD
+  period: month
+card_required: true
+catches:
+- $5 is a minimum that includes $5 of usage; anything above it is billed on top.
+sources:
+- https://docs.railway.com/pricing/plans
+verified: 2026-12-25
+specs:
+  runs:
+  - node
+  - python
+  - docker
+  storage_gb: 5
+  ram_mb: 48000

@@ -1,0 +1,17 @@
+name: js.org subdomain
+provider: JS.ORG
+url: https://js.org/
+summary: Free js.org subdomain for JavaScript projects, set up for GitHub Pages.
+price:
+  amount: 0
+  currency: USD
+  period: year
+  renewal: 0
+catches:
+- Your site needs a clear connection to JavaScript.
+- You request it with a pull request, so it is not instant.
+sources:
+- https://js.org/
+verified: 2026-12-25
+specs:
+  tld: .js.org

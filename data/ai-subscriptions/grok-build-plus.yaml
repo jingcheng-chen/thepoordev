@@ -1,0 +1,18 @@
+name: Grok Build Plus
+provider: Grok
+url: https://docs.grok.com/build/agents-window/models-and-pricing
+summary: Cheapest paid plan for the Grok Build coding tool, sold as part of The X Subscription.
+price:
+  amount: 8
+  currency: USD
+  period: month
+  tax_included: false
+catches:
+- No third-party models, and you cannot use your own API keys.
+sources:
+- https://docs.grok.com/build/agents-window/models-and-pricing
+- https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md
+verified: 2026-12-26
+specs:
+  kind: both
+  usage: One weekly pool shared by Grok and Grok Build, no published number
