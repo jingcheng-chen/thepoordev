@@ -12,6 +12,8 @@ free_tier:
 card_required: false
 catches:
 - The credit ends after a year, even if you have not used it, and cannot be extended.
+- You have to add a payment method, and Cloudflare charges it once the credit ends.
+- Workers AI is not covered since December 1, 2026.
 - Only for first-time applicants.
 - Larger amounts need an investor that works with Cloudflare.
 sources:

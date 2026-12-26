@@ -46,6 +46,10 @@ const total = all.reduce((n, c) => n + c.items.length, 0);
       <h1>Ship it without going broke</h1>
       <p class="lede">Cheap and free services for developers, compared by real price. Each one lists its catches, and the day we checked it.</p>
     </div>
+    <div class="shelf-title">
+      <h2>Cheapest servers</h2>
+      <a href="/vps/">Compare all {vps.length} VPS plans</a>
+    </div>
     <ul class="shelf">
       {shelf.map(({ need, item }) => (
         <li>

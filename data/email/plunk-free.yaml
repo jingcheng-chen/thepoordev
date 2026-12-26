@@ -16,9 +16,13 @@ upgrade:
 card_required: false
 catches:
 - Every email carries a Plunk badge until you pay.
+- Emails you receive count towards the limit too, and an email with an attachment counts as two.
+- Sending stops at the monthly limit.
 sources:
 - https://www.useplunk.com/pricing
+- https://docs.useplunk.com/concepts/billing
 verified: 2026-12-26
-not_stated: [emails_per_day, sending_domains, log_days, extra_per_1000]
+not_applicable: [extra_per_1000]
+not_stated: [emails_per_day, sending_domains, log_days]
 specs:
   emails_per_month: 1000

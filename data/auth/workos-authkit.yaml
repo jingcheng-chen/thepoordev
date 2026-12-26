@@ -9,7 +9,9 @@ price:
 free_tier:
   type: forever
   limits: 1 million monthly active users
+card_required: true
 catches:
+- You have to add billing details before you can go live, even if you stay within the free limit; only testing works without them.
 - Each company SSO connection costs $125; the price drops from the 16th on.
 - Your own domain costs $99 a month.
 - Beyond 1 million users you pay $2,500 a month for each extra million, not per user.
@@ -17,8 +19,8 @@ sources:
 - https://workos.com/pricing
 - https://workos.com/authkit
 - https://workos.com/pricing.md
+- https://workos.com/docs/authkit/environments
 verified: 2026-12-26
-not_stated: [card_required]
 not_applicable: [extra_per_user]
 specs:
   users_included: 1000000

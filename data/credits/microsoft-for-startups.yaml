@@ -12,11 +12,12 @@ free_tier:
 card_required: true
 catches:
 - You start with $200 for 90 days. Verifying your business adds $4,800 for 180 days, and only startups that reach $25,000 get two years.
+- If you miss the next step in time, the credit ends and you pay normal Azure prices.
 - To unlock more, you have to show progress and keep using Azure.
 sources:
 - https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview
 - https://learn.microsoft.com/en-us/startups/microsoft-for-startups/mfs-faqs
-verified: 2026-11-14
+verified: 2026-12-19
 specs:
   for: startups
   eligibility: Startups that apply; reviewed within about three business days, and no investor is needed

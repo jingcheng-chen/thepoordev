@@ -19,7 +19,7 @@ catches:
 sources:
 - https://docs.convex.dev/production/state/limits
 - https://www.convex.dev/pricing
-verified: 2026-12-25
+verified: 2026-12-26
 not_stated: [card_required]
 not_applicable: [max_databases, sleeps_when_idle]
 specs:

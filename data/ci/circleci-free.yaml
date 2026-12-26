@@ -17,6 +17,7 @@ upgrade:
 card_required: false
 catches:
 - You only get 6,000 minutes on the smallest size. Larger machines use more credits per minute.
+- The 30 jobs at once do not count for macOS, where you get 1.
 - Unused credits expire each month.
 - Open-source projects get up to 400,000 credits, for Linux, Arm and Docker builds only.
 sources:

@@ -165,4 +165,13 @@ export function setUpFilters(form: HTMLFormElement, elements: HTMLElement[], upd
   });
   read();
   apply();
+
+  // On a phone the controls stay folded away, unless the address already holds a choice.
+  const toggle = find<HTMLButtonElement>('.filters-toggle');
+  const unfold = (open: boolean) => {
+    form.classList.toggle('open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  };
+  toggle?.addEventListener('click', () => unfold(!form.classList.contains('open')));
+  unfold(controls.some(isActive) || !isDefaultOrder());
 }

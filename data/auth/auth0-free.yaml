@@ -16,11 +16,12 @@ upgrade:
   period: month
 card_required: false
 catches:
-- Paying starts at $35 a month for only 500 users; 10,000 users cost $700 a month.
+- Paying starts at $35 a month for only 500 users; 10,000 users cost $700 a month. Plans for apps sold to businesses start at $150.
 - Using your own domain needs a credit card check.
 - The Pro and Enterprise two-factor login options are not included, and logs are kept for 1 day.
 sources:
 - https://auth0.com/pricing
+- https://auth0.com/pricing.md
 verified: 2026-12-26
 not_stated: [extra_per_user]
 specs:

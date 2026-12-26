@@ -8,17 +8,16 @@ price:
   period: month
 free_tier:
   type: forever
-  limits: 50,000 monthly active users, at most 3,000 a day; 50 users with SAML or OIDC
+  limits: Basic login with no user limit stated; with Identity Platform 50,000 monthly active users, at most 3,000 a day, and 50 with SAML or OIDC, at most 2 a day
 upgrade:
   name: Blaze
   currency: USD
   period: usage
 card_required: false
 catches:
-- At most 3,000 users a day can sign in, which you may reach long before 50,000 a month.
 - Only 5 sign-in links by email and 150 password resets a day.
 - Login by text message needs the pay-as-you-go Blaze plan.
-- Two-factor login and SAML need the upgrade to Identity Platform.
+- Two-factor login and SAML need the upgrade to Identity Platform, which limits a free project to 3,000 users a day, and 2 a day with SAML.
 sources:
 - https://firebase.google.com/pricing
 - https://firebase.google.com/docs/auth/limits
@@ -26,6 +25,11 @@ sources:
 - https://firebase.google.com/docs/auth/web/google-signin
 - https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
 verified: 2026-12-26
+history:
+- date: 2026-12-26
+  kind: correction
+  before: 50,000 monthly active users, at most 3,000 a day; 50 users with SAML or OIDC
+  after: The user limits apply only after the upgrade to Identity Platform, with at most 2 SAML or OIDC users a day
 not_stated: [passkeys]
 not_applicable: [extra_per_user]
 specs:

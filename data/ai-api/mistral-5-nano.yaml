@@ -6,6 +6,7 @@ price:
   currency: USD
   period: usage
 catches:
+- Mistral labels this model a public preview.
 - 'No free API tier: calls fail until you add credits or a plan that includes API usage.'
 sources:
 - https://docs.mistral.ai/inference/pricing.md

@@ -14,7 +14,7 @@ export interface Facet {
 }
 
 /** The menu shows one drop-down per group, in this order. */
-export const GROUPS = ['Hosting', 'Backend', 'AI', 'Tools', 'Credits'] as const;
+export const GROUPS = ['Hosting', 'Backend', 'AI', 'More'] as const;
 
 /** What a row is sorted and filtered by. undefined = we do not know, null = it does not apply. */
 export type Value = number | string | boolean | string[] | null | undefined;
@@ -364,7 +364,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   ci: {
-    group: 'Tools',
+    group: 'More',
     title: 'CI minutes',
     heading: 'Free and cheap CI minutes',
     noun: ['CI plan', 'CI plans'],
@@ -385,7 +385,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   monitoring: {
-    group: 'Tools',
+    group: 'More',
     title: 'Monitoring',
     heading: 'Free and cheap monitoring',
     noun: ['monitoring plan', 'monitoring plans'],
@@ -407,7 +407,7 @@ const definitions: { [C in Category]: Definition<C> } = {
     ],
   },
   credits: {
-    group: 'Credits',
+    group: 'More',
     title: 'Credits',
     heading: 'Free credits and plans',
     noun: ['offer', 'offers'],
