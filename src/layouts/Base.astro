@@ -69,6 +69,7 @@ if (breadcrumbs.length) {
             </ul>
           </details>
         ))}
+        <a href="/stacks/" aria-current={isCurrent('stacks') ? 'true' : undefined}>Stacks</a>
         {hasChanges && <a href="/changes/" aria-current={Astro.url.pathname === '/changes/' ? 'true' : undefined}>What changed</a>}
         <a href="/contribute/" aria-current={Astro.url.pathname === '/contribute/' ? 'true' : undefined}>Add an offer</a>
       </nav>

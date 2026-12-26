@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 const limit = Number(process.argv[2] ?? 90);
 const age = (date: string) => Math.floor((Date.now() - Date.parse(date)) / 86_400_000);
 
-const old = globSync('data/*/*.yaml')
+const old = globSync('data/*/*.yaml', { exclude: ['data/stacks/*'] })
   .map((file) => ({ file, offer: parse(readFileSync(file, 'utf8')) as { verified: string; ended?: string } }))
   .filter(({ offer }) => !offer.ended)
   .map(({ file, offer }) => ({ file, days: age(offer.verified) }))

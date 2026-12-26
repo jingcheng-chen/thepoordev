@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import StackList from '../../components/StackList.astro';
+import { REPO } from '../../lib/categories';
+import { getStacks } from '../../lib/stack-pages';
+
+const stacks = await getStacks();
+---
+<Base
+  title="Free and cheap stacks for developers"
+  description="Complete sets of free and cheap services that work together, with the total monthly cost and the point where you start paying."
+  breadcrumbs={[{ name: 'Stacks', path: '/stacks/' }]}
+>
+  <section class="intro band">
+    <h1>Free and cheap stacks</h1>
+    <p class="lede">Services that work together, with the total cost and the first limit you will hit.</p>
+  </section>
+  <section class="band listing"><StackList stacks={stacks} /></section>
+  <section class="band ask">
+    <h2>Running something for less?</h2>
+    <p>A stack is one small file, like every offer. <a href={`${REPO}/blob/main/data/README.md#stacks`}>See the format</a> and send yours.</p>
+  </section>
+</Base>

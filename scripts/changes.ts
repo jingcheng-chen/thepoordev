@@ -27,7 +27,7 @@ function flatten(value: unknown, path: string, out = new Map<string, string>()) 
 }
 
 const start = git('merge-base', base, 'HEAD').trim();
-const fields = git('diff', '-z', '-M', '--name-status', start, '--', 'data/*/*.yaml').split('\0');
+const fields = git('diff', '-z', '-M', '--name-status', start, '--', 'data/*/*.yaml', ':!data/stacks').split('\0');
 const problems: string[] = [];
 let checked = 0;
 

@@ -1,0 +1,19 @@
+title: Run a side project on your own domain for under €1 a month
+summary: For a small web app with a database, where the domain is the only thing you pay for.
+commercial: false
+budget: { amount: 1, currency: EUR }
+parts:
+  - need: App
+    offer: hosting/cloudflare-workers-free
+    why: It has no bandwidth charges and does not need a server.
+    first_limit: 10 ms of CPU time per request. Heavy work, such as resizing images, needs the paid plan.
+  - need: Database
+    offer: databases/cloudflare-d1-free
+    why: It is SQLite made for Workers, so both parts live in one account.
+    first_limit: 100,000 rows written a day, or 500 MB in one database.
+    alternatives: [databases/turso-free, databases/neon-free]
+  - need: Domain
+    offer: domains/cloudflare-com
+    why: The price is the same in the first year and at renewal, and it sits in the same account as the app.
+    first_limit: None. You pay once a year.
+    alternatives: [domains/spaceship-com]

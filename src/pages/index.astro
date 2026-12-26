@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { facetPages, getAll, isWorthAPage, lastVerified, REPO, type Item } from '../lib/categories';
+import StackList from '../components/StackList.astro';
+import { getStacks } from '../lib/stack-pages';
 import { longDate } from '../lib/dates';
 import { listedPrice, money, upfront } from '../lib/money';
 
@@ -60,6 +62,12 @@ const total = all.reduce((n, c) => n + c.items.length, 0);
       ))}
     </ul>
     <p class="meta">VPS prices checked <time datetime={checked}>{longDate(checked)}</time>, in US dollars per month.</p>
+  </section>
+
+  <section class="band home-stacks">
+    <h2><a href="/stacks/">Free and cheap stacks</a></h2>
+    <p>Services that work together, with the total cost and the first limit you will hit.</p>
+    <StackList stacks={(await getStacks()).slice(0, 4)} />
   </section>
 
   {ready.map(({ category, info, items }) => {

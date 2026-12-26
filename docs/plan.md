@@ -87,25 +87,13 @@ A "$0 SaaS" is only honest if the free plan allows commercial use, and 17 of 19 
 
 ### 7. Free stack pages, with the first two stacks
 
-One file per stack in `data/stacks/`, shown at `/stacks/` and `/stacks/<name>/`:
-
-```yaml
-title: Run a side project for under €5 a month
-for: One small web app with a database and its own domain
-budget: { amount: 5, currency: EUR }
-parts:
-  - offer: hosting/cloudflare-workers-paid
-    why: One sentence on why this one.
-    first_limit: What you run into first, and what happens then.
-    estimate: 5             # monthly cost; required if the offer is usage-based
-    assumes: Under 10 million requests a month
-```
+One file per stack in `data/stacks/`, shown at `/stacks/` and `/stacks/<name>/`. The format is in [data/README.md](../data/README.md#stacks).
 
 - Prices, catches and check dates come from the offers, so they are never typed twice. Each page shows the monthly total, what is due on day one, and each part's `upgrade` price.
 - The code counts pay-as-you-go offers as $0 (`usdPerMonth`), which is why `estimate` is required for them.
 - A stack called "$0" uses the provider's free subdomain and shows the price of a domain separately.
 - `validate.ts` rejects unknown folders in `data/`, so teach it about stacks. It should fail if a part does not exist, is sold out or has ended, if a commercial stack uses a non-commercial plan, or if the total is over budget.
-- Start with two stacks that need only today's categories: a static site for $0, and a side project under €5.
+- The first two need only the categories from launch: a static site for $0, and a side project on its own domain for under €1.
 
 **Done when** both pages are live and linked from the home page, and breaking any of those rules fails validation.
 

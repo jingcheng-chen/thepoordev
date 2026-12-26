@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { REPO, type Item } from '../../lib/categories';
+import { longDate } from '../../lib/dates';
+import { fx, listedPrice, money, upfront, upgradePrice } from '../../lib/money';
+import { getStacks } from '../../lib/stack-pages';
+import { monthlyCost } from '../../lib/stacks';
+
+export async function getStaticPaths() {
+  return (await getStacks()).map((page) => ({ params: { stack: page.id }, props: page }));
+}
+const { id, stack, parts, monthly, dayOne, checked } = Astro.props;
+const { currency } = stack.budget;
+const cost = (value: number) => (value === 0 ? 'Free' : money(Math.round(value * 100) / 100, currency));
+const name = ({ offer }: Item) => `${offer.provider} ${offer.name}`;
+const link = ({ category, id }: Item) => `/${category}/#${id}`;
+const counted = parts.filter((p) => !p.part.optional);
+const extras = parts.filter((p) => p.part.optional);
+const converted = parts.some((p) => p.item.offer.price.amount && p.item.offer.price.currency !== currency);
+const total = `${money(monthly, currency)} a month`;
+---
+<Base
+  title={stack.title}
+  description={`${total} in total: ${counted.map((p) => name(p.item)).join(', ')}. With the first limit you will hit and what comes after.`}
+  breadcrumbs={[{ name: 'Stacks', path: '/stacks/' }, { name: stack.title, path: `/stacks/${id}/` }]}
+>
+  <section class="intro band">
+    <h1>{stack.title}</h1>
+    <p class="lede">{stack.summary}</p>
+    <p class="meta">
+      {stack.commercial ? 'Every hosting plan here allows commercial use. ' : 'Check the terms before you earn money with it. '}
+      Oldest price check: <time datetime={checked}>{longDate(checked)}</time>.
+    </p>
+  </section>
+
+  <section class="band stack">
+    <table class="receipt">
+      <caption class="sr">What it costs</caption>
+      <tbody>
+        {counted.map(({ part, item }) => (
+          <tr>
+            <th scope="row">{part.need} <span>{name(item)}</span></th>
+            <td>{cost(monthlyCost(part, item.offer, currency))}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr class="total"><th scope="row">Total a month</th><td>{money(monthly, currency)}</td></tr>
+        <tr><th scope="row">Due on day one</th><td>{money(dayOne, currency)}</td></tr>
+        {extras.map(({ part, item }) => (
+          <tr><th scope="row">Optional: {part.need.toLowerCase()} <span>{name(item)}</span></th><td>+{money(Math.round(monthlyCost(part, item.offer, currency) * 100) / 100, currency)}</td></tr>
+        ))}
+      </tfoot>
+    </table>
+
+    <ol class="parts">
+      {parts.map(({ part, item, alternatives }) => (
+        <li>
+          <h2>{part.need}: <a href={link(item)}>{name(item)}</a></h2>
+          <p>{part.why}</p>
+          <dl>
+            {item.offer.price.amount !== 0 && <><dt>Price</dt><dd>{[listedPrice(item.offer), item.offer.price.period === 'month' && upfront(item.offer)].filter(Boolean).join('; ')}</dd></>}
+            {part.assumes && <><dt>Cost assumes</dt><dd>{part.assumes}</dd></>}
+            <dt>First limit</dt><dd>{part.first_limit}</dd>
+            {item.offer.upgrade && <><dt>Paying starts at</dt><dd>{upgradePrice(item.offer)}</dd></>}
+            {item.offer.catches.length > 0 && <><dt>Catches</dt><dd><ul>{item.offer.catches.map((c) => <li>{c}</li>)}</ul></dd></>}
+            {alternatives.length > 0 && <><dt>Also fits</dt><dd>{alternatives.map((a, i) => <>{i > 0 && ', '}<a href={link(a)}>{name(a)}</a></>)}</dd></>}
+          </dl>
+        </li>
+      ))}
+    </ol>
+    <p class="note">
+      Yearly prices are divided by twelve, at the renewal price. Tax is not added or removed.
+      {converted && <>{' '}Prices in other currencies are converted at the rate of <a href={fx.source}>{longDate(fx.date)}</a>.</>}
+    </p>
+  </section>
+
+  <section class="band ask">
+    <h2>Know a cheaper part?</h2>
+    <p><a href={`${REPO}/blob/main/data/stacks/${id}.yaml`}>Edit this stack</a> or <a href={`${REPO}/issues/new/choose`}>tell us</a>. See <a href="/stacks/">all stacks</a>.</p>
+  </section>
+</Base>
