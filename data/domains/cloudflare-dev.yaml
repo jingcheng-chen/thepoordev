@@ -8,7 +8,7 @@ price:
   period: year
   renewal: 12.2
 catches:
-- First-year sale price; the price list gives no end date.
+- 'Read as a first-year sale: the price list shows $8.20 beside the regular $12.20 without explaining it. It renews at $12.20.'
 sources:
 - https://pricing.registrar.cloudflare.com/
 verified: 2026-12-25
