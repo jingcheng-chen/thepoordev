@@ -17,3 +17,4 @@ verified: 2026-12-26
 specs:
   tld: .dev
   transfer: 15
+  whois_privacy: partial

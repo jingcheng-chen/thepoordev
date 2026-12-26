@@ -11,7 +11,9 @@ catches:
 - It renews at $16.49, above the first year.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
+- https://www.ovhcloud.com/en/domains/whois/
 verified: 2026-12-23
 specs:
   tld: .com
   transfer: 9.99
+  whois_privacy: free

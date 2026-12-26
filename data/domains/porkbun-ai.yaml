@@ -1,0 +1,20 @@
+name: .ai domain
+provider: Porkbun
+url: https://porkbun.com/tld/ai
+summary: .ai registration at Porkbun.
+price:
+  amount: 82.70
+  currency: USD
+  period: year
+  renewal: 82.70
+  commitment_months: 24
+catches:
+- 'You register and renew for at least two years at a time. The 5-year total counts two years, then a three-year renewal. If you renew for two years at a time, you pay for six.'
+- 'The transfer price includes a two-year renewal.'
+sources:
+- https://porkbun.com/tld/ai
+verified: 2026-12-26
+specs:
+  tld: .ai
+  transfer: 165.09
+  whois_privacy: free

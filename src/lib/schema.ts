@@ -239,16 +239,20 @@ const specs = {
     /** Can you get it again while you still qualify? */
     renewable: z.boolean().optional(),
   }),
-  /** One file per registrar and TLD. price.amount is year one and price.renewal is year two. */
+  /** One file per registrar and TLD. Prices are per year: price.amount to register and price.renewal afterwards. price.commitment_months is the shortest term. */
   domains: z.strictObject({
     tld: z.string().regex(/^\.[a-z0-9.-]+$/, 'must start with a dot, such as .dev'),
+    /** All you pay to move a domain in, with the years that the transfer adds. */
     transfer: amount.optional(),
-    whois_privacy: z.enum(['free', 'extra', 'none']).optional(),
+    /** Years that price.amount covers, when that is less than the shortest term. The rest costs price.renewal. */
+    first_price_years: z.number().int().positive().optional(),
+    /** partial = hides some of the owner's details. */
+    whois_privacy: z.enum(['free', 'partial', 'extra', 'none']).optional(),
   }),
 } as const;
 
 /** Leaving these out means "nothing to declare", so they are never missing. */
-const DECLARED = ['model_by', 'monthly_minimum'];
+const DECLARED = ['model_by', 'monthly_minimum', 'first_price_years'];
 const OPTIONAL_LOCATIONS: Category[] = ['hosting', 'databases', 'storage'];
 
 /** Fields that may be listed under not_stated or not_applicable. */
@@ -318,10 +322,11 @@ export const schemas = {
       .refine((o) => o.free_tier !== undefined, { path: ['free_tier'], message: 'is required for credits: say what you get' }),
   ),
   domains: checked('domains',
-    z.strictObject({ ...base, specs: specs.domains }).refine((o) => o.price.renewal !== undefined, {
-      path: ['price', 'renewal'],
-      message: 'is required for domains, even when it equals the first year',
-    }),
+    z
+      .strictObject({ ...base, specs: specs.domains })
+      .refine((o) => o.price.renewal !== undefined, { path: ['price', 'renewal'], message: 'is required for domains, even when it equals the first year' })
+      .refine((o) => o.price.period === 'year', { path: ['price', 'period'], message: 'must be year for domains' })
+      .refine((o) => (o.price.commitment_months ?? 12) % 12 === 0, { path: ['price', 'commitment_months'], message: 'must be whole years for domains' }),
   ),
 };
 

@@ -10,6 +10,7 @@ price:
 catches:
 - Your site needs a clear connection to JavaScript.
 - You request it with a pull request, so it is not instant.
+not_applicable: [transfer, whois_privacy]
 sources:
 - https://js.org/
 verified: 2026-12-25

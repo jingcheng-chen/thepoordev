@@ -57,6 +57,16 @@ const paidMonths = ({ commitment_months, period }: Offer['price']) =>
 export const firstPayment = (price: Offer['price']) =>
   (price.amount ?? 0) * (price.period === 'year' ? paidMonths(price) / 12 : paidMonths(price));
 
+/** Years you must register a domain for. */
+export const domainTerm = ({ price }: Offer<'domains'>) => (price.commitment_months ?? 12) / 12;
+
+/** Holding a domain for some years: the first term at the registration price, then today's renewal price. In the offer's currency. */
+export function domainCost(offer: Offer<'domains'>, years: number): number {
+  const { amount = 0, renewal = amount } = offer.price;
+  const first = Math.min(years, offer.specs.first_price_years ?? domainTerm(offer));
+  return Math.round((first * amount + (years - first) * renewal) * 100) / 100;
+}
+
 /** What you have to pay on day one to get the listed price, when that is more than one month. */
 export function upfront({ price }: Offer): string | undefined {
   const months = paidMonths(price);

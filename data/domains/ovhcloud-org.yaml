@@ -11,7 +11,9 @@ catches:
 - It renews at $14.49, above the first year.
 sources:
 - https://www.ovhcloud.com/en/domains/tld/
+- https://www.ovhcloud.com/en/domains/whois/
 verified: 2026-12-23
 specs:
   tld: .org
   transfer: 10.49
+  whois_privacy: free
