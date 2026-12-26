@@ -1,0 +1,20 @@
+name: Standard
+provider: Tigris
+url: https://www.tigrisdata.com/pricing/
+summary: Object storage without download fees that you can try without a card.
+price:
+  currency: USD
+  period: usage
+card_required: false
+catches:
+- Only 10,000 write or list requests and 100,000 reads a month are free; then $0.005 and $0.0005 per 1,000.
+sources:
+- https://www.tigrisdata.com/pricing/
+- https://www.tigrisdata.com/docs/overview/compare/cloudflare-r2/
+verified: 2026-12-26
+specs:
+  included_gb: 5
+  included_download_gb: unlimited
+  stored_per_gb: 0.02
+  download_per_gb: 0
+  s3_compatible: true

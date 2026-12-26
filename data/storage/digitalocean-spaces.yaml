@@ -1,0 +1,21 @@
+name: Spaces
+provider: DigitalOcean
+url: https://www.digitalocean.com/pricing/spaces-object-storage
+summary: Predictable monthly price with 250 GB stored and 1 TB of downloads included.
+price:
+  amount: 5
+  currency: USD
+  period: month
+catches:
+- You pay the full $5 even for a few GB.
+- Extra storage costs $0.02 per GB, more than most alternatives.
+sources:
+- https://www.digitalocean.com/pricing/spaces-object-storage
+- https://www.digitalocean.com/products/spaces
+verified: 2026-12-26
+specs:
+  included_gb: 250
+  included_download_gb: 1024
+  stored_per_gb: 0.02
+  download_per_gb: 0.01
+  s3_compatible: true

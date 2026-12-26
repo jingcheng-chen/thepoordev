@@ -198,9 +198,9 @@ const definitions: { [C in Category]: Definition<C> } = {
     sortNote: 'Sorted by the monthly cost of storing 100 GB and downloading 100 GB. Request fees are not counted. Free plans with less space come first.',
     headline: (o) => (o.price.period === 'usage' ? { price: money(Math.round(storageCost(o) * 100) / 100), unit: 'a month for 100 GB' } : monthly(o)),
     cells: ({ specs: s, price }) => [
-      ['Storage included', s.included_gb === undefined ? 'Unknown' : s.included_gb === 'unlimited' ? 'Unlimited' : size(s.included_gb)],
+      ['Storage included', s.included_gb === undefined ? (price.period === 'usage' ? 'None' : 'Unknown') : s.included_gb === 'unlimited' ? 'Unlimited' : size(s.included_gb)],
       ['Extra storage', s.stored_per_gb === undefined ? 'Not listed' : `${money(s.stored_per_gb, price.currency)} per GB`],
-      ['Downloads included', s.included_download_gb === undefined ? 'Unknown' : s.included_download_gb === 'unlimited' ? 'Unlimited' : size(s.included_download_gb)],
+      ['Downloads included', s.included_download_gb === undefined ? (price.period === 'usage' ? 'None' : 'Unknown') : s.included_download_gb === 'unlimited' ? 'Unlimited' : size(s.included_download_gb)],
       ['Extra downloads', s.download_per_gb === undefined ? 'Not listed' : s.download_per_gb === 0 ? 'Free' : `${money(s.download_per_gb, price.currency)} per GB`],
       ['S3-compatible', yesNo(s.s3_compatible)],
     ],

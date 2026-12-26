@@ -1,0 +1,21 @@
+name: Object Storage Standard
+provider: Storj
+url: https://www.storj.io/pricing/
+summary: Low price per GB for both storage and downloads, once you use enough to pass the minimum.
+price:
+  currency: USD
+  period: usage
+catches:
+- You pay at least $5 a month after the 30-day trial.
+- Files deleted within 30 days are still billed for the full 30 days.
+- Downloads cost the same as storage, $7 per TB, with none included.
+sources:
+- https://www.storj.io/pricing/
+- https://storj.dev/dcs/pricing/simplified
+- https://storj.dev/dcs/api/s3/s3-compatible-gateway
+verified: 2026-12-26
+specs:
+  stored_per_gb: 0.007
+  download_per_gb: 0.007
+  monthly_minimum: 5
+  s3_compatible: true

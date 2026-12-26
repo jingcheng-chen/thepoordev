@@ -1,0 +1,23 @@
+name: R2 Standard
+provider: Cloudflare
+url: https://developers.cloudflare.com/r2/pricing/
+summary: Object storage without download fees, for files many people fetch.
+price:
+  currency: USD
+  period: usage
+card_required: true
+catches:
+- 'Storage goes up to $0.0185 per GB: from 1 January 2027 for new subscriptions, and from 15 March 2027 for existing ones.'
+- You have to go through a checkout to turn it on, even if you stay within the free 10 GB.
+- Usage is rounded up to the next whole GB.
+- Requests beyond the free 1 million writes and 10 million reads cost $4.50 and $0.36 per million.
+sources:
+- https://developers.cloudflare.com/r2/pricing/
+- https://developers.cloudflare.com/r2/get-started/
+verified: 2026-12-26
+specs:
+  included_gb: 10
+  included_download_gb: unlimited
+  stored_per_gb: 0.015
+  download_per_gb: 0
+  s3_compatible: true

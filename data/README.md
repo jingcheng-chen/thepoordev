@@ -125,6 +125,7 @@ specs:
 ```yaml
 # storage (`locations` is optional)
 # Pay-as-you-go: use price.period: usage, even if some of it is free, and list the free part as included.
+# If nothing is included, leave those fields out: the site then shows "None". If a minimum charge covers some use, list that as included.
 specs:
   included_gb: 10              # optional, or unlimited
   included_download_gb: 100    # optional, or unlimited; if it grows with what you store, write it for 100 GB
