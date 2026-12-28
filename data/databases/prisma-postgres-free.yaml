@@ -21,7 +21,7 @@ catches:
 sources:
 - https://www.prisma.io/pricing
 - https://www.prisma.io/postgres/serverless-postgres-scale-to-zero
-verified: 2026-11-14
+verified: 2026-12-28
 specs:
   engine: postgres
   storage_gb: 2

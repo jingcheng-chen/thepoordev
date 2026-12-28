@@ -14,7 +14,7 @@ sources:
 - https://www.ovhcloud.com/en/domains/tld/
 - https://www.ovhcloud.com/en/domains/whois/
 - https://www.ovhcloud.com/en/terms-and-conditions/payment/
-verified: 2026-12-23
+verified: 2026-12-27
 specs:
   tld: .org
   transfer: 10.49

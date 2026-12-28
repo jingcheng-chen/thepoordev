@@ -23,10 +23,15 @@ sources:
 - https://docs.cloud.google.com/build/quotas
 - https://docs.cloud.google.com/free/docs/free-cloud-features
 verified: 2026-10-25
+history:
+- date: 2026-12-28
+  kind: correction
+  before: $0.0061 per extra minute
+  after: $0.006 per extra minute
 specs:
   machine: 2 vCPU Linux
   minutes_per_month: 2500
-  extra_per_minute: 0.0061
+  extra_per_minute: 0.006
   os:
   - linux
   concurrent_jobs: 10
