@@ -16,7 +16,7 @@ catches:
 sources:
 - https://github.com/features/copilot/plans
 - https://docs.github.com/en/copilot/get-started/plans
-verified: 2026-12-22
+verified: 2026-12-28
 specs:
   kind: coding
   usage: 2,000 completions per month, limited chat and agent use

@@ -28,7 +28,7 @@ sources:
 - https://www.netlify.com/legal/self-serve-subscription-agreement.md
 - https://docs.netlify.com/build/functions/configuration/
 - https://www.netlify.com/blog/intro-to-serverless-functions/
-verified: 2026-12-09
+verified: 2026-12-27
 not_stated: [storage_gb]
 specs:
   runs:

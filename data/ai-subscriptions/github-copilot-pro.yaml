@@ -14,7 +14,7 @@ sources:
 - https://github.com/features/copilot/plans
 - https://docs.github.com/en/copilot/get-started/plans
 - https://docs.github.com/en/billing/reference/supported-payment-methods
-verified: 2026-12-22
+verified: 2026-12-28
 specs:
   kind: coding
   usage: Unlimited completions, 1,500 AI credits per month (1,000 base + 500 flex)
